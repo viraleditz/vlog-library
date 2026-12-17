@@ -4,7 +4,7 @@
   "repo": "https://github.com/viraleditz/vlog-library",
   "mcp_endpoint": "https://vlog.dreytools.com/mcp",
   "llms_txt": "https://vlog.dreytools.com/llms.txt",
-  "count": 18,
+  "count": 24,
   "families": [
     {
       "id": "cinematic-story",
@@ -253,7 +253,52 @@
         "Generic stock whooshes on every cut instead of natural physical movement",
         "Long 'hey guys welcome back to the channel' intros before showing motion",
         "Leaving flat un-ducked music competing with spoken dialogue"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Whip-pan across subway train passing -> snap to gear on table",
+          "spoken": "I have four hours to pull this off before the city shuts down."
+        },
+        {
+          "visual": "Low-angle boots hitting concrete -> abrupt stop at locked studio door",
+          "spoken": "This was supposed to be an easy morning — until I got here."
+        },
+        {
+          "visual": "Overhead coffee pour -> rapid 3-cut street transit -> eye-contact",
+          "spoken": "Everyone says this part of town is dead, so I came to see."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "95–124 BPM",
+        "genres": [
+          "Lo-fi boom-bap",
+          "Acoustic indie drums",
+          "Jazz-hop percussion"
+        ],
+        "search_keywords": [
+          "dusty snare loop",
+          "nyc beat tape instrumental",
+          "kinetic acoustic drums"
+        ],
+        "sfx_kit": [
+          "Natural street transients",
+          "Subway rattle",
+          "Camera shutter/bag zip",
+          "Subtle tape stop"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "0.5x ultrawide + 1x in 4K24, mini pocket tripod (GorillaPod/MagSafe stand), clip-on wireless mic",
+        "pro_setup": "16-35mm f/2.8 or 24mm f/1.4 on compact mirrorless + top shotgun mic + ND filter",
+        "mic_rule": "On-camera shotgun for natural street punch; lav only if wind >12 mph",
+        "lighting_rule": "Embrace harsh directional sunlight & deep shadows; expose for skin/highlights",
+        "shutter_rule": "1/50s (180-degree shutter at 24fps) for natural motion blur on whip-pans"
+      },
+      "packaging": {
+        "title_formula": "[Action / Mission] in [City / Time Limit] (e.g. '24 Hours Fixing My Studio in NYC')",
+        "thumbnail_formula": "Wide environmental action shot mid-movement + 2-word punchy upper-left context",
+        "first_5s_match": "First frame must show physical forward movement matching the title's location/mission."
+      }
     },
     {
       "id": "V-02",
@@ -457,7 +502,49 @@
         "Aggressive silence trimming (<400ms) that makes breathing feel robotic",
         "Wall-to-wall music with zero silent Foley moments",
         "Loud neon YouTube captions in the middle of the frame"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Locked window light over empty desk -> kettle steam rising silently for 4s",
+          "spoken": "(No spoken hook — soft diary subtitle: '6:14 AM. Trying to start slower this week.')"
+        },
+        {
+          "visual": "Close-up of rain on glass -> hand turning on warm lamp",
+          "spoken": "(Soft room tone + subtle piano note — zero talking for first 12s)"
+        },
+        {
+          "visual": "Overhead table pour -> notebook opening cleanly",
+          "spoken": "I stopped rushing my mornings for seven days to see what changed."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "60–78 BPM",
+        "genres": [
+          "Felt piano",
+          "Warm ambient cello",
+          "Minimalist acoustic guitar"
+        ],
+        "search_keywords": [
+          "felt piano intimate",
+          "quiet morning acoustic",
+          "soft tape ambient"
+        ],
+        "sfx_kit": [
+          "None — use 100% real room Foley (kettle, ceramic, rain, pen on paper)"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "1x lens in 4K24 locked on tabletop tripod; lock exposure/focus so brightness never hunts",
+        "pro_setup": "35mm or 50mm f/1.8 prime on sturdy tripod; external stereo field recorder or shotgun",
+        "mic_rule": "Move camera/mic close to physical sound sources (coffee, frying pan, pages) to capture rich Foley",
+        "lighting_rule": "Turn off overhead cool LEDs; shoot strictly with window sidelight + 1 warm lamp",
+        "shutter_rule": "1/50s at 24fps with natural shallow depth of field"
+      },
+      "packaging": {
+        "title_formula": "quiet [routine/season/reset] vlog · [specific feeling or anchor] (lowercase/calm tone)",
+        "thumbnail_formula": "Warm golden-hour or window-lit still-life frame with calm negative space, zero clickbait text",
+        "first_5s_match": "Match thumbnail lighting & calm temperature in the very first 5-second tripod frame."
+      }
     },
     {
       "id": "V-03",
@@ -661,7 +748,52 @@
         "Wall-to-wall talking head with zero visual evidence or B-roll relief",
         "Using the same single upbeat vlog loop across serious and reflective sections",
         "Burying the answer under a rambling 90-second goodbye"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Archival receipt/stat flash -> field shot of empty location",
+          "spoken": "On paper this shouldn't work at all — so I spent two weeks tracking why it does."
+        },
+        {
+          "visual": "Close-up subject working -> abrupt cut to map/timeline overlay",
+          "spoken": "Nobody talks about the hidden cost behind what you're looking at right now."
+        },
+        {
+          "visual": "Tense field moment muted under clean VO",
+          "spoken": "In 48 hours this place changes forever. Here is the story before it does."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "80–115 BPM (multi-act stems)",
+        "genres": [
+          "Modern investigative pulse",
+          "Atmospheric synth-cello",
+          "Warm reflective piano"
+        ],
+        "search_keywords": [
+          "vox documentary pulse",
+          "curious marimba synth",
+          "emotional documentary swell"
+        ],
+        "sfx_kit": [
+          "Sub-bass chapter hit",
+          "Paper/highlighter rustle",
+          "Typewriter/UI click",
+          "Soft drone riser"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "1x 4K24 on tripod for sit-down A-roll + handheld field capture + external lav mic",
+        "pro_setup": "24-70mm f/2.8 + 50mm prime, 1 softbox key light for interview A-roll, dual-channel wireless lavs",
+        "mic_rule": "Always separate clean studio VO mic (cardioid/dynamic) from field lavs",
+        "lighting_rule": "Consistent soft 45-degree key light on sit-down interviews; natural contrast in field",
+        "shutter_rule": "1/50s at 24fps"
+      },
+      "packaging": {
+        "title_formula": "Why [Surprising Reality] / How [Specific Subject] Actually Works",
+        "thumbnail_formula": "High-contrast documentary subject + 1 sharp visual proof artifact (chart, receipt, object)",
+        "first_5s_match": "Open on the exact tension/question implied by the thumbnail within 5 seconds."
+      }
     },
     {
       "id": "V-04",
@@ -867,7 +999,51 @@
         "Explaining abstract architecture before showing what the product actually does",
         "Leaking API keys, private customer emails, or messy desktop tabs",
         "Forgetting to show the finished live result at the end"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Tight monitor error/deploy log -> snap to founder face at desk",
+          "spoken": "We ship this in six hours or the whole launch slips — and half of it just broke."
+        },
+        {
+          "visual": "Stripe/analytics metric card over live product demo",
+          "spoken": "Here is what actually happened when we rebuilt our onboarding from scratch."
+        },
+        {
+          "visual": "Walking with coffee -> quick cut to clean UI prototype",
+          "spoken": "I'm building a real AI tool from zero to live URL today — no mockups."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "90–118 BPM",
+        "genres": [
+          "Clean lo-fi tech",
+          "Minimalist synthwave pulse",
+          "Subtle Rhodes chill-hop"
+        ],
+        "search_keywords": [
+          "indie hacker lo-fi",
+          "clean tech product beat",
+          "minimalist rhodes instrumental"
+        ],
+        "sfx_kit": [
+          "Crisp UI pop",
+          "Keyboard clack (real)",
+          "Deploy chime / subtle whoosh"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone on MagSafe desk arm + 1080p/4K separate screen capture (OBS/QuickTime) + USB/lav mic",
+        "pro_setup": "Mirrorless webcam/desk cam + separate Lossless screen recording + dynamic broadcast mic",
+        "mic_rule": "Never record webcam + screen baked into one file — keep A-roll and screen separate",
+        "lighting_rule": "Clean daylight window or 1 key light + subtle warm desk lamp behind monitor",
+        "shutter_rule": "1/60s at 30fps so screen refresh rates never flicker"
+      },
+      "packaging": {
+        "title_formula": "I Built [Specific Outcome] in [Timeframe] (Honest Numbers / Live Launch)",
+        "thumbnail_formula": "Founder + clean readable UI/metric card (max 3 words, high contrast)",
+        "first_5s_match": "Show the real product/problem from the thumbnail immediately in second 1–4."
+      }
     },
     {
       "id": "V-05",
@@ -1071,7 +1247,52 @@
         "Forgetting to update the viewer on what hour it is for 4+ minutes",
         "Speeding through the actual obstacle so fast the payoff feels unearned",
         "Faking timestamps out of chronological order"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Digital stopwatch hitting 00:00:01 -> flash-forward of midnight chaos",
+          "spoken": "I have 24 hours to build and ship this before my flight leaves at 7 AM."
+        },
+        {
+          "visual": "Empty whiteboard/desk -> slam-cut to messy desk at 2 AM",
+          "spoken": "Hour zero starts right now — if it's not live by tomorrow morning, we scrap it."
+        },
+        {
+          "visual": "Phone alarm buzzing -> running out door",
+          "spoken": "Here is what 24 straight hours of building without sleep actually looks like."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "110–138 BPM",
+        "genres": [
+          "Urgent electronic pulse",
+          "Percussive heist drums",
+          "Late-night minimal bass"
+        ],
+        "search_keywords": [
+          "ticking clock suspense",
+          "high energy sprint beat",
+          "dark synth tension"
+        ],
+        "sfx_kit": [
+          "Mechanical stopwatch click",
+          "Ticking clock pulse",
+          "Alarm buzzer",
+          "Heavy bass drop"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Main phone handheld + old spare phone plugged into wall on corner timelapse mode",
+        "pro_setup": "Wide 16-24mm handheld + action cam/secondary camera dedicated to desk timelapses",
+        "mic_rule": "Keep wireless mic clipped on continuously so late-night reactions aren't missed",
+        "lighting_rule": "Let window light shift naturally from day to dark night so passage of time proves itself",
+        "shutter_rule": "1/60s at 30fps; timelapse interval 1 frame every 2–3 seconds"
+      },
+      "packaging": {
+        "title_formula": "24 Hours to [High-Stakes Goal] (Before [Hard Deadline])",
+        "thumbnail_formula": "Big bold timer badge ('24:00:00' or '00:12 LEFT') + exhausted/focused creator + result preview",
+        "first_5s_match": "Show the clock starting and flash the hardest mid-sprint moment within 5 seconds."
+      }
     },
     {
       "id": "V-06",
@@ -1263,7 +1484,50 @@
         "10-minute blocks stuck in the exact same bedroom tripod angle",
         "Overusing loud hype transitions in a chill lifestyle routine",
         "Leaving 2 minutes of unfocused desk cleaning footage"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "3-shot morning espresso/desk -> eye-contact on walk",
+          "spoken": "Today has one job: finish the hardest task on my list before 2 PM."
+        },
+        {
+          "visual": "Alarm off -> blinds opening -> sitting at clean desk",
+          "spoken": "Here is a realistic workday when everything isn't optimized for Instagram."
+        },
+        {
+          "visual": "Packing bag -> stepping outside into morning light",
+          "spoken": "Let me take you through the exact daily system keeping me sane this month."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "84–104 BPM",
+        "genres": [
+          "Warm chill-hop",
+          "Indie soul guitar",
+          "Laid-back jazz beats"
+        ],
+        "search_keywords": [
+          "morning routine chill beat",
+          "warm neo soul instrumental",
+          "productive lo-fi guitar"
+        ],
+        "sfx_kit": [
+          "Subtle paper/door ambience",
+          "Soft whoosh only on morning-to-midday shift"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "1x 4K24 on pocket tripod indoors + handheld outside + mini wireless mic",
+        "pro_setup": "24-35mm f/2.8 compact rig + on-camera mini shotgun",
+        "mic_rule": "Use camera/phone internal mic for tactile morning Foley, clip lav on before walking outside",
+        "lighting_rule": "Clean daylight indoors; open curtains and turn off mismatched yellow/blue bulbs",
+        "shutter_rule": "1/50s at 24fps"
+      },
+      "packaging": {
+        "title_formula": "A Realistic Day in My Life as a [Role] ([Specific Anchor/Season])",
+        "thumbnail_formula": "Clean bright 3-photo collage or single crisp desk-to-street frame, zero clutter",
+        "first_5s_match": "Open with crisp morning light + the 1-line focus of the day."
+      }
     },
     {
       "id": "V-07",
@@ -1468,7 +1732,52 @@
         "Keeping dead filler transit footage that adds zero tension or comedy",
         "Resolving an obstacle too easily without showing friction",
         "Dragging out a 3-minute goodbye after the quest finishes"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Creator soaked/stranded/stressed at hour 30 -> freeze frame",
+          "spoken": "Three days ago this sounded easy. Right now I have $4 left and no ride."
+        },
+        {
+          "visual": "Pointing at map/target -> smash cut to obstacle slamming shut",
+          "spoken": "Rule one: zero credit cards. Rule two: if I miss sunset, the challenge ends."
+        },
+        {
+          "visual": "Walking up to stranger/venue -> awkward pause cut",
+          "spoken": "Can you actually [do impossible quest] starting with literally nothing?"
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "100–136 BPM",
+        "genres": [
+          "Quirky adventure pizzicato",
+          "Driving indie pop",
+          "Emotional cinematic swell"
+        ],
+        "search_keywords": [
+          "playful adventure strings",
+          "upbeat quest bass",
+          "triumphant indie climax"
+        ],
+        "sfx_kit": [
+          "Riser into silence drop",
+          "Map pop/pin drop",
+          "Record scratch/comedy thud",
+          "Cash/counter chime"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "1x/0.5x handheld phone + battery bank + dual-transmitter wireless mics (creator + strangers)",
+        "pro_setup": "Wide 16-24mm stabilized handheld + backup pocket cam + dual wireless lavs",
+        "mic_rule": "Dual wireless mics are non-negotiable so stranger interactions are crisp",
+        "lighting_rule": "Always keep faces readable even at night (portable pocket LED or streetlamp facing)",
+        "shutter_rule": "1/50s at 24fps"
+      },
+      "packaging": {
+        "title_formula": "I Tried [Clear Quest] With [Hard Constraint]!",
+        "thumbnail_formula": "Expressive face + unmistakable visual constraint (dollar bill, map line, empty tank) + short 2–3 word hook",
+        "first_5s_match": "Pay off the thumbnail curiosity inside 5 seconds with high-stakes motion or the core rule."
+      }
     },
     {
       "id": "V-08",
@@ -1672,7 +1981,51 @@
         "Uncapped audio screams clipping and blowing out viewers' headphones",
         "Keeping 5 minutes of people ordering food or deciding where to go",
         "Subtitling every single word in huge TikTok font across a 16:9 horizontal vlog"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Wide living room -> friend drops something -> deadpan zoom on another face",
+          "spoken": "(No scripted hook — raw chaotic 6-second laugh clip -> smash cut to premise)"
+        },
+        {
+          "visual": "Four friends squeezed in car -> everyone arguing at once",
+          "spoken": "We made one stupid bet and now nobody is allowed to leave until someone wins."
+        },
+        {
+          "visual": "Holding weird object in store aisle -> sudden whip-pan to friend",
+          "spoken": "Worst idea we've had all year — and we haven't even left the parking lot."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "105–128 BPM",
+        "genres": [
+          "Bouncy funk groove",
+          "Playful hip-hop bassline",
+          "Upbeat synth comedy"
+        ],
+        "search_keywords": [
+          "playful funk bass loop",
+          "sitcom transition groove",
+          "quirky upbeat hip hop"
+        ],
+        "sfx_kit": [
+          "Comedy thud on deadpan zoom",
+          "Bleep/censor tone",
+          "Vinyl stop on awkward silence"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Main 0.5x/1x handheld phone + 1 spare phone propped wide in corner capturing group reactions",
+        "pro_setup": "Wide 16-20mm handheld + secondary GoPro/Osmo room cam + 2 wireless mics",
+        "mic_rule": "Clip wireless mics on the 2 people driving conversations; use room mic for group laughs",
+        "lighting_rule": "Turn on room lights evenly so fast whip-pans don't turn dark and blurry",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "We [Did Chaotic Group Bet / Trip] And Everything Went Wrong",
+        "thumbnail_formula": "3+ authentic laughing/shocked faces in one wide chaotic frame (real moment, not fake YouTube O-face)",
+        "first_5s_match": "Cold open with a real unscripted laugh/chaos moment in the first 5 seconds."
+      }
     },
     {
       "id": "V-09",
@@ -1876,7 +2229,50 @@
         "Every dish described with the exact same '10 out of 10, insane' phrase",
         "Forgetting to put place names/prices on screen",
         "Long unedited Uber/walking clips with nothing happening"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "4K macro cheese pull / wok flames -> cut to bustling alley",
+          "spoken": "Everyone lines up two hours at the tourist spot — the real best bite is around this corner."
+        },
+        {
+          "visual": "3 rapid 1.2s street food close-ups -> holding cash in hand",
+          "spoken": "Can you eat like a local in [City] for under $25 total? Let's test five spots."
+        },
+        {
+          "visual": "Storefront neon in rain -> plate sliding onto table",
+          "spoken": "This tiny 8-seat shop has only one thing on the menu."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "88–112 BPM",
+        "genres": [
+          "Global acoustic groove",
+          "Warm jazz-hop",
+          "Upbeat indie percussion"
+        ],
+        "search_keywords": [
+          "warm street market acoustic",
+          "jazzy travel groove",
+          "chill culinary instrumental"
+        ],
+        "sfx_kit": [
+          "Boosted natural wok sizzle/crunch",
+          "Subtle map pin pop on stop transitions"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone 1x/2x for macro food shots + small magnetic pocket tripod + compact directional mic",
+        "pro_setup": "24-70mm f/2.8 (wide street to tight dish) + compact shotgun mic + pocket RGB light for dark restaurants",
+        "mic_rule": "Shotgun mic pointed at food/vendor captures both sizzling Foley and vendor voices cleanly",
+        "lighting_rule": "Sit near restaurant window or patio light so food looks appetizing without harsh flash",
+        "shutter_rule": "1/50s at 24fps (or 1/100s at 24fps if shooting brief 60fps slow-mo pours)"
+      },
+      "packaging": {
+        "title_formula": "Eating Everything at [Specific Neighborhood/Market] ($X Budget / Top 5 Spots)",
+        "thumbnail_formula": "Mouthwatering hero food close-up filling 65% of frame + small clean location badge",
+        "first_5s_match": "Show the exact hero dish sizzling or plated inside the first 4 seconds."
+      }
     },
     {
       "id": "V-10",
@@ -2070,7 +2466,47 @@
         "Repeating the exact same point three different ways at the end",
         "Backlit dashboard shot where your face is completely black",
         "Over-editing with explosion SFX and flashing MrBeast captions"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Walking briskly outdoors, eye-line locked on lens",
+          "spoken": "Most people quit right before the boring part starts working — here is why."
+        },
+        {
+          "visual": "Car dash parked or slow cruise, direct serious look",
+          "spoken": "I almost didn't post this today, because it's uncomfortable to admit."
+        },
+        {
+          "visual": "Mid-stride turn toward camera on quiet street",
+          "spoken": "Stop building features nobody asked for. Let me show you what just happened."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "0–85 BPM (mostly silent)",
+        "genres": [
+          "Voice-only (preferred)",
+          "Ultra-subtle warm pad at -25 dB"
+        ],
+        "search_keywords": [
+          "barely audible ambient pad",
+          "minimalist chill drone"
+        ],
+        "sfx_kit": [
+          "None — zero SFX"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Front or 1x rear phone camera handheld at chest/eye height + $20 wireless lav mic",
+        "pro_setup": "Compact wide vlog cam (ZV-1/Osmo Pocket 3) + wireless clip lav",
+        "mic_rule": "Wireless lav with deadcat windscreen is mandatory outdoors",
+        "lighting_rule": "Walk facing open shade or overcast sky; avoid harsh dappled tree shadows on face",
+        "shutter_rule": "Auto-shutter or 1/60s at 30fps with active stabilization on"
+      },
+      "packaging": {
+        "title_formula": "The Honest Truth About [Specific Topic] (Walk & Talk)",
+        "thumbnail_formula": "Candid unposed walking/car frame + 3–4 word bold emotional quote",
+        "first_5s_match": "Deliver the exact core thesis line in the very first 4 seconds with zero intro."
+      }
     },
     {
       "id": "V-11",
@@ -2249,7 +2685,48 @@
         "45 seconds straight of un-cut static desk talking without a single visual cutaway or zoom",
         "Over-aggressive 150ms silence cutting that destroys emotional gravity",
         "Tiny unreadable screenshots flashed for 0.8 seconds"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Clean warm desk lamp -> candid sigh -> direct eye-contact",
+          "spoken": "The last three months looked huge from the outside, and pretty messy behind the scenes."
+        },
+        {
+          "visual": "Holding printed notes/journal -> cut to phone screenshot",
+          "spoken": "Here are the three honest lessons I'm keeping from this entire year."
+        },
+        {
+          "visual": "Sitting down into frame -> framing settles cleanly",
+          "spoken": "I'm pivoting away from the thing we spent six months building."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "70–88 BPM",
+        "genres": [
+          "Warm minimal piano",
+          "Subtle tape ambient",
+          "Soft Rhodes"
+        ],
+        "search_keywords": [
+          "reflective late night rhodes",
+          "minimal warm piano pad"
+        ],
+        "sfx_kit": [
+          "None — soft natural breath only"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Rear 1x 4K24 camera on tripod (better dynamic range than front selfie) + USB/lav mic",
+        "pro_setup": "35mm or 50mm f/1.8 in 4K24 (allows crisp 115% digital punch-ins on 1080p timeline) + podcast mic",
+        "mic_rule": "Cardioid dynamic or shotgun 8–12 inches off-frame above mouth for rich studio warmth",
+        "lighting_rule": "Soft diffused window or 1 softbox at 45° + warm practical lamp in background",
+        "shutter_rule": "1/50s at 24fps"
+      },
+      "packaging": {
+        "title_formula": "An Honest Update: [Real Turning Point / What Changed]",
+        "thumbnail_formula": "Calm warm eye-contact portrait + 2–3 word honest understated phrase",
+        "first_5s_match": "Start directly on the honest turning point — zero warm-up rambling."
+      }
     },
     {
       "id": "V-12",
@@ -2427,7 +2904,46 @@
         "Chopping every 1.5s like a MrBeast short — kills the lo-fi authenticity",
         "Adding stock 'VHS glitch' transitions on every single cut",
         "Slapping upbeat corporate royalty-free ukulele music over raw room footage"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Camcorder optical zoom snapping onto friend laughing in parking lot",
+          "spoken": "(Raw room laugh or candid offhand remark as tape clicks on)"
+        },
+        {
+          "visual": "4:3 night streetlamp grain -> quick pan to car interior",
+          "spoken": "Wait — are you actually filming right now?"
+        },
+        {
+          "visual": "Handheld shoe-to-face tilt inside messy studio",
+          "spoken": "(Ambient stereo bleed + unscripted slice-of-life opener)"
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "N/A (No music under dialogue)",
+        "genres": [
+          "Diegetic room music / car stereo only",
+          "Zero score"
+        ],
+        "search_keywords": [
+          "no background music — raw room tone"
+        ],
+        "sfx_kit": [
+          "None — natural camera zoom/handling sounds only"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone set to 4:3 or cropped 4:3 in post + subtle film grain + EXIF date stamp",
+        "pro_setup": "2000s Sony MiniDV/CCD digicam or 24-70mm handheld with built-in stereo mic",
+        "mic_rule": "Built-in camera stereo mic IS the aesthetic — never over-process into sterile podcast voice",
+        "lighting_rule": "Embrace harsh flash, neon street light, and dim tungsten authenticity",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "[Month / City] on tape (or '[Year] digicam memories')",
+        "thumbnail_formula": "Raw unedited candid frame with flash/grain + optional clean date corner",
+        "first_5s_match": "Immediate unscripted tape-on presence with raw room sound."
+      }
     },
     {
       "id": "V-13",
@@ -2605,7 +3121,49 @@
         "Slow 5-second static clips while the VO has already moved to two new topics",
         "Captions placed too low where Instagram/TikTok captions cover them",
         "Monotone robotic pacing or rambling intros ('here is everything I ate today...')"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Fastest visual motion clip of day + bold 4-word top-center hook",
+          "spoken": "I tried [concrete thing] before 9 AM and here is what happened."
+        },
+        {
+          "visual": "POV hand placing object cleanly -> immediate cut to result",
+          "spoken": "Three hours, zero meetings, and one rule that saved my entire week."
+        },
+        {
+          "visual": "Door opening into bright studio -> coffee pour",
+          "spoken": "Here is what an actual productive day looks like when nobody is watching."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "94–118 BPM",
+        "genres": [
+          "Snappy lo-fi bounce",
+          "Clean indie electronic",
+          "Soft acoustic beat"
+        ],
+        "search_keywords": [
+          "clean reels voiceover beat",
+          "45 second montage groove",
+          "upbeat chill hop"
+        ],
+        "sfx_kit": [
+          "Subtle ambient Foley kept at -26 dB under VO"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "9:16 vertical 1x/0.5x phone clips (3–4s steady holds) + quiet closet/desk mic for VO later",
+        "pro_setup": "Vertical-mounted mirrorless or Osmo Pocket 3 + USB condenser mic at home for VO",
+        "mic_rule": "Record VO separately in a quiet room at -14 LUFS; layer 10% real clip ambience underneath",
+        "lighting_rule": "Clean bright daylight exposures so fast 1.6s clips read instantaneously on mobile",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "1-line scroll-stopper hook badge in top-center safe zone (4–6 words max)",
+        "thumbnail_formula": "Brightest movement frame from middle of reel with clean readable title pill",
+        "first_5s_match": "VO line 1 + top-center hook text + highest-motion clip all fire at 0.0s."
+      }
     },
     {
       "id": "V-14",
@@ -2785,7 +3343,46 @@
         "Chopping into 15 fast cuts — this style relies on ~1 cut per 10 seconds",
         "Word-by-word karaoke captions instead of the single persistent centered quote box",
         "Ending on a talking face instead of returning to the object close-up"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Moving phone camera tight on physical object (pizza box, sneaker, receipt) + centered black-box quote",
+          "spoken": "(Natural room voices debating the object — zero scripted opener)"
+        },
+        {
+          "visual": "Close-up of broken/weird item on table -> pan up toward room",
+          "spoken": "\"Wait, why did you actually buy this?\" (Pure live room audio)"
+        },
+        {
+          "visual": "Tight handheld detail shot -> steady orbit -> cut to reaction",
+          "spoken": "(Authentic unedited room reaction from frame 1)"
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "0 BPM — NO MUSIC",
+        "genres": [
+          "None — measured spec uses 100% pure natural room sound"
+        ],
+        "search_keywords": [
+          "no music",
+          "pure room ambience -14.6 LUFS"
+        ],
+        "sfx_kit": [
+          "None — zero SFX"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Vertical 9:16 1x handheld phone moving smoothly — zero gimbal needed, natural hand drift",
+        "pro_setup": "Any vertical phone (do NOT over-produce with cinema rig; phone intimacy is the secret)",
+        "mic_rule": "Phone mic in room normalized cleanly to -14.6 LUFS — keep real room resonance",
+        "lighting_rule": "Real room lighting as-is (balanced exposure only)",
+        "shutter_rule": "Default 30fps mobile shutter"
+      },
+      "packaging": {
+        "title_formula": "One conversational quote in quotation marks inside a solid black box, dead-center all 28s",
+        "thumbnail_formula": "Frame 1 object close-up with the exact centered black-box quote visible",
+        "first_5s_match": "The centered quote creates immediate curiosity while the moving close-up invites viewers to lean in."
+      }
     },
     {
       "id": "V-15",
@@ -2964,7 +3561,50 @@
         "2 seconds of staring at the camera silently before starting",
         "Holding a single boring mirror clip for 8 seconds",
         "Placing captions behind the TikTok/Reels right-side buttons"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Hand grabbing camera/keys mid-motion + direct eye contact",
+          "spoken": "Come with me to pitch a client in 40 minutes while running completely late."
+        },
+        {
+          "visual": "Mirror/counter setup -> snappy jacket/coffee grab cut",
+          "spoken": "Three things have to go right this morning or today falls apart."
+        },
+        {
+          "visual": "Car door closing -> quick lean toward lens",
+          "spoken": "Here is what actually happens behind the scenes before an event kicks off."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "115–132 BPM",
+        "genres": [
+          "Trending upbeat pop/house",
+          "Crisp hip-hop bounce",
+          "High-energy funk"
+        ],
+        "search_keywords": [
+          "upbeat grwm house",
+          "energetic reels pop beat",
+          "fast transition groove"
+        ],
+        "sfx_kit": [
+          "Natural snap/door slam boost",
+          "Subtle crisp pop on opening hook sticker"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Vertical 9:16 phone in 60fps + magnetic MagSafe mount for instant counter/car sticking",
+        "pro_setup": "Phone or Osmo Pocket 3 vertical mode + clip-on wireless mic",
+        "mic_rule": "Wireless clip mic keeps energy loud and crisp (-13.5 LUFS) even while walking/driving",
+        "lighting_rule": "Bright, clean front/window light so skin tones pop at 60fps",
+        "shutter_rule": "1/120s at 60fps for ultra-crisp motion match cuts"
+      },
+      "packaging": {
+        "title_formula": "Come with me to [Specific High-Stakes Event / Errand]",
+        "thumbnail_formula": "Energetic mid-action frame + 3-word bold hook sticker in upper safe zone",
+        "first_5s_match": "Body motion + upbeat music + first sentence all land within 1.8 seconds."
+      }
     },
     {
       "id": "V-16",
@@ -3166,7 +3806,51 @@
         "Baking a tiny blurry webcam permanently over the bottom-right corner of the screen capture",
         "Unreadable 8pt terminal font at 100% full-screen scale",
         "10 minutes of setup before showing the actual working output"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "50/50 split: terminal/code running on left, real-world device/output reacting on right",
+          "spoken": "Watch what happens on my desk the second I press Enter on this script."
+        },
+        {
+          "visual": "Full screen live URL working -> zoom out to PiP founder at desk",
+          "spoken": "I built this entire workflow in one afternoon — let me show you every moving piece."
+        },
+        {
+          "visual": "Clean phone clip of IRL problem -> cut to 150% zoomed UI fixing it",
+          "spoken": "This manual task took two hours a day, so I automated it down to ten seconds."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "96–120 BPM",
+        "genres": [
+          "Clean tech synth",
+          "Minimal electronic focus",
+          "Modern ambient beat"
+        ],
+        "search_keywords": [
+          "clean software demo beat",
+          "minimal synth focus",
+          "tech build montage"
+        ],
+        "sfx_kit": [
+          "Crisp UI switch pop",
+          "Soft terminal success chime",
+          "Subtle zoom swoosh"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone on desk arm (16:9) + Clean Mac/PC screen recording at 125–150% browser zoom",
+        "pro_setup": "Webcam/mirrorless A-roll + OBS recording separate canvas tracks + broadcast mic",
+        "mic_rule": "Dedicated desk dynamic/USB mic + noise gate so mechanical keyboard doesn't overpower speech",
+        "lighting_rule": "Slightly dim desk ambient with clean key light on face so bright screens stay crisp",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "I Built [Specific Automation/Tool] That Actually Works (Live Demo + Code)",
+        "thumbnail_formula": "Split visual: clean outcome/UI + IRL proof or clear 2-word arrow result",
+        "first_5s_match": "Show the finished split-screen result working IRL in the first 5 seconds."
+      }
     },
     {
       "id": "V-17",
@@ -3354,7 +4038,49 @@
         "Animating EVERY single sentence — reserve motion cards for the 10–15% hero moments",
         "Clashing neon comic templates over calm realistic footage",
         "Covering your eyes or mouth with floating stat cards"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "Handheld A-roll speaking -> hard hit into full-screen Motion Studio card",
+          "spoken": "We ran 14 experiments this month and only two actually moved revenue."
+        },
+        {
+          "visual": "Walking into studio -> floating animated stat badge pops beside head",
+          "spoken": "Here is the exact breakdown of what changed from $0 to this month."
+        },
+        {
+          "visual": "Desk shot with clean negative space -> 1.6s chapter slate slam",
+          "spoken": "If you're stuck on step two, this visual breakdown will save you a month."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "92–116 BPM",
+        "genres": [
+          "Modern editorial electronic",
+          "Warm corporate-free indie",
+          "Minimal rhythmic synth"
+        ],
+        "search_keywords": [
+          "clean editorial motion beat",
+          "modern case study instrumental"
+        ],
+        "sfx_kit": [
+          "Mechanical click/thud at -18 dB on card entries",
+          "Subtle chapter slate hit"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "4K30 tripod/handheld A-roll framed off-center (rule of thirds) leaving room for floating cards",
+        "pro_setup": "24-35mm f/2.8 4K30 + soft key light + HyperFrames / Motion Studio overlay pipeline",
+        "mic_rule": "Crisp close mic so WhisperX word-timestamps align within <30ms for exact card hits",
+        "lighting_rule": "Clean contrasty lighting with uncluttered background so crisp motion cards stand out",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "How We [Achieved Specific Result] (Full Breakdown)",
+        "thumbnail_formula": "Creator portrait on left + clean high-contrast UI/stat card on right",
+        "first_5s_match": "Trigger the first hero stat/title card inside the opening 5 seconds."
+      }
     },
     {
       "id": "V-18",
@@ -3545,7 +4271,1446 @@
         "Spending 40 seconds on a Tuesday morning coffee when nothing happened Tuesday",
         "Mixing 16:9 and 9:16 with ugly raw black sidebars instead of clean blurred/split framing",
         "Recording a tired, low-energy VO reading word-for-word like a robot"
-      ]
+      ],
+      "hooks": [
+        {
+          "visual": "5 rapid 1.4s clips spanning Mon–Sun -> MON · 01 badge",
+          "spoken": "Monday started with a broken server, and by Friday we shipped to 500 users."
+        },
+        {
+          "visual": "Quick flash of worst snag + best win -> calm Sunday desk",
+          "spoken": "Seven days of raw phone clips compressed into five honest minutes."
+        },
+        {
+          "visual": "Coffee Monday -> stage/launch Friday cut",
+          "spoken": "Here is everything that actually moved the needle this week."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "98–120 BPM",
+        "genres": [
+          "Driving indie chill-hop",
+          "Upbeat lo-fi synth",
+          "Clean montage groove"
+        ],
+        "search_keywords": [
+          "weekly recap instrumental",
+          "upbeat montage chill beat"
+        ],
+        "sfx_kit": [
+          "Subtle day-pill tick",
+          "Brief clean pause before live room soundbites"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Horizontal 16:9 phone capture all week dumped into 1 folder + Sunday desk mic for 4-min VO",
+        "pro_setup": "Any pocket cam + desktop mic for Sunday recap narration",
+        "mic_rule": "Shoot horizontal phone clips with audio on so live Thu/Fri moments punch through cleanly",
+        "lighting_rule": "Mixed real-world lighting; let AI auto-normalize exposure/white balance across the week",
+        "shutter_rule": "30fps across all phone clips for uniform timeline sync"
+      },
+      "packaging": {
+        "title_formula": "Week [XX]: [Biggest Event or Lesson] in 5 Minutes",
+        "thumbnail_formula": "1 strong real-world week photo + clean monospace 'WEEK XX' pill",
+        "first_5s_match": "Flash the week's main highlight + headline VO within 4 seconds."
+      }
+    },
+    {
+      "id": "V-19",
+      "slug": "raw-gym-monologue",
+      "name": "Raw Gym / Car Uncut Monologue",
+      "family": "raw-conversational",
+      "tagline": "Long-form unvarnished post-workout or parked-car truth — slow cuts, zero music, raw breath & grit.",
+      "best_for": [
+        "Deep unfiltered philosophical/founder thoughts after training or heavy work",
+        "Creators building hardcore loyal audiences who hate flashy edits",
+        "Zero-prep 15–25 minute uploads recorded in one take on a phone"
+      ],
+      "reference_feel": "Unpolished direct-to-lens confession — zero background music, steady eye contact, raw room/gym echo, and minimal cuts.",
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "runtime_sec": {
+          "min": 600,
+          "ideal": 1080,
+          "max": 1800
+        },
+        "platforms": [
+          "YouTube"
+        ],
+        "retention_curve": "Slow warm burn; viewers treat it like an intimate 1-on-1 podcast they watch while working or driving."
+      },
+      "effort": "solo-phone",
+      "pacing": "slow",
+      "cut_rules": {
+        "avg_shot_length_sec": 11.5,
+        "cuts_per_min": 5,
+        "max_static_shot_sec": 28,
+        "silence_trim_ms": 1200,
+        "filler_word_removal": "keep",
+        "j_l_cut_offset_ms": 0,
+        "primary_transition": "straight unmasked jump cut only on major thought pauses",
+        "rhythm_note": "Do NOT chop every pause — let the speaker think out loud, catch a breath, and land the thought organically."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 92,
+        "b_roll_pct": 8,
+        "screen_or_graphic_pct": 0,
+        "b_roll_hold_sec": [
+          3,
+          6
+        ],
+        "lens_feel": "24mm phone lens propped on dash, gym bench, or steering wheel",
+        "camera_movement": "Static propped frame + occasional handheld repositioning",
+        "framing_notes": "Raw eye-level framing; embrace imperfect real-life sweat, hoodie, or car interior without studio staging."
+      },
+      "audio_rules": {
+        "target_lufs": -14.5,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -99,
+        "music_bed_db_solo": -99,
+        "sfx_density": "none",
+        "room_tone_keep": true,
+        "beat_sync": false,
+        "sound_notes": "Zero music, zero SFX. Apply gentle wind/AC de-noise only if distracting; preserve natural vocal grit and room acoustics."
+      },
+      "visual_rules": {
+        "color_grade": "Raw natural SDR contrast — no teal-and-orange LUT",
+        "caption_enabled": false,
+        "caption_style": "None (optional single 4-second topic title at 0:00 only)",
+        "caption_placement": "Lower-left subtle text if used",
+        "max_words_per_line": 6,
+        "chapter_cards": "None — YouTube description timestamps only",
+        "graphic_density": "None — 100% pure human presence"
+      },
+      "beats": [
+        {
+          "id": "raw-premise",
+          "label": "Immediate Honest Premise",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 10,
+          "goal": "State the raw realization or internal conflict right away without apologizing for the setting.",
+          "camera": "Single propped eye-level frame",
+          "cut_rule": "Trim only the 3s phone-propping setup; keep natural opening breath",
+          "audio_cue": "Pure natural voice & room tone",
+          "ai_instruction": "Trim only physical camera-placement wobble at start; begin on first complete thought."
+        },
+        {
+          "id": "deep-unpack",
+          "label": "Long-Form Unpack",
+          "color_role": "aroll",
+          "pct_start": 10,
+          "pct_end": 82,
+          "goal": "Explore the core tension from personal experience with zero rush.",
+          "camera": "Continuous A-roll + 1–2 short real-life cutaway glimpses",
+          "cut_rule": "11.5s ASL; only remove dead silences >1200ms or accidental interruptions",
+          "audio_cue": "Zero music; gentle vocal leveling at -14.5 LUFS",
+          "ai_instruction": "Remove only >1200ms pauses and off-topic interruptions; never chop thinking pauses."
+        },
+        {
+          "id": "grounded-close",
+          "label": "Quiet Landing",
+          "color_role": "payoff",
+          "pct_start": 82,
+          "pct_end": 100,
+          "goal": "Distill the final takeaway and hit stop without begging for subscribers.",
+          "camera": "Steady direct eye-line",
+          "cut_rule": "Hold final 1.5s pause before clean cut out",
+          "audio_cue": "Natural room tone fade",
+          "ai_instruction": "Keep final summary intact; trim hand reaching to stop recording."
+        }
+      ],
+      "ai_editability": {
+        "score": 9,
+        "tier": "high",
+        "automated_pct": 94,
+        "ai_handles": [
+          "Trimming camera-prop setup, hand reach at end, and rare >1.2s dead air",
+          "Cleaning light car/AC background hum while preserving raw voice grit",
+          "Generating YouTube chapter timestamps from transcript pivots",
+          "Mastering loudness cleanly to -14.5 LUFS"
+        ],
+        "human_handles": [
+          "Deciding if any overly sensitive real-world name/story should be snipped"
+        ],
+        "recommended_stack": [
+          "WhisperX",
+          "Gentle Denoise (RNNoise)",
+          "FFmpeg"
+        ],
+        "ffmpeg_hint": "silenceremove=1.2s + light highpass=f=75 + loudnorm=I=-14.5:TP=-1"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Trim Start/End Camera Handling",
+          "owner": "AI",
+          "tool": "Vision + Audio",
+          "instruction": "Remove phone propping wobble at start and hand-reach at end."
+        },
+        {
+          "step": 2,
+          "title": "Conservative Silence Pass",
+          "owner": "AI",
+          "tool": "WhisperX + FFmpeg",
+          "instruction": "Cut only true dead air >1200ms and external interruptions; preserve natural pauses."
+        },
+        {
+          "step": 3,
+          "title": "Light Hum Cleanup & LUFS",
+          "owner": "AI",
+          "tool": "FFmpeg",
+          "instruction": "Apply gentle highpass (75 Hz) and normalize to -14.5 LUFS with zero music."
+        },
+        {
+          "step": 4,
+          "title": "Generate YT Chapter Timestamps",
+          "owner": "AI",
+          "tool": "LLM",
+          "instruction": "Output 4–6 clean timestamp labels for the YouTube description."
+        },
+        {
+          "step": 5,
+          "title": "Privacy Spot Check",
+          "owner": "Human",
+          "tool": "Quick Scrub",
+          "instruction": "Verify no unintended private details were left in."
+        }
+      ],
+      "preshoot_checklist": [
+        "Prop the phone steady on steering wheel/gym bag at eye level — not pointing up from your lap",
+        "Turn car AC fan down to 1 or off while parked so mic stays clean",
+        "Talk directly like you're leaving a voice memo for one smart friend",
+        "Skip 'hey guys welcome back' — start straight with what's on your mind"
+      ],
+      "avoid": [
+        "Chopping every 300ms pause into robotic hyper-edited jump cuts",
+        "Adding epic motivational piano music underneath a raw real talk",
+        "Filming while driving unsafely (park first)"
+      ],
+      "hooks": [
+        {
+          "visual": "Propped car frame, seat leaned slightly back, direct eye contact",
+          "spoken": "I just had a realization in the middle of my set that changed how I'm thinking about all of next year."
+        },
+        {
+          "visual": "Gym corner bench, slightly out of breath, honest smile",
+          "spoken": "Nobody actually talks about how boring the middle part gets once the hype wears off."
+        },
+        {
+          "visual": "Parked night car dashboard glow",
+          "spoken": "If you're doing everything right on paper and still feel behind, listen to this for five minutes."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "0 BPM — NO MUSIC",
+        "genres": [
+          "None — pure raw voice & natural room tone"
+        ],
+        "search_keywords": [
+          "no music"
+        ],
+        "sfx_kit": [
+          "None"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "16:9 horizontal rear or front phone propped steady + wireless clip mic (or quiet car)",
+        "pro_setup": "Not needed — phone simplicity IS the credibility of this format",
+        "mic_rule": "Car parked with AC off sounds surprisingly studio-clean; outdoors use clip lav",
+        "lighting_rule": "Natural windshield daylight or gym ambient — zero ring lights",
+        "shutter_rule": "Default 30fps"
+      },
+      "packaging": {
+        "title_formula": "raw talk on [uncomfortable truth / real life topic] (lowercase or plain)",
+        "thumbnail_formula": "Unposed candid frame straight from the video, zero big red arrows or fake expression",
+        "first_5s_match": "Start speaking mid-truth immediately with zero polish."
+      }
+    },
+    {
+      "id": "V-20",
+      "slug": "zoom-cut-comedy-diary",
+      "name": "Self-Aware Zoom-Cut Comedy Diary",
+      "family": "high-retention-youtube",
+      "tagline": "Fast deadpan punch-ins, self-roasting white text overlays, mundane errands turned hilarious.",
+      "best_for": [
+        "Witty solo creators who turn normal errands, cooking, and life fails into comedy",
+        "Personality channels thriving on sarcastic inner-monologue editing",
+        "Solo filming without needing a crew or crazy budget"
+      ],
+      "reference_feel": "Dry self-aware YouTube comedy diary — rapid 130% crop zooms on awkward silences, centered sarcastic editor notes, and snappy pacing.",
+      "format": {
+        "aspect": "16:9",
+        "resolution": "3840x2160",
+        "fps": 30,
+        "runtime_sec": {
+          "min": 420,
+          "ideal": 660,
+          "max": 960
+        },
+        "platforms": [
+          "YouTube"
+        ],
+        "retention_curve": "Consistent laugh/pattern-interrupt spikes every 20–30 seconds."
+      },
+      "effort": "solo-phone",
+      "pacing": "fast",
+      "cut_rules": {
+        "avg_shot_length_sec": 2.4,
+        "cuts_per_min": 25,
+        "max_static_shot_sec": 4.5,
+        "silence_trim_ms": 190,
+        "filler_word_removal": "strict",
+        "j_l_cut_offset_ms": 200,
+        "primary_transition": "hard cut + 130% sudden crop zoom on deadpan beats",
+        "rhythm_note": "Cut sentences 2 frames early for comedic snappiness; use sudden silent 130% close-up zooms to roast yourself."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 58,
+        "b_roll_pct": 30,
+        "screen_or_graphic_pct": 12,
+        "b_roll_hold_sec": [
+          1.2,
+          2.5
+        ],
+        "lens_feel": "24mm handheld/tripod 4K (gives sharp 135% digital zoom headroom)",
+        "camera_movement": "Quick fridge/counter prop setups, walking selfie, ironic slow zoom-ins",
+        "framing_notes": "Look directly into the lens for 1 full silent second after a dumb mistake so the editor zoom hits."
+      },
+      "audio_rules": {
+        "target_lufs": -14,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -20,
+        "music_bed_db_solo": -10,
+        "sfx_density": "moderate",
+        "room_tone_keep": false,
+        "beat_sync": false,
+        "sound_notes": "Upbeat quirky jazz/bossa/funk bed that abruptly hard-cuts to dead silence whenever a self-roasting joke lands."
+      },
+      "visual_rules": {
+        "color_grade": "Clean natural bright tones; brief black-and-white flash only for dramatic comedy bits",
+        "caption_enabled": true,
+        "caption_style": "Short sarcastic white-on-black or clean bold center editor-note popups",
+        "caption_placement": "Center or upper-center for 1.2s editor roast tags",
+        "max_words_per_line": 5,
+        "chapter_cards": "Ironic lowercase title cards",
+        "graphic_density": "Medium — punch-in zooms + sarcastic text notes"
+      },
+      "beats": [
+        {
+          "id": "petty-hook",
+          "label": "Absurd Micro-Problem Hook",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 10,
+          "goal": "Turn a tiny relatable annoyance or dumb decision into an urgent hilarious mission.",
+          "camera": "Tight kitchen/car frame -> 130% deadpan zoom",
+          "cut_rule": "1.8s fast setup ending on silent self-roast zoom",
+          "audio_cue": "Quirky groove cuts dead for 0.8s punchline",
+          "ai_instruction": "Open on sharpest self-deprecating line; apply 130% crop zoom on trailing pause."
+        },
+        {
+          "id": "errand-escalation",
+          "label": "Errands & Inner Monologue",
+          "color_role": "aroll",
+          "pct_start": 10,
+          "pct_end": 55,
+          "goal": "Weave 2–3 everyday tasks with dry commentary and ironic visual receipts.",
+          "camera": "Counter tripod + store/car handheld + B-roll inserts",
+          "cut_rule": "25 cuts/min; trim gaps to 190ms except deliberate deadpan stares",
+          "audio_cue": "Upbeat bossa/jazz loop ducked to -20 dB",
+          "ai_instruction": "Alternate 100% and 128% zoom on comedic emphasis words; insert sarcastic text overlays."
+        },
+        {
+          "id": "minor-disaster",
+          "label": "The Petty Disaster",
+          "color_role": "turn",
+          "pct_start": 55,
+          "pct_end": 82,
+          "goal": "Something minor goes wrong (burnt food, wrong order, locked out) and gets treated like a movie tragedy.",
+          "camera": "Handheld close-up on disaster + dramatic silent stare",
+          "cut_rule": "Rapid 1.5s back-and-forth cuts -> 2s frozen zoom stare",
+          "audio_cue": "Abrupt music stop + optional soft dramatic violin/silence",
+          "ai_instruction": "Detect frustration moment; mute music completely and add B&W flash/zoom if ironic."
+        },
+        {
+          "id": "anti-climax-exit",
+          "label": "Dry Payoff & Cut",
+          "color_role": "payoff",
+          "pct_start": 82,
+          "pct_end": 100,
+          "goal": "Resolve the trivial mission and cut out on a stray dry joke.",
+          "camera": "Desk/couch medium shot",
+          "cut_rule": "Smash cut mid-reaction on final joke",
+          "audio_cue": "Music abruptly ends on last line",
+          "ai_instruction": "Cut right after final punchline; strip generic sign-offs."
+        }
+      ],
+      "ai_editability": {
+        "score": 8,
+        "tier": "high",
+        "automated_pct": 80,
+        "ai_handles": [
+          "Cutting dialogue down to 190ms crisp snappy pacing",
+          "Auto-applying 128%–135% 4K punch-in zooms on reaction pauses and punchlines",
+          "Generating sarcastic editor-note text overlays from transcript humor",
+          "Automated music mutes on awkward pause markers"
+        ],
+        "human_handles": [
+          "Fine-tuning exact comedic timing (sometimes 4 frames makes or breaks a deadpan cut)"
+        ],
+        "recommended_stack": [
+          "WhisperX",
+          "LLM Comedy Marker",
+          "FFmpeg",
+          "Resolve / Premiere"
+        ],
+        "ffmpeg_hint": "silenceremove=0.19s + dynamic 1.3x crop zoom on punchline windows + audio mute gaps + loudnorm=-14 LUFS"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Tighten Dialogue to 190ms",
+          "owner": "AI",
+          "tool": "WhisperX + FFmpeg",
+          "instruction": "Trim dead air aggressively EXCEPT intentional 1s silent camera stares."
+        },
+        {
+          "step": 2,
+          "title": "Flag Punch-In & Roast Moments",
+          "owner": "AI",
+          "tool": "LLM",
+          "instruction": "Pick 10–14 sarcastic remarks for 130% crop zooms and short center text notes."
+        },
+        {
+          "step": 3,
+          "title": "Drop Music on Awkward Beats",
+          "owner": "AI",
+          "tool": "FFmpeg",
+          "instruction": "Hard-mute music bed for 1–2s during self-roast pauses."
+        },
+        {
+          "step": 4,
+          "title": "Mix & Normalize",
+          "owner": "AI",
+          "tool": "FFmpeg",
+          "instruction": "Level full timeline to -14 LUFS with crisp voice presence."
+        },
+        {
+          "step": 5,
+          "title": "Comedy Frame Nudge",
+          "owner": "Human",
+          "tool": "NLE",
+          "instruction": "Nudge 4–5 punchline cuts by 3–5 frames for maximum dry timing."
+        }
+      ],
+      "preshoot_checklist": [
+        "Shoot in 4K so 135% comedy punch-in zooms stay razor sharp",
+        "Hold an awkward straight face at the lens for 1.5s whenever something goes slightly wrong",
+        "Put the camera inside funny mundane spots (fridge shelf, microwave, car floor)",
+        "Keep dry observations concise — one punchy sentence beats three"
+      ],
+      "avoid": [
+        "Overusing loud cartoon boing/vine-boom SFX on every single zoom",
+        "Laughing at your own deadpan stare before holding it 1 second",
+        "Letting dull unfunny errand walking drag past 5 seconds"
+      ],
+      "hooks": [
+        {
+          "visual": "Camera sitting inside fridge looking out at tired creator",
+          "spoken": "I have $14, half an onion, and zero self-control — let's make dinner."
+        },
+        {
+          "visual": "130% zoom onto crooked shelf/spill",
+          "spoken": "How to turn a five-minute errand into a four-hour identity crisis."
+        },
+        {
+          "visual": "Holding broken coffee lid in parking lot",
+          "spoken": "Today is off to an incredible start and I haven't even turned the car on."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "102–126 BPM",
+        "genres": [
+          "Quirky bossa nova",
+          "Plucky indie jazz",
+          "Playful upright bass"
+        ],
+        "search_keywords": [
+          "quirky comedy bossa",
+          "dry humor jazz groove",
+          "upbeat errand funk"
+        ],
+        "sfx_kit": [
+          "Abrupt music silence (strongest comedy tool)",
+          "Subtle tape-stop",
+          "Rare crisp pop on text notes"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "4K30 phone + MagSafe mount (fridge/mirror/car) + small lav mic",
+        "pro_setup": "24mm f/2.8 4K30 on tiny tabletop tripod + mini shotgun",
+        "mic_rule": "Clean close mic so whispered sarcastic side-comments read clearly",
+        "lighting_rule": "Bright everyday room lighting — comedy needs clear facial expressions",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "a totally normal day except [absurd mundane twist]",
+        "thumbnail_formula": "Unflattering/funny candid freeze frame + 2–3 lowercase dry text words",
+        "first_5s_match": "Hit the first dry joke + 130% punch-in inside the opening 5 seconds."
+      }
+    },
+    {
+      "id": "V-21",
+      "slug": "speed-ramp-broll-gear",
+      "name": "B-Roll Speed-Ramp Coffee & Gear",
+      "family": "cinematic-story",
+      "tagline": "Crisp 60fps->24fps speed-ramped tactile B-roll sequences paired with enthusiastic studio A-roll.",
+      "best_for": [
+        "Camera/tech creators, studio setups, coffee craft, and automotive/gear channels",
+        "Showcasing physical products or craft with hypnotic motion energy",
+        "Sponsor-ready high production value without a big crew"
+      ],
+      "reference_feel": "Precision filmmaker B-roll showcase — sweeping 120fps/60fps macro push-ins snapped into 24fps speed ramps synced to bass hits.",
+      "format": {
+        "aspect": "16:9",
+        "resolution": "3840x2160",
+        "fps": 24,
+        "runtime_sec": {
+          "min": 300,
+          "ideal": 510,
+          "max": 780
+        },
+        "platforms": [
+          "YouTube"
+        ],
+        "retention_curve": "High visual polish holds viewers through gear/process sequences between punchy A-roll commentary."
+      },
+      "effort": "planned",
+      "pacing": "medium",
+      "cut_rules": {
+        "avg_shot_length_sec": 2.9,
+        "cuts_per_min": 21,
+        "max_static_shot_sec": 5.5,
+        "silence_trim_ms": 260,
+        "filler_word_removal": "strict",
+        "j_l_cut_offset_ms": 400,
+        "primary_transition": "speed-ramp whip / optical flow blur cut on beat",
+        "rhythm_note": "Shoot B-roll at 60fps and time-warp fast-slow-fast (400% -> 40% -> 300%) across beat drops."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 42,
+        "b_roll_pct": 50,
+        "screen_or_graphic_pct": 8,
+        "b_roll_hold_sec": [
+          1.4,
+          3.2
+        ],
+        "lens_feel": "24mm–50mm fast prime (f/1.4–f/2.0) for creamy background separation",
+        "camera_movement": "Gimbal/handheld orbital push-ins, whip tilts, clean slider glides",
+        "framing_notes": "Start/end every B-roll move with a deliberate whip or foreground object wipe so speed-ramps connect seamlessly."
+      },
+      "audio_rules": {
+        "target_lufs": -14,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -19,
+        "music_bed_db_solo": -7,
+        "sfx_density": "heavy",
+        "room_tone_keep": false,
+        "beat_sync": true,
+        "sound_notes": "Layer clean mechanical Foley (lens click, coffee tamper, switch snap) + subtle bass whooshes directly beneath speed-ramp curves."
+      },
+      "visual_rules": {
+        "color_grade": "Rich commercial contrast, sculpted shadows, clean skin tones, subtle teal/amber studio accent",
+        "caption_enabled": false,
+        "caption_style": "Sleek minimalist gear/spec callout lines with thin hairline pointers",
+        "caption_placement": "Clean lower-left or floating near product edge",
+        "max_words_per_line": 5,
+        "chapter_cards": "Sleek dark animated spec dividers",
+        "graphic_density": "Medium — hairline spec callouts"
+      },
+      "beats": [
+        {
+          "id": "hero-sequence",
+          "label": "8-Second Hero B-Roll Sequence",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 9,
+          "goal": "Dazzle visually in the first 8 seconds while stating what this setup/gear solves.",
+          "camera": "4 rapid 60fps->24fps speed-ramped macro shots -> crisp studio A-roll",
+          "cut_rule": "1.4s cuts synced to 4 snare/bass hits",
+          "audio_cue": "Crisp whoosh + bass drop -> clean A-roll voice",
+          "ai_instruction": "Build 4-clip beat-synced teaser sequence before cutting cleanly to studio A-roll."
+        },
+        {
+          "id": "context-aroll",
+          "label": "Why & Studio Setup",
+          "color_role": "setup",
+          "pct_start": 9,
+          "pct_end": 28,
+          "goal": "Explain the goal or workflow bottleneck in crisp, zero-fluff A-roll.",
+          "camera": "Key-lit studio desk A-roll + 2 tight insert cutaways",
+          "cut_rule": "Trim silences >260ms; L-cut 400ms into first process sequence",
+          "audio_cue": "Music bed steady at -19 dB",
+          "ai_instruction": "Keep A-roll explanations concise; insert spec callouts on named gear/metrics."
+        },
+        {
+          "id": "tactile-montage",
+          "label": "Craft / Gear B-Roll Sequence",
+          "color_role": "broll",
+          "pct_start": 28,
+          "pct_end": 66,
+          "goal": "Demonstrate the workflow or morning craft through rhythmic speed-ramped sequences.",
+          "camera": "60fps macro pours, clicks, lighting changes, desk builds",
+          "cut_rule": "Speed-ramp clips (fast entry -> 40% slow-mo hero -> fast exit) onto music beats",
+          "audio_cue": "Music swells to -7 dB solo; layer crisp Foley clicks",
+          "ai_instruction": "Detect 60fps clips and map speed-ramp curves + Foley hit markers to music downbeats."
+        },
+        {
+          "id": "honest-verdict",
+          "label": "Real-World Tradeoffs",
+          "color_role": "turn",
+          "pct_start": 66,
+          "pct_end": 86,
+          "goal": "Give an authentic pros/cons breakdown so the video feels helpful, not a commercial.",
+          "camera": "Handheld test footage + honest A-roll",
+          "cut_rule": "3.2s ASL; straightforward cuts",
+          "audio_cue": "Pull music down to -21 dB for clear critique",
+          "ai_instruction": "Create clean 2-column Pros/Tradeoffs visual overlay from transcript."
+        },
+        {
+          "id": "final-beauty-exit",
+          "label": "Hero Reveal & Clean Outro",
+          "color_role": "payoff",
+          "pct_start": 86,
+          "pct_end": 100,
+          "goal": "Show the finished setup in its best light and sign off sharply.",
+          "camera": "Slow wide pull-back of studio/desk",
+          "cut_rule": "Hold final pull-back 4s, resolve cleanly",
+          "audio_cue": "Music swells to end hit",
+          "ai_instruction": "Place cleanest wide beauty shot as closing frame."
+        }
+      ],
+      "ai_editability": {
+        "score": 7,
+        "tier": "assisted",
+        "automated_pct": 68,
+        "ai_handles": [
+          "Separating 24fps A-roll from 60fps B-roll automatically via ffprobe",
+          "Trimming A-roll silences >260ms and building the spoken spine",
+          "Beat-detecting music tracks and placing cut markers on downbeats",
+          "Generating sleek hairline spec callouts and LUFS/ducking automation"
+        ],
+        "human_handles": [
+          "Sculpting smooth optical-flow speed-ramp curves inside Resolve/Premiere",
+          "Fine-tuning directional whip-pan blur frames and custom Foley whooshes"
+        ],
+        "recommended_stack": [
+          "ffprobe FPS sorter",
+          "WhisperX",
+          "Beat Detector",
+          "DaVinci Resolve / Premiere"
+        ],
+        "ffmpeg_hint": "ffprobe stream r_frame_rate==60 -> mark for speed-ramp + silenceremove=0.26s + loudnorm=-14 LUFS"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Auto-Separate 24fps vs 60fps",
+          "owner": "AI",
+          "tool": "ffprobe",
+          "instruction": "Tag 24fps dialogue A-roll and 60fps B-roll clips into separate bins."
+        },
+        {
+          "step": 2,
+          "title": "Tighten A-Roll Spine",
+          "owner": "AI",
+          "tool": "WhisperX + LLM",
+          "instruction": "Cut silences >260ms and align spoken points to beat slots."
+        },
+        {
+          "step": 3,
+          "title": "Generate Beat-Grid Markers",
+          "owner": "AI",
+          "tool": "Beat Detector + XML",
+          "instruction": "Export Resolve/Premiere XML with music beat markers and suggested 60fps B-roll placements."
+        },
+        {
+          "step": 4,
+          "title": "Speed-Ramp & Foley Pass",
+          "owner": "Human",
+          "tool": "Resolve / Premiere",
+          "instruction": "Sculpt 400%->40%->300% speed-ramp curves and tuck whoosh/click SFX underneath."
+        },
+        {
+          "step": 5,
+          "title": "Grade & Master Audio",
+          "owner": "Human",
+          "tool": "Resolve",
+          "instruction": "Apply unified contrast grade and export at -14 LUFS."
+        }
+      ],
+      "preshoot_checklist": [
+        "Shoot ALL talking A-roll at 24fps (1/50s) and ALL tactile B-roll at 60fps (1/125s)",
+        "Whip or sweep the camera cleanly at the start and end of every B-roll clip for ramp transitions",
+        "Use clean practical backlighting or side light on glass/metal/coffee",
+        "Record isolated clicks/snaps close up with mic for custom Foley"
+      ],
+      "avoid": [
+        "Speed-ramping 24fps jittery footage down to 40% slow-mo (causes choppy frame blending)",
+        "Pure B-roll flexing with zero useful insight or honest tradeoff",
+        "Overpowering whooshes louder than the actual voice"
+      ],
+      "hooks": [
+        {
+          "visual": "4 rapid 60fps macro shots of coffee/gear snapping to bass hits",
+          "spoken": "I rebuilt my entire workflow around three tiny changes — and cut setup time in half."
+        },
+        {
+          "visual": "Orbital camera sweep around clean desk turning on practical lights",
+          "spoken": "After testing twelve setups this year, this is the only one I'm keeping."
+        },
+        {
+          "visual": "Hands snapping camera onto rig -> fast whip to studio wide",
+          "spoken": "Why simple gear always beats a complicated rig when you're actually shipping."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "105–128 BPM",
+        "genres": [
+          "Bass-heavy future garage",
+          "Crisp trap-soul instrumental",
+          "Clean electronic percussion"
+        ],
+        "search_keywords": [
+          "peter mckinnon style beat",
+          "clean bass b-roll instrumental",
+          "crisp snare future beats"
+        ],
+        "sfx_kit": [
+          "Smooth cloth/air whoosh",
+          "Mechanical shutter/latch click",
+          "Subtle sub-bass drop"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone 4K60 B-roll mode + magnetic ND filter + smooth handheld push-ins",
+        "pro_setup": "Mirrorless 4K60 B-roll / 4K24 A-roll + 24mm f/1.4 + variable ND + gimbal or heavy tripod",
+        "mic_rule": "Studio condenser/shotgun boomed just out of frame for A-roll + handheld mic for Foley",
+        "lighting_rule": "Soft side key light + rim/backlight to make metal, glass, and steam gleam",
+        "shutter_rule": "1/50s for 24fps A-roll; 1/125s for 60fps speed-ramp B-roll"
+      },
+      "packaging": {
+        "title_formula": "My [Year] Minimalist [Craft/Desk/Camera] Setup — What Actually Changed",
+        "thumbnail_formula": "Moody rim-lit hero shot of the gear/desk + crisp 2-word label",
+        "first_5s_match": "Open on the exact rim-lit hero shot via a clean 3-clip speed-ramp burst."
+      }
+    },
+    {
+      "id": "V-22",
+      "slug": "stranger-adventure",
+      "name": "Stranger-Driven Adventure / Social Proof",
+      "family": "high-retention-youtube",
+      "tagline": "Dual-mic cold approaches, spontaneous human kindness, escalating dares, and real emotional stakes.",
+      "best_for": [
+        "Social experiments, networking adventures, street challenges, and travel quests",
+        "Creators great at talking to strangers and turning awkwardness into warmth",
+        "High shareability and emotional payoff episodes"
+      ],
+      "reference_feel": "Human-connection adventure — clear personal stakes, crisp dual-mic street dialogue, authentic rejections, and surprising wins.",
+      "format": {
+        "aspect": "16:9",
+        "resolution": "3840x2160",
+        "fps": 24,
+        "runtime_sec": {
+          "min": 540,
+          "ideal": 840,
+          "max": 1260
+        },
+        "platforms": [
+          "YouTube"
+        ],
+        "retention_curve": "Spikes on every new stranger approach; rejection moments fuel empathy and keep viewers hooked for the breakthrough."
+      },
+      "effort": "planned",
+      "pacing": "fast",
+      "cut_rules": {
+        "avg_shot_length_sec": 2.8,
+        "cuts_per_min": 21,
+        "max_static_shot_sec": 5.5,
+        "silence_trim_ms": 210,
+        "filler_word_removal": "strict",
+        "j_l_cut_offset_ms": 350,
+        "primary_transition": "approach -> interaction -> post-walk reaction cut",
+        "rhythm_note": "Cut straight into the interaction mid-approach, include 2 real rejections early so the eventual 'yes' feels earned."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 52,
+        "b_roll_pct": 38,
+        "screen_or_graphic_pct": 10,
+        "b_roll_hold_sec": [
+          1.5,
+          3
+        ],
+        "lens_feel": "20mm–24mm wide so both creator and stranger fit comfortably at arm's length",
+        "camera_movement": "Shoulder/handheld two-shot + quick self-debrief walking shots",
+        "framing_notes": "Never shove a wide lens 6 inches into a stranger's face; shoot slightly off-axis two-shot."
+      },
+      "audio_rules": {
+        "target_lufs": -14,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -21,
+        "music_bed_db_solo": -9,
+        "sfx_density": "moderate",
+        "room_tone_keep": true,
+        "beat_sync": false,
+        "sound_notes": "Clean street dialogue is paramount — match lav + handheld mic levels cleanly; drop music during tense/kind stranger dialogue."
+      },
+      "visual_rules": {
+        "color_grade": "Warm inviting daylight look; friendly natural skin tones",
+        "caption_enabled": true,
+        "caption_style": "Clean subtitles whenever strangers speak softly or in noisy streets",
+        "caption_placement": "Lower-center clean white text with soft drop shadow",
+        "max_words_per_line": 7,
+        "chapter_cards": "Attempt / Milestone counter badges (ATTEMPT 04 · ACCEPTED)",
+        "graphic_density": "Medium — attempt counters, clear subtitles for strangers"
+      },
+      "beats": [
+        {
+          "id": "social-hook",
+          "label": "Bold Social Premise + Tease",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 9,
+          "goal": "Show one wild stranger reaction clip, then state the clear challenge rules.",
+          "camera": "Street interaction flash -> direct walk-and-talk",
+          "cut_rule": "2.0s cuts; state the mission inside 30s",
+          "audio_cue": "Crisp street reaction -> upbeat groove",
+          "ai_instruction": "Extract highest-surprise stranger reaction as 6s opener before mission A-roll."
+        },
+        {
+          "id": "early-rejections",
+          "label": "First Attempts & Rejections",
+          "color_role": "setup",
+          "pct_start": 9,
+          "pct_end": 30,
+          "goal": "Establish social awkwardness and prove rejections are real.",
+          "camera": "Two-shot approaches + quick post-rejection laughs",
+          "cut_rule": "Rapid 2.2s montage of 2–3 'no thank you' turns -> 1 real conversation",
+          "audio_cue": "Playful stop-start music hits on rejections",
+          "ai_instruction": "Tag short 'no' moments and assemble a brisk 15s rejection sequence with counter overlays."
+        },
+        {
+          "id": "breakthrough-person",
+          "label": "The Unexpected Connection",
+          "color_role": "broll",
+          "pct_start": 30,
+          "pct_end": 68,
+          "goal": "Follow the stranger who says yes and turns the day in an unexpected direction.",
+          "camera": "Two-shot conversation + genuine environment B-roll",
+          "cut_rule": "3.2s ASL; keep dialogue authentic with clean stranger subtitles",
+          "audio_cue": "Warm acoustic/indie score enters under genuine story",
+          "ai_instruction": "Transcribe and subtitle all stranger dialogue; preserve natural emotional pacing."
+        },
+        {
+          "id": "climax-test",
+          "label": "Final Big Ask / Twist",
+          "color_role": "turn",
+          "pct_start": 68,
+          "pct_end": 86,
+          "goal": "Push the mission one level further before time runs out.",
+          "camera": "High-energy street approach + reaction close-ups",
+          "cut_rule": "2.2s cuts; drop music right before the stranger answers",
+          "audio_cue": "Silence gap right before final 'yes/no' answer",
+          "ai_instruction": "Mute music 1.5s before key answer; resume upbeat swell on response."
+        },
+        {
+          "id": "gratitude-close",
+          "label": "Human Takeaway & Wrap",
+          "color_role": "payoff",
+          "pct_start": 86,
+          "pct_end": 100,
+          "goal": "Reflect on what strangers taught you today and leave viewers smiling.",
+          "camera": "Golden hour walk-and-talk + quick flashback of people met",
+          "cut_rule": "1.5s smiling flashback clips -> crisp warm ending",
+          "audio_cue": "Warm emotional stem to end",
+          "ai_instruction": "Build 6s closing portrait/smile montage from every stranger featured."
+        }
+      ],
+      "ai_editability": {
+        "score": 6,
+        "tier": "assisted",
+        "automated_pct": 64,
+        "ai_handles": [
+          "Transcribing and subtitling noisy street stranger dialogue accurately",
+          "Tagging rejection bursts vs. deep conversations via speaker diarization",
+          "Generating Attempt Counter overlays and closing stranger flashback montage",
+          "Denoising street traffic and leveling dual mics to -14 LUFS"
+        ],
+        "human_handles": [
+          "Social awareness & taste (removing awkwardness that feels mean vs. charming)",
+          "Blurring faces of anyone who didn't want to be on camera"
+        ],
+        "recommended_stack": [
+          "WhisperX Diarization",
+          "Voice Isolation",
+          "FFmpeg",
+          "Resolve"
+        ],
+        "ffmpeg_hint": "Voice isolation + dual-mic loudness balance + ASS stranger subtitles + loudnorm=-14 LUFS"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Diarize Creator vs. Strangers",
+          "owner": "AI",
+          "tool": "WhisperX",
+          "instruction": "Separate creator voice from stranger responses and generate clean street subtitles."
+        },
+        {
+          "step": 2,
+          "title": "Cluster Approaches & Rejections",
+          "owner": "AI",
+          "tool": "LLM",
+          "instruction": "Tag Attempt #1..#N outcomes (Rejection, Short Chat, Breakthrough)."
+        },
+        {
+          "step": 3,
+          "title": "Build Counter Cards & Flashback",
+          "owner": "AI",
+          "tool": "HyperFrames / ASS",
+          "instruction": "Overlay attempt numbers and pull smiling clips for closing recap."
+        },
+        {
+          "step": 4,
+          "title": "Denoise & Level Street Audio",
+          "owner": "AI",
+          "tool": "Voice Isolate + FFmpeg",
+          "instruction": "Clean wind/traffic noise without making stranger voices robotic."
+        },
+        {
+          "step": 5,
+          "title": "Consent & Empathy Pass",
+          "owner": "Human",
+          "tool": "NLE",
+          "instruction": "Verify everyone shown clearly consented and pacing feels warm, never pushy."
+        }
+      ],
+      "preshoot_checklist": [
+        "Carry a clean handheld wireless mic (or clip-on) so strangers hear you and viewers hear them",
+        "Ask clearly with warmth + get verbal/camera consent before deep filming",
+        "Debrief straight to camera right after every interaction while adrenaline is fresh",
+        "Shoot wide 24mm so body language and street environment stay visible"
+      ],
+      "avoid": [
+        "Harassing uncomfortable strangers for clickbait tension",
+        "Inaudible mumbled stranger answers with zero subtitles",
+        "10 minutes of walking between approaches with nothing happening"
+      ],
+      "hooks": [
+        {
+          "visual": "Quick flash of stranger laughing -> handing something unexpected",
+          "spoken": "I asked 100 strangers in this city one awkward question — here is what actually happened."
+        },
+        {
+          "visual": "Holding simple prop on busy sidewalk",
+          "spoken": "Can you trade a paperclip up to a dinner with a stranger before midnight?"
+        },
+        {
+          "visual": "Walking up to first closed door",
+          "spoken": "I spent 12 hours saying yes to whatever the next stranger recommends."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "95–122 BPM",
+        "genres": [
+          "Warm indie folk-pop",
+          "Playful upbeat marimba",
+          "Heartfelt acoustic swell"
+        ],
+        "search_keywords": [
+          "warm street adventure indie",
+          "uplifting acoustic documentary",
+          "playful marimba pulse"
+        ],
+        "sfx_kit": [
+          "Soft counter ding",
+          "Subtle music silence right before stranger answers"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone on small handheld grip (1x/0.5x) + dual wireless mic receiver (one handheld/mic flag)",
+        "pro_setup": "Lightweight 24mm f/2.8 handheld + dual DJI/Rode wireless mics",
+        "mic_rule": "Hand-hold one wireless mic like a casual interview mic or clip receiver on chest",
+        "lighting_rule": "Shaded street sides / open daylight; avoid squinting directly into noon sun",
+        "shutter_rule": "1/50s at 24fps"
+      },
+      "packaging": {
+        "title_formula": "I Asked [Number] Strangers [Intriguing Goal] — Here's What Happened",
+        "thumbnail_formula": "Warm genuine 2-person reaction frame + 2–3 word curiosity label",
+        "first_5s_match": "Show real human connection/surprise within 4 seconds."
+      }
+    },
+    {
+      "id": "V-23",
+      "slug": "event-backstage-recap",
+      "name": "Event / Conference / Backstage Recap",
+      "family": "builder-routine",
+      "tagline": "High-energy 1–3 day live event story blending crowd energy, backstage moments, and sharp 10s soundbites.",
+      "best_for": [
+        "Conferences, product launches, meetups, workshops, and live shows",
+        "Founders & creators turning a busy weekend trip into a high-trust highlight asset",
+        "Capturing speakers, attendees, and personal behind-the-scenes tension"
+      ],
+      "reference_feel": "VIP backstage pass — kinetic crowd walk-ins, sharp 10-second attendee/speaker insights, clean lower-third name tags, and zero shaky filler.",
+      "format": {
+        "aspect": "16:9",
+        "resolution": "3840x2160",
+        "fps": 30,
+        "runtime_sec": {
+          "min": 240,
+          "ideal": 420,
+          "max": 660
+        },
+        "platforms": [
+          "YouTube",
+          "X",
+          "LinkedIn"
+        ],
+        "retention_curve": "Fast venue variety keeps momentum high; quick 10s hallway interviews re-engage viewers constantly."
+      },
+      "effort": "handheld",
+      "pacing": "fast",
+      "cut_rules": {
+        "avg_shot_length_sec": 2.5,
+        "cuts_per_min": 24,
+        "max_static_shot_sec": 5,
+        "silence_trim_ms": 220,
+        "filler_word_removal": "strict",
+        "j_l_cut_offset_ms": 400,
+        "primary_transition": "L-cut from speaker/attendee voice over crowd B-roll",
+        "rhythm_note": "Never linger on 45-second conference stage slides — pull one killer 10s quote and cover half of it with crowd/backstage B-roll."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 44,
+        "b_roll_pct": 48,
+        "screen_or_graphic_pct": 8,
+        "b_roll_hold_sec": [
+          1.4,
+          2.8
+        ],
+        "lens_feel": "24mm–35mm nimble run-and-gun zoom",
+        "camera_movement": "Brisk walk-ins through venue doors, tight badge/stage detail, handheld hallway chats",
+        "framing_notes": "Grab quick 2s establishing signs/banners at every venue so chapters anchor naturally."
+      },
+      "audio_rules": {
+        "target_lufs": -14,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -20,
+        "music_bed_db_solo": -8,
+        "sfx_density": "moderate",
+        "room_tone_keep": true,
+        "beat_sync": true,
+        "sound_notes": "Loud conference halls ruin built-in mics — isolate hallway voices cleanly, layer subtle crowd murmur + applause swells under B-roll."
+      },
+      "visual_rules": {
+        "color_grade": "Clean balanced event tones — correct fluorescent/stage magenta casts on faces",
+        "caption_enabled": false,
+        "caption_style": "Crisp speaker/attendee Name + Role lower-third badges + Day 1/2/3 corner pills",
+        "caption_placement": "Lower-left clean pill for names; top-left for Day 1 / Venue",
+        "max_words_per_line": 5,
+        "chapter_cards": "Day 1 / Day 2 / Stage / Afterparty clean slates",
+        "graphic_density": "Medium — speaker lower-thirds, day badges"
+      },
+      "beats": [
+        {
+          "id": "arrival-hype",
+          "label": "Arrival & Stakes Cold Open",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 10,
+          "goal": "Establish the venue scale and what you personally came here to do (speak, ship, meet X).",
+          "camera": "Flight/venue entrance -> packed room -> backstage prep",
+          "cut_rule": "1.6s energetic montage + clear 10s goal A-roll",
+          "audio_cue": "Crowd buzz -> upbeat driving beat kicks in",
+          "ai_instruction": "Open with 4 peak crowd/stage shots, then cut to A-roll stating your personal event goal."
+        },
+        {
+          "id": "hallway-energy",
+          "label": "Hallway Soundbites & Booths",
+          "color_role": "aroll",
+          "pct_start": 10,
+          "pct_end": 45,
+          "goal": "Capture the pulse of the event through fast 10–15s conversations and demo clips.",
+          "camera": "Hallway two-shots + product/booth close-ups",
+          "cut_rule": "400ms L-cuts carrying attendee quotes over crowd B-roll; overlay Name + Role pills",
+          "audio_cue": "Isolate voices cleanly from hall noise; music at -20 dB",
+          "ai_instruction": "Diarize hallway interviews, trim fillers to 220ms, and attach Name/Role lower-thirds."
+        },
+        {
+          "id": "main-moment-stage",
+          "label": "The Big Moment / Talk",
+          "color_role": "turn",
+          "pct_start": 45,
+          "pct_end": 78,
+          "goal": "Build tension right before your talk/launch/meeting and deliver the live highlight.",
+          "camera": "Nervous backstage mic-up -> stage walk-on -> audience reaction",
+          "cut_rule": "Pull only top 30–45s of stage highlight; intercut audience shots",
+          "audio_cue": "Drop music on backstage nerves; swell on stage highlight",
+          "ai_instruction": "Keep backstage emotion intact; condense any long stage recording to top 3 sharpest insights."
+        },
+        {
+          "id": "afterparty-takeaway",
+          "label": "Late Wrap & Key Takeaway",
+          "color_role": "payoff",
+          "pct_start": 78,
+          "pct_end": 100,
+          "goal": "Distill the single biggest insight or connection from the event on the trip home.",
+          "camera": "Evening dinner/rooftop/airport walk debrief",
+          "cut_rule": "Relax pace slightly to 3.0s holds; end cleanly",
+          "audio_cue": "Warm outro beat resolution",
+          "ai_instruction": "Match final debrief A-roll over closing highlight montage of people met."
+        }
+      ],
+      "ai_editability": {
+        "score": 9,
+        "tier": "high",
+        "automated_pct": 86,
+        "ai_handles": [
+          "Clustering chaotic 2-day event footage by Day/Venue EXIF timestamps",
+          "Summarizing 45-minute keynote/stage clips down to the top 30s soundbites",
+          "Denoising crowded conference hall reverb and leveling hallway interviews",
+          "Auto-generating speaker lower-thirds and Day 1/2/3 corner badges"
+        ],
+        "human_handles": [
+          "Double-checking exact spelling and titles of guests/speakers met in hallways"
+        ],
+        "recommended_stack": [
+          "EXIF + WhisperX",
+          "Voice Isolation",
+          "HyperFrames",
+          "FFmpeg"
+        ],
+        "ffmpeg_hint": "Voice denoise on noisy rooms + EXIF day/venue pills + 2.5s beat cuts + loudnorm=-14 LUFS"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Sort by Day & Venue",
+          "owner": "AI",
+          "tool": "EXIF + Vision",
+          "instruction": "Cluster clips into Travel, Day 1, Stage/Backstage, and Evening Wrap."
+        },
+        {
+          "step": 2,
+          "title": "Condense Long Talks",
+          "owner": "AI",
+          "tool": "WhisperX + LLM",
+          "instruction": "Extract top 10–20s killer soundbites from long stage or hallway recordings."
+        },
+        {
+          "step": 3,
+          "title": "Isolate Noisy Room Audio",
+          "owner": "AI",
+          "tool": "Voice Isolate",
+          "instruction": "Clean crowded hallway chatter while preserving crowd energy under B-roll."
+        },
+        {
+          "step": 4,
+          "title": "Generate Speaker & Day Cards",
+          "owner": "AI",
+          "tool": "HyperFrames / ASS",
+          "instruction": "Stamp Name/Role lower-thirds and Day pills across scenes."
+        },
+        {
+          "step": 5,
+          "title": "Name Spelling Check",
+          "owner": "Human",
+          "tool": "Quick Scrub",
+          "instruction": "Verify every guest's name/handle spelling before export."
+        }
+      ],
+      "preshoot_checklist": [
+        "Clip a wireless mic to yourself and hold a second transmitter/phone mic for quick 10s hallway chats",
+        "Film 3s of every venue sign, name badge, and stage title screen for easy AI lower-thirds",
+        "Record a 30s backstage clip right BEFORE going on stage or into a big meeting",
+        "Capture 10 wide 3s crowd/audience shots so stage talk audio can be covered cleanly",
+        "Snap a quick Notes list of names/handles of everyone you interviewed"
+      ],
+      "avoid": [
+        "Uploading 15 straight minutes of blurry far-away keynote slides",
+        "Unintelligible echoey hallway audio with zero mic close-up",
+        "Forgetting to introduce who the random people talking on screen actually are"
+      ],
+      "hooks": [
+        {
+          "visual": "Walking through massive conference doors -> fast crowd montage",
+          "spoken": "Three days, 400 founders, and one conversation that changed our whole roadmap."
+        },
+        {
+          "visual": "Mic-ing up backstage -> peeking at packed room",
+          "spoken": "Ten minutes until I go on stage and half my demo just stopped working."
+        },
+        {
+          "visual": "Airport sprint -> badge pickup -> packed hallway",
+          "spoken": "Come behind the scenes of [Event Name] — not the polished highlight reel, the real rooms."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "108–126 BPM",
+        "genres": [
+          "Clean energetic electronic",
+          "Upbeat indie synth-pop",
+          "Modern conference house"
+        ],
+        "search_keywords": [
+          "event recap upbeat groove",
+          "tech conference montage beat",
+          "kinetic backstage track"
+        ],
+        "sfx_kit": [
+          "Subtle stage riser",
+          "Crowd applause swell",
+          "Crisp card click on speaker tags"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Phone 1x/0.5x handheld + dual wireless mic kit (lav for self + handheld adapter for guests)",
+        "pro_setup": "Compact 24-70mm f/2.8 or Osmo Pocket 3 + dual wireless mics + pocket mini LED",
+        "mic_rule": "Dual wireless mics turn noisy convention halls into crystal-clear clips",
+        "lighting_rule": "Step near venue glass lobbies for quick chats; avoid dark purple stage uplighting directly on faces",
+        "shutter_rule": "1/60s at 30fps (prevents LED stage wall banding)"
+      },
+      "packaging": {
+        "title_formula": "Inside [Event Name]: What Actually Happened Behind the Scenes",
+        "thumbnail_formula": "Candid backstage/stage wide shot + clean event badge/2-word hook",
+        "first_5s_match": "Show immediate scale + personal stakes inside 5 seconds."
+      }
+    },
+    {
+      "id": "V-24",
+      "slug": "agency-brand-micro-vlog",
+      "name": "Founder / Client Authority Micro-Vlog",
+      "family": "short-form-vertical",
+      "tagline": "Viral Editz vertical signature: IRL authority hook, behind-the-scenes proof, crisp safe captions, soft CTA.",
+      "best_for": [
+        "Agency owners, B2B founders, coaches, and personal brands converting Reels/Shorts into inbound DMs",
+        "Turning real client shoots, studio wins, or daily ops into trust-building 45s content",
+        "High-volume daily vertical posting handled 95% by AI"
+      ],
+      "reference_feel": "High-trust Viral Editz vertical — immediate real-world hook, smooth proof cutaways, bold readable safe-zone captions, and natural soft close.",
+      "format": {
+        "aspect": "9:16",
+        "resolution": "1080x1920",
+        "fps": 30,
+        "runtime_sec": {
+          "min": 30,
+          "ideal": 45,
+          "max": 58
+        },
+        "platforms": [
+          "IG Reels",
+          "TikTok",
+          "YouTube Shorts",
+          "LinkedIn vertical"
+        ],
+        "retention_curve": "Immediate credibility visual + sharp claim holds 75%+ past 3s; proof B-roll prevents mid-reel drop."
+      },
+      "effort": "solo-phone",
+      "pacing": "fast",
+      "cut_rules": {
+        "avg_shot_length_sec": 1.9,
+        "cuts_per_min": 32,
+        "max_static_shot_sec": 3.4,
+        "silence_trim_ms": 140,
+        "filler_word_removal": "strict",
+        "j_l_cut_offset_ms": 200,
+        "primary_transition": "A-roll hook -> B-roll proof -> A-roll close",
+        "rhythm_note": "Cut every 1.6–2.4 seconds by alternating face authority and real-world proof (client call, studio, dashboard, team)."
+      },
+      "shot_recipe": {
+        "a_roll_pct": 50,
+        "b_roll_pct": 38,
+        "screen_or_graphic_pct": 12,
+        "b_roll_hold_sec": [
+          1.3,
+          2.5
+        ],
+        "lens_feel": "9:16 1x vertical phone or crisp mirrorless vertical crop",
+        "camera_movement": "Confident walking A-roll, desk over-shoulder B-roll, clean screen metric inserts",
+        "framing_notes": "Frame chest-up in upper 55% of frame; reserve lower-middle safe zone cleanly for 3-word bold captions."
+      },
+      "audio_rules": {
+        "target_lufs": -14,
+        "true_peak_db": -1,
+        "music_bed_db_under_voice": -21,
+        "music_bed_db_solo": -12,
+        "sfx_density": "sparse",
+        "room_tone_keep": false,
+        "beat_sync": false,
+        "sound_notes": "Authoritative warm vocal clarity first; subtle modern lo-fi/synth pulse at -21 dB and 1 crisp pop on proof overlay."
+      },
+      "visual_rules": {
+        "color_grade": "Crisp clean editorial contrast, rich warm skin tones",
+        "caption_enabled": true,
+        "caption_style": "Clean 3-word bold sans-serif captions (white with key phrase accent color)",
+        "caption_placement": "Lower-middle safe zone (clear of top/bottom/right platform UI)",
+        "max_words_per_line": 3,
+        "chapter_cards": "3s opening bold topic pill (top-center safe zone)",
+        "graphic_density": "Medium — opening topic pill + 1–2 proof cards + crisp captions"
+      },
+      "beats": [
+        {
+          "id": "irl-authority-hook",
+          "label": "IRL Credibility Hook",
+          "color_role": "hook",
+          "pct_start": 0,
+          "pct_end": 18,
+          "goal": "State a real result, client lesson, or contrarian truth while visibly doing real work.",
+          "camera": "Walking into studio / desk shoot / setting up mic",
+          "cut_rule": "2 clips in first 5s; opening topic pill visible 0:00–0:03",
+          "audio_cue": "Confident vocal + subtle pulse at -21 dB",
+          "ai_instruction": "Open with strongest result/lesson sentence + overlay 4-word topic pill in top-center safe zone."
+        },
+        {
+          "id": "bts-proof-unpack",
+          "label": "Behind-the-Scenes Proof",
+          "color_role": "broll",
+          "pct_start": 18,
+          "pct_end": 78,
+          "goal": "Back up the claim with 1 concrete breakdown + real-world proof B-roll (not generic stock).",
+          "camera": "Team/shoot B-roll, zoomed dashboard, editing timeline, notebook",
+          "cut_rule": "1.9s ASL; trim silences >140ms; alternate face and proof every 2–3s",
+          "audio_cue": "Voice clean at -14 LUFS; subtle click on proof screenshot",
+          "ai_instruction": "Cover 50% of explanation with real studio/screen proof B-roll; burn 3-word safe-zone captions."
+        },
+        {
+          "id": "soft-conversion-cta",
+          "label": "Sharp Takeaway & Soft CTA",
+          "color_role": "payoff",
+          "pct_start": 78,
+          "pct_end": 100,
+          "goal": "Land the final actionable takeaway and invite comments/DM naturally without desperation.",
+          "camera": "Direct eye-line A-roll",
+          "cut_rule": "Clean 140ms gaps; end tightly on final word",
+          "audio_cue": "Music fades cleanly on final phrase",
+          "ai_instruction": "Keep CTA under 5 seconds ('comment X' or 'save this'); trim trailing silence."
+        }
+      ],
+      "ai_editability": {
+        "score": 10,
+        "tier": "high",
+        "automated_pct": 95,
+        "ai_handles": [
+          "Cutting raw vertical talking clip to 140ms crisp cadence",
+          "Auto-inserting real behind-the-scenes proof B-roll and zoomed screen receipts",
+          "Rendering safe-zone 3-word captions + 3s opening topic pill",
+          "Audio cleanup, -21 dB music ducking, and -14 LUFS export"
+        ],
+        "human_handles": [
+          "15-second watch to approve the hook line and client privacy"
+        ],
+        "recommended_stack": [
+          "Agentic Cuts",
+          "WhisperX",
+          "HyperFrames",
+          "FFmpeg"
+        ],
+        "ffmpeg_hint": "1080x1920 vertical crop + silenceremove=0.14s + ASS safe-zone 3-word captions + loudnorm=-14 LUFS"
+      },
+      "ai_steps": [
+        {
+          "step": 1,
+          "title": "Select Sharpest Hook + Cut 140ms",
+          "owner": "AI",
+          "tool": "WhisperX + LLM",
+          "instruction": "Tighten A-roll to 140ms gaps and ensure the first 5s deliver a concrete result/claim."
+        },
+        {
+          "step": 2,
+          "title": "Insert Real BTS Proof B-Roll",
+          "owner": "AI",
+          "tool": "Vision Matcher",
+          "instruction": "Layer real shoot/desk/screen proof over 38–50% of the middle breakdown."
+        },
+        {
+          "step": 3,
+          "title": "Render Safe Captions & Hook Pill",
+          "owner": "AI",
+          "tool": "HyperFrames / ASS",
+          "instruction": "Add 3s opening topic pill and 3-word lower-middle captions clearing platform UI."
+        },
+        {
+          "step": 4,
+          "title": "Master Audio (-14 LUFS)",
+          "owner": "AI",
+          "tool": "FFmpeg",
+          "instruction": "Duck subtle music bed to -21 dB and normalize mix to -14 LUFS."
+        },
+        {
+          "step": 5,
+          "title": "Quick Brand Check",
+          "owner": "Human",
+          "tool": "Phone Preview",
+          "instruction": "Confirm hook lands and CTA feels natural."
+        }
+      ],
+      "preshoot_checklist": [
+        "Film A-roll while moving or standing in a real workspace — avoid blank bedroom walls",
+        "Capture 6–8 quick 3s vertical B-roll clips of your actual screen, team, camera gear, or client work",
+        "Use a wireless mic clipped neatly so vocal authority sounds crisp",
+        "Frame high enough that bottom 25% of screen stays clean for captions"
+      ],
+      "avoid": [
+        "Fake guru hype ('nobody knows this secret!!') instead of real operational proof",
+        "Generic stock footage of skyscrapers or people typing instead of YOUR real work",
+        "12-second hard-sell pitch at the end that tanks retention"
+      ],
+      "hooks": [
+        {
+          "visual": "Stepping into studio with camera -> clean BTS timeline B-roll",
+          "spoken": "We cut 40 client vlogs this month — here is the single change that doubled average watch time."
+        },
+        {
+          "visual": "Zoomed dashboard/analytics -> snap to calm walking A-roll",
+          "spoken": "Stop editing vlogs like tutorials. Here is what actually keeps people watching past second 15."
+        },
+        {
+          "visual": "Setting down coffee next to edit monitor",
+          "spoken": "If your short-form vlogs die at 300 views, check these three seconds in your timeline."
+        }
+      ],
+      "music_brief": {
+        "bpm_range": "90–114 BPM",
+        "genres": [
+          "Clean dark lo-fi",
+          "Subtle modern R&B instrumental",
+          "Minimal tech pulse"
+        ],
+        "search_keywords": [
+          "founder reels beat",
+          "clean dark lo-fi instrumental",
+          "authority short form bed"
+        ],
+        "sfx_kit": [
+          "1 subtle pop on proof card",
+          "Clean riser into hook if needed"
+        ]
+      },
+      "gear_matrix": {
+        "phone_setup": "Vertical 9:16 1x iPhone + clip-on wireless mic (DJI Mic / Rode)",
+        "pro_setup": "Vertical-rigged mirrorless 24mm f/2.8 + wireless lav",
+        "mic_rule": "Wireless lav 6 inches below chin — crisp authority without room echo",
+        "lighting_rule": "Natural window light or soft studio key at 45°",
+        "shutter_rule": "1/60s at 30fps"
+      },
+      "packaging": {
+        "title_formula": "3–5 word curiosity/proof pill in top-center safe zone (e.g. 'Why Most Vlogs Flop')",
+        "thumbnail_formula": "Clean vertical BTS frame with bold readable 4-word top-center hook badge",
+        "first_5s_match": "Motion + concrete number/proof + topic pill all align in frame 1."
+      }
     }
   ]
 }

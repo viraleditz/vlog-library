@@ -12,8 +12,8 @@ export function validateCatalog() {
   if (FAMILIES.length !== 6) {
     errors.push(`Expected 6 families, found ${FAMILIES.length}`);
   }
-  if (STYLES.length !== 18) {
-    errors.push(`Expected 18 styles, found ${STYLES.length}`);
+  if (STYLES.length !== 24) {
+    errors.push(`Expected 24 styles, found ${STYLES.length}`);
   }
 
   const familyIds = new Set(FAMILIES.map((f) => f.id));
@@ -74,6 +74,24 @@ export function validateCatalog() {
     if (!Array.isArray(s.avoid) || s.avoid.length < 3) {
       errors.push(`${s.id}: must have at least 3 avoid items`);
     }
+
+    // New enriched schema checks
+    if (!Array.isArray(s.hooks) || s.hooks.length < 3) {
+      errors.push(`${s.id}: hooks must have at least 3 items`);
+    } else {
+      for (const hk of s.hooks) {
+        if (!hk.visual || !hk.spoken) errors.push(`${s.id}: hook missing visual/spoken`);
+      }
+    }
+    if (!s.music_brief?.bpm_range || !Array.isArray(s.music_brief?.genres) || !Array.isArray(s.music_brief?.sfx_kit)) {
+      errors.push(`${s.id}: incomplete music_brief`);
+    }
+    if (!s.gear_matrix?.phone_setup || !s.gear_matrix?.pro_setup || !s.gear_matrix?.mic_rule || !s.gear_matrix?.lighting_rule || !s.gear_matrix?.shutter_rule) {
+      errors.push(`${s.id}: incomplete gear_matrix`);
+    }
+    if (!s.packaging?.title_formula || !s.packaging?.thumbnail_formula || !s.packaging?.first_5s_match) {
+      errors.push(`${s.id}: incomplete packaging`);
+    }
   }
 
   return errors;
@@ -85,6 +103,7 @@ if (errors.length) {
   process.exit(1);
 }
 
+// 1. Write static site/styles.json
 const outPath = path.join(ROOT, "site", "styles.json");
 const payload = {
   site: SITE_URL,
@@ -96,6 +115,12 @@ const payload = {
   families: FAMILIES,
   styles: STYLES
 };
-
 await fs.writeFile(outPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
-console.log(`Built and validated ${STYLES.length} styles across ${FAMILIES.length} families -> site/styles.json`);
+
+// 2. Sync shared modules to site/lib/ for zero-drift browser imports
+const libDir = path.join(ROOT, "site", "lib");
+await fs.mkdir(libDir, { recursive: true });
+await fs.copyFile(path.join(ROOT, "data", "styles.js"), path.join(libDir, "styles.js"));
+await fs.copyFile(path.join(ROOT, "data", "formatters.js"), path.join(libDir, "formatters.js"));
+
+console.log(`Built and validated ${STYLES.length} styles across ${FAMILIES.length} families -> site/styles.json + site/lib/`);

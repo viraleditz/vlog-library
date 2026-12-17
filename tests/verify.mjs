@@ -37,15 +37,25 @@ async function rpc(method, params = {}, id = 1) {
 }
 
 async function main() {
-  // 1. Catalog schema check
+  // 1. Catalog schema check (24 styles + enriched fields)
   const errors = validateCatalog();
   assert.equal(errors.length, 0, `Catalog errors: ${errors.join(", ")}`);
 
   // 2. Static files & syntax check
-  for (const f of ["site/index.html", "site/style.css", "site/app.js", "site/styles.json", "site/_headers"]) {
+  for (const f of [
+    "site/index.html",
+    "site/style.css",
+    "site/app.js",
+    "site/styles.json",
+    "site/_headers",
+    "site/lib/styles.js",
+    "site/lib/formatters.js"
+  ]) {
     await fs.access(path.join(ROOT, f));
   }
   execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "app.js")]);
+  execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "lib", "styles.js")]);
+  execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "lib", "formatters.js")]);
 
   // 3. HTTP endpoints
   const rootRes = await req("/");
@@ -56,25 +66,27 @@ async function main() {
   const health = await healthRes.json();
   assert.equal(health.ok, true);
   assert.equal(health.org, "viraleditz");
-  assert.equal(health.styles, 18);
+  assert.equal(health.styles, 24);
+  assert.equal(health.tools, 6);
 
   const llmsRes = await req("/llms.txt");
   assert.equal(llmsRes.status, 200);
   const llmsTxt = await llmsRes.text();
   assert.match(llmsTxt, /V-01/);
-  assert.match(llmsTxt, /V-18/);
-  assert.match(llmsTxt, /https:\/\/vlog\.dreytools\.com\/mcp/);
+  assert.match(llmsTxt, /V-24/);
+  assert.match(llmsTxt, /\/skills\/V-24\.md/);
 
   const llmsFullRes = await req("/llms-full.txt");
   assert.equal(llmsFullRes.status, 200);
   const llmsFull = await llmsFullRes.text();
   assert.match(llmsFull, /-14\.6 LUFS/);
+  assert.match(llmsFull, /Hook Formulas/);
 
   const catalogRes = await req("/styles.json");
   assert.equal(catalogRes.status, 200);
   assert.equal(catalogRes.headers.get("Access-Control-Allow-Origin"), "*");
   const catalog = await catalogRes.json();
-  assert.equal(catalog.count, 18);
+  assert.equal(catalog.count, 24);
 
   const v04Res = await req("/styles/V-04.json");
   assert.equal(v04Res.status, 200);
@@ -87,11 +99,28 @@ async function main() {
   const v14 = await v14LowerRes.json();
   assert.equal(v14.audio_rules.target_lufs, -14.6);
 
-  const v14MdRes = await req("/styles/V-14.md");
-  assert.equal(v14MdRes.status, 200);
-  const v14Md = await v14MdRes.text();
-  assert.match(v14Md, /Handheld Moment \+ Single Caption/);
-  assert.match(v14Md, /-14\.6 LUFS/);
+  const v24MdRes = await req("/styles/V-24.md");
+  assert.equal(v24MdRes.status, 200);
+  assert.match(await v24MdRes.text(), /Founder \/ Client Authority Micro-Vlog/);
+
+  // New executable endpoints
+  const skillRes = await req("/skills/V-14.md");
+  assert.equal(skillRes.status, 200);
+  assert.match(await skillRes.text(), /# Style: V-14/);
+
+  const scriptRes = await req("/scripts/V-14.sh");
+  assert.equal(scriptRes.status, 200);
+  assert.match(await scriptRes.text(), /loudnorm=I=-14\.6/);
+
+  const edlRes = await req("/edl/V-04.edl?topic=Ship+Day&duration=300");
+  assert.equal(edlRes.status, 200);
+  const edlText = await edlRes.text();
+  assert.match(edlText, /TITLE: V-04_FOUNDER-BUILD-IN-PUBLIC - Ship Day/);
+  assert.match(edlText, /FCM: NON-DROP FRAME/);
+
+  const redirRes = await req("/v/V-14");
+  assert.equal(redirRes.status, 302);
+  assert.equal(redirRes.headers.get("Location"), "https://vlog.dreytools.com/#V-14");
 
   const tplRes = await req("/templates/V-04.txt?topic=Launch+Day&duration=360&tool=ffmpeg");
   assert.equal(tplRes.status, 200);
@@ -100,11 +129,13 @@ async function main() {
   assert.match(tplText, /6:00 \(360s\)/);
   assert.match(tplText, /TARGET TOOLING \(FFMPEG/);
 
-  const planJsonRes = await req("/api/plan?style=V-04&topic=Test+Ship&duration=400");
+  const planJsonRes = await req("/api/plan?style=V-04&topic=Test+Ship&duration=400&notes=clip1%0Aclip2");
   assert.equal(planJsonRes.status, 200);
   const plan = await planJsonRes.json();
   assert.equal(plan.target_duration_sec, 400);
   assert.equal(plan.beats[plan.beats.length - 1].end_sec, 400);
+  assert.ok(plan.ffmpeg_script.includes("ffmpeg"));
+  assert.ok(plan.cmx_edl.includes("FCM: NON-DROP FRAME"));
 
   const planMdRes = await req("/api/plan?style=V-04&topic=Test+Ship&duration=400&format=md");
   assert.equal(planMdRes.status, 200);
@@ -127,7 +158,7 @@ async function main() {
   assert.equal(getMcpRes.status, 200);
   const mcpInfo = await getMcpRes.json();
   assert.equal(mcpInfo.transport, "streamable-http");
-  assert.equal(mcpInfo.tools.length, 5);
+  assert.equal(mcpInfo.tools.length, 6);
 
   const init = await rpc("initialize", { protocolVersion: "2025-03-26" }, 10);
   assert.equal(init.res.status, 200);
@@ -145,11 +176,11 @@ async function main() {
   assert.deepEqual(ping.body.result, {});
 
   const toolsList = await rpc("tools/list", {}, 12);
-  assert.equal(toolsList.body.result.tools.length, 5);
+  assert.equal(toolsList.body.result.tools.length, 6);
 
   const callList = await rpc("tools/call", { name: "list_vlog_styles", arguments: { aspect: "9:16" } }, 13);
   const listParsed = JSON.parse(callList.body.result.content[0].text);
-  assert.ok(listParsed.count >= 3);
+  assert.ok(listParsed.count >= 4);
 
   const callGet = await rpc("tools/call", { name: "get_vlog_style", arguments: { id: "V-14", format: "markdown" } }, 14);
   assert.match(callGet.body.result.content[0].text, /-14\.6 LUFS/);
@@ -170,25 +201,37 @@ async function main() {
   assert.match(callTpl.body.result.content[0].text, /Pizza Box Debate/);
   assert.match(callTpl.body.result.content[0].text, /AGENTIC CUTS/);
 
-  const callBad = await rpc("tools/call", { name: "get_vlog_style", arguments: { id: "V-99" } }, 18);
+  const callExecSh = await rpc("tools/call", {
+    name: "get_executable_assets",
+    arguments: { style_id: "V-14", asset: "ffmpeg-script" }
+  }, 18);
+  assert.match(callExecSh.body.result.content[0].text, /loudnorm=I=-14\.6/);
+
+  const callExecPkg = await rpc("tools/call", {
+    name: "get_executable_assets",
+    arguments: { style_id: "V-24", asset: "hooks-and-packaging" }
+  }, 19);
+  assert.match(callExecPkg.body.result.content[0].text, /title_formula/);
+
+  const callBad = await rpc("tools/call", { name: "get_vlog_style", arguments: { id: "V-99" } }, 20);
   assert.equal(callBad.body.result.isError, true);
 
-  const resList = await rpc("resources/list", {}, 19);
-  assert.equal(resList.body.result.resources.length, 20);
+  const resList = await rpc("resources/list", {}, 21);
+  assert.equal(resList.body.result.resources.length, 50);
 
-  const resReadIndex = await rpc("resources/read", { uri: "vlog://index" }, 20);
-  assert.ok(JSON.parse(resReadIndex.body.result.contents[0].text).styles.length === 18);
+  const resReadIndex = await rpc("resources/read", { uri: "vlog://index" }, 22);
+  assert.equal(JSON.parse(resReadIndex.body.result.contents[0].text).styles.length, 24);
 
-  const resReadStyle = await rpc("resources/read", { uri: "vlog://style/V-14" }, 21);
-  assert.match(resReadStyle.body.result.contents[0].text, /V-14/);
+  const resReadSkill = await rpc("resources/read", { uri: "vlog://skill/V-14" }, 23);
+  assert.match(resReadSkill.body.result.contents[0].text, /# Style: V-14/);
 
-  const promptsList = await rpc("prompts/list", {}, 22);
+  const promptsList = await rpc("prompts/list", {}, 24);
   assert.equal(promptsList.body.result.prompts.length, 2);
 
-  const promptGet = await rpc("prompts/get", { name: "edit_vlog_with_ai", arguments: { style_id: "V-04", topic: "Demo" } }, 23);
+  const promptGet = await rpc("prompts/get", { name: "edit_vlog_with_ai", arguments: { style_id: "V-04", topic: "Demo" } }, 25);
   assert.match(promptGet.body.result.messages[0].content.text, /V-04/);
 
-  console.log("ALL VERIFICATION CHECKS PASSED (18 styles, HTTP API, MCP JSON-RPC 2.0, syntax)");
+  console.log("ALL VERIFICATION CHECKS PASSED (24 styles, executable assets, HTTP API, 6-tool MCP JSON-RPC 2.0, 50 resources, syntax)");
 }
 
 main().catch((err) => {

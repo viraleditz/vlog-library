@@ -8,6 +8,9 @@ import {
   recommendStyles,
   buildScaledPlan,
   renderEditTemplatePrompt,
+  renderFfmpegScript,
+  renderAgentSkillMarkdown,
+  renderCmxEdl,
   renderStyleMarkdown,
   renderLlmsTxt,
   renderLlmsFullTxt,
@@ -27,7 +30,7 @@ const MCP_TOOLS = [
   {
     name: "list_vlog_styles",
     description:
-      "List or filter all 18 analyzed vlog styles (V-01..V-18) by family, aspect ratio, pacing, gear effort, AI editability tier, or search query.",
+      "List or filter all 24 analyzed vlog styles (V-01..V-24) by family, aspect ratio, pacing, gear effort, AI editability tier, or search query.",
     inputSchema: {
       type: "object",
       properties: {
@@ -58,7 +61,7 @@ const MCP_TOOLS = [
         },
         query: {
           type: "string",
-          description: "Free-text search across names, taglines, use cases, and tools"
+          description: "Free-text search across names, taglines, use cases, genres, and tools"
         }
       }
     }
@@ -66,14 +69,14 @@ const MCP_TOOLS = [
   {
     name: "get_vlog_style",
     description:
-      "Get the complete analyzed specification for one vlog style by ID (e.g., V-04, V-14) or slug (e.g., founder-build-in-public).",
+      "Get the complete analyzed specification for one vlog style by ID (e.g., V-04, V-14, V-24) or slug (e.g., founder-build-in-public).",
     inputSchema: {
       type: "object",
       required: ["id"],
       properties: {
         id: {
           type: "string",
-          description: "Style ID (V-01..V-18) or slug"
+          description: "Style ID (V-01..V-24) or slug"
         },
         format: {
           type: "string",
@@ -107,7 +110,7 @@ const MCP_TOOLS = [
   {
     name: "generate_vlog_plan",
     description:
-      "Generate a timestamped beat sheet, estimated cut/B-roll counts, pre-shoot phone checklist, scaled JSON spec, and filled AI editing prompt for a vlog topic.",
+      "Generate a timestamped beat sheet, hook formulas, estimated cut/B-roll counts, pre-shoot phone checklist, scaled JSON spec, and filled AI editing prompt for a vlog topic.",
     inputSchema: {
       type: "object",
       required: ["style_id", "topic"],
@@ -120,7 +123,7 @@ const MCP_TOOLS = [
         },
         notes: {
           type: "string",
-          description: "Optional context, locations, or footage notes"
+          description: "Optional context, clip bullets, locations, or transcript lines"
         }
       }
     }
@@ -139,10 +142,37 @@ const MCP_TOOLS = [
         transcript_summary: { type: "string", description: "Optional footage or transcript summary" },
         tool_target: {
           type: "string",
-          enum: ["generic", "ffmpeg", "agentic-cuts", "descript", "resolve-premiere"],
+          enum: [
+            "generic",
+            "ffmpeg",
+            "agentic-cuts",
+            "descript",
+            "resolve-premiere",
+            "agent-skill-md",
+            "cmx-edl"
+          ],
           default: "generic",
-          description: "Target editing workflow or tool"
+          description: "Target editing workflow or export format"
         }
+      }
+    }
+  },
+  {
+    name: "get_executable_assets",
+    description:
+      "Return a ready-to-run executable artifact for a vlog style: runnable FFmpeg bash script, drop-in Agent SKILL.md, CMX 3600 .edl timeline for Resolve/Premiere, or structured hooks & packaging bundle.",
+    inputSchema: {
+      type: "object",
+      required: ["style_id", "asset"],
+      properties: {
+        style_id: { type: "string", description: "Style ID (V-01..V-24) or slug" },
+        asset: {
+          type: "string",
+          enum: ["ffmpeg-script", "agent-skill-md", "cmx-edl", "hooks-and-packaging"],
+          description: "Which executable asset to return"
+        },
+        topic: { type: "string", description: "Optional episode title (used in CMX EDL header)" },
+        target_duration_seconds: { type: "number", description: "Optional target duration in seconds (for CMX EDL)" }
       }
     }
   }
@@ -153,7 +183,7 @@ const MCP_PROMPTS = [
     name: "plan_vlog",
     description: "Build a timestamped pre-shoot beat sheet and shot list for a vlog idea.",
     arguments: [
-      { name: "style_id", description: "Style ID (V-01..V-18)", required: true },
+      { name: "style_id", description: "Style ID (V-01..V-24)", required: true },
       { name: "topic", description: "Vlog topic or premise", required: true },
       { name: "target_duration_seconds", description: "Target duration in seconds", required: false }
     ]
@@ -162,9 +192,13 @@ const MCP_PROMPTS = [
     name: "edit_vlog_with_ai",
     description: "Generate an execution-ready AI editing template locked to exact cut, audio, and beat rules.",
     arguments: [
-      { name: "style_id", description: "Style ID (V-01..V-18)", required: true },
+      { name: "style_id", description: "Style ID (V-01..V-24)", required: true },
       { name: "topic", description: "Vlog topic or premise", required: false },
-      { name: "tool_target", description: "generic | ffmpeg | agentic-cuts | descript | resolve-premiere", required: false }
+      {
+        name: "tool_target",
+        description: "generic | ffmpeg | agentic-cuts | descript | resolve-premiere | agent-skill-md | cmx-edl",
+        required: false
+      }
     ]
   }
 ];
@@ -236,7 +270,10 @@ function callMcpTool(name, args = {}) {
       urls: {
         json: `${SITE_URL}/styles/${s.id}.json`,
         markdown: `${SITE_URL}/styles/${s.id}.md`,
-        template: `${SITE_URL}/templates/${s.id}.txt`
+        template: `${SITE_URL}/templates/${s.id}.txt`,
+        skill: `${SITE_URL}/skills/${s.id}.md`,
+        ffmpeg: `${SITE_URL}/scripts/${s.id}.sh`,
+        edl: `${SITE_URL}/edl/${s.id}.edl`
       }
     }));
     return {
@@ -257,7 +294,7 @@ function callMcpTool(name, args = {}) {
         content: [
           {
             type: "text",
-            text: `Unknown vlog style "${args.id}". Valid IDs are V-01 through V-18 (or call list_vlog_styles).`
+            text: `Unknown vlog style "${args.id}". Valid IDs are V-01 through V-24 (or call list_vlog_styles).`
           }
         ]
       };
@@ -291,7 +328,8 @@ function callMcpTool(name, args = {}) {
       ideal_runtime: formatDuration(r.style.format.runtime_sec.ideal),
       ai_score: r.style.ai_editability.score,
       tagline: r.style.tagline,
-      template_url: `${SITE_URL}/templates/${r.style.id}.txt`
+      template_url: `${SITE_URL}/templates/${r.style.id}.txt`,
+      skill_url: `${SITE_URL}/skills/${r.style.id}.md`
     }));
     return {
       content: [{ type: "text", text: JSON.stringify({ recommendations: payload }, null, 2) }]
@@ -306,7 +344,7 @@ function callMcpTool(name, args = {}) {
         content: [
           {
             type: "text",
-            text: `Unknown vlog style "${args.style_id}". Valid IDs are V-01 through V-18.`
+            text: `Unknown vlog style "${args.style_id}". Valid IDs are V-01 through V-24.`
           }
         ]
       };
@@ -340,7 +378,7 @@ function callMcpTool(name, args = {}) {
         content: [
           {
             type: "text",
-            text: `Unknown vlog style "${args.style_id}". Valid IDs are V-01 through V-18.`
+            text: `Unknown vlog style "${args.style_id}". Valid IDs are V-01 through V-24.`
           }
         ]
       };
@@ -354,6 +392,71 @@ function callMcpTool(name, args = {}) {
     return { content: [{ type: "text", text: promptText }] };
   }
 
+  if (name === "get_executable_assets") {
+    const style = findStyle(args.style_id);
+    if (!style) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text: `Unknown vlog style "${args.style_id}". Valid IDs are V-01 through V-24.`
+          }
+        ]
+      };
+    }
+    const asset = args.asset;
+    if (asset === "ffmpeg-script") {
+      return { content: [{ type: "text", text: renderFfmpegScript(style) }] };
+    }
+    if (asset === "agent-skill-md") {
+      return { content: [{ type: "text", text: renderAgentSkillMarkdown(style) }] };
+    }
+    if (asset === "cmx-edl") {
+      return {
+        content: [
+          {
+            type: "text",
+            text: renderCmxEdl(style, {
+              topic: args.topic || "Vlog Episode",
+              target_duration_seconds: args.target_duration_seconds
+            })
+          }
+        ]
+      };
+    }
+    if (asset === "hooks-and-packaging") {
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(
+              {
+                id: style.id,
+                name: style.name,
+                hooks: style.hooks,
+                packaging: style.packaging,
+                music_brief: style.music_brief,
+                gear_matrix: style.gear_matrix
+              },
+              null,
+              2
+            )
+          }
+        ]
+      };
+    }
+    return {
+      isError: true,
+      content: [
+        {
+          type: "text",
+          text: `Unknown asset "${asset}". Use ffmpeg-script, agent-skill-md, cmx-edl, or hooks-and-packaging.`
+        }
+      ]
+    };
+  }
+
   return null;
 }
 
@@ -362,7 +465,6 @@ function handleSingleRpc(msg) {
     return mcpError(msg?.id ?? null, -32600, "Invalid JSON-RPC 2.0 request");
   }
 
-  // Notifications have no id -> 202 Accepted handled by caller
   const isNotification = msg.id === undefined || msg.id === null;
   if (msg.method === "notifications/initialized" || (isNotification && msg.method.startsWith("notifications/"))) {
     return null;
@@ -388,10 +490,10 @@ function handleSingleRpc(msg) {
       serverInfo: {
         name: "vlog-library",
         title: "Vlog Studio (Viral Editz)",
-        version: "1.0.0"
+        version: "2.0.0"
       },
       instructions:
-        "Vlog Studio by Viral Editz (vlog.dreytools.com) provides 18 deeply analyzed vlog styles (V-01..V-18) with exact cut cadence, silence thresholds, LUFS targets, beat breakdowns, pre-shoot planners, and deterministic AI editing templates. Call list_vlog_styles or recommend_vlog_style first, then get_ai_edit_template or generate_vlog_plan."
+        "Vlog Studio by Viral Editz (vlog.dreytools.com) provides 24 deeply analyzed vlog styles (V-01..V-24) with exact cut cadence, silence thresholds, LUFS targets, hook formulas, music/SFX briefs, gear matrices, pre-shoot planners, runnable FFmpeg scripts, Agent SKILL.md cards, and CMX 3600 EDLs."
     });
   }
 
@@ -417,7 +519,7 @@ function handleSingleRpc(msg) {
       {
         uri: "vlog://index",
         name: "Vlog Studio Catalog JSON",
-        description: "Complete JSON index of all 18 vlog styles and 6 families",
+        description: `Complete JSON index of all ${STYLES.length} vlog styles and ${FAMILIES.length} families`,
         mimeType: "application/json"
       },
       {
@@ -430,6 +532,12 @@ function handleSingleRpc(msg) {
         uri: `vlog://style/${s.id}`,
         name: `${s.id} · ${s.name}`,
         description: s.tagline,
+        mimeType: "text/markdown"
+      })),
+      ...STYLES.map((s) => ({
+        uri: `vlog://skill/${s.id}`,
+        name: `${s.id} · Agent Skill Card`,
+        description: `Drop-in SKILL.md rules for ${s.name}`,
         mimeType: "text/markdown"
       }))
     ];
@@ -464,6 +572,16 @@ function handleSingleRpc(msg) {
       }
       return mcpResult(msg.id, {
         contents: [{ uri, mimeType: "text/markdown", text: renderStyleMarkdown(style) }]
+      });
+    }
+    if (uri.startsWith("vlog://skill/")) {
+      const id = uri.slice("vlog://skill/".length);
+      const style = findStyle(id);
+      if (!style) {
+        return mcpError(msg.id, -32602, `Unknown skill resource: ${uri}`);
+      }
+      return mcpResult(msg.id, {
+        contents: [{ uri, mimeType: "text/markdown", text: renderAgentSkillMarkdown(style) }]
       });
     }
     return mcpError(msg.id, -32602, `Resource not found: ${uri}`);
@@ -525,8 +643,10 @@ export default {
         ok: true,
         service: "vlog-library",
         org: "viraleditz",
+        version: "2.0.0",
         styles: STYLES.length,
         families: FAMILIES.length,
+        tools: MCP_TOOLS.length,
         mcp: `${SITE_URL}/mcp`,
         repo: REPO_URL
       });
@@ -555,14 +675,24 @@ export default {
       });
     }
 
-    // 4. Per-style JSON and Markdown (/styles/V-04.json, /styles/V-04.md)
+    // 4. Shareable short link redirect (/v/V-14 -> /#V-14)
+    const shortMatch = path.match(/^\/v\/([^/]+)$/i);
+    if (shortMatch && method === "GET") {
+      const style = findStyle(shortMatch[1]);
+      if (!style) {
+        return jsonResponse({ error: "Style not found", requested: shortMatch[1] }, 404);
+      }
+      return Response.redirect(`${SITE_URL}/#${style.id}`, 302);
+    }
+
+    // 5. Per-style JSON and Markdown (/styles/V-04.json, /styles/V-04.md)
     const styleMatch = path.match(/^\/styles\/([^/]+)\.(json|md)$/i);
     if (styleMatch && method === "GET") {
       const [, rawId, ext] = styleMatch;
       const style = findStyle(rawId);
       if (!style) {
         return jsonResponse(
-          { error: "Style not found", requested: rawId, valid_range: "V-01..V-18" },
+          { error: "Style not found", requested: rawId, valid_range: `V-01..V-${STYLES.length}` },
           404
         );
       }
@@ -578,13 +708,51 @@ export default {
       });
     }
 
-    // 5. Copy-paste template endpoint (/templates/V-04.txt)
+    // 6. Drop-in Agent Skill Markdown (/skills/V-14.md)
+    const skillMatch = path.match(/^\/skills\/([^/]+)\.md$/i);
+    if (skillMatch && method === "GET") {
+      const style = findStyle(skillMatch[1]);
+      if (!style) {
+        return textResponse(`Style not found: ${skillMatch[1]}`, "text/plain; charset=utf-8", 404);
+      }
+      return textResponse(renderAgentSkillMarkdown(style), "text/markdown; charset=utf-8");
+    }
+
+    // 7. Runnable FFmpeg starter script (/scripts/V-14.sh)
+    const scriptMatch = path.match(/^\/scripts\/([^/]+)\.sh$/i);
+    if (scriptMatch && method === "GET") {
+      const style = findStyle(scriptMatch[1]);
+      if (!style) {
+        return textResponse(`Style not found: ${scriptMatch[1]}`, "text/plain; charset=utf-8", 404);
+      }
+      return textResponse(renderFfmpegScript(style), "text/plain; charset=utf-8");
+    }
+
+    // 8. CMX 3600 EDL timeline starter (/edl/V-04.edl)
+    const edlMatch = path.match(/^\/edl\/([^/]+)\.edl$/i);
+    if (edlMatch && method === "GET") {
+      const style = findStyle(edlMatch[1]);
+      if (!style) {
+        return textResponse(`Style not found: ${edlMatch[1]}`, "text/plain; charset=utf-8", 404);
+      }
+      const topic = url.searchParams.get("topic") || "Vlog Episode";
+      const duration = url.searchParams.get("duration");
+      return textResponse(
+        renderCmxEdl(style, {
+          topic,
+          target_duration_seconds: duration ? Number(duration) : undefined
+        }),
+        "text/plain; charset=utf-8"
+      );
+    }
+
+    // 9. Copy-paste template endpoint (/templates/V-04.txt)
     const tplMatch = path.match(/^\/templates\/([^/]+)\.txt$/i);
     if (tplMatch && method === "GET") {
       const [, rawId] = tplMatch;
       const style = findStyle(rawId);
       if (!style) {
-        return textResponse(`Style not found: ${rawId}. Valid IDs: V-01..V-18`, "text/plain; charset=utf-8", 404);
+        return textResponse(`Style not found: ${rawId}. Valid IDs: V-01..V-${STYLES.length}`, "text/plain; charset=utf-8", 404);
       }
       const topic = url.searchParams.get("topic") || "[INSERT YOUR VLOG TOPIC]";
       const duration = url.searchParams.get("duration");
@@ -601,7 +769,7 @@ export default {
       );
     }
 
-    // 6. Instant scaled vlog planner endpoint (/api/plan)
+    // 10. Instant scaled vlog planner endpoint (/api/plan)
     if (path === "/api/plan" && method === "GET") {
       const styleId = url.searchParams.get("style") || "V-04";
       const style = findStyle(styleId);
@@ -630,7 +798,7 @@ export default {
       return jsonResponse(plan);
     }
 
-    // 7. Style recommender endpoint (/api/recommend)
+    // 11. Style recommender endpoint (/api/recommend)
     if (path === "/api/recommend" && method === "GET") {
       const recs = recommendStyles({
         goal: url.searchParams.get("goal") || "",
@@ -651,21 +819,24 @@ export default {
           aspect: r.style.format.aspect,
           ideal_runtime_sec: r.style.format.runtime_sec.ideal,
           ai_score: r.style.ai_editability.score,
-          template_url: `${SITE_URL}/templates/${r.style.id}.txt`
+          template_url: `${SITE_URL}/templates/${r.style.id}.txt`,
+          skill_url: `${SITE_URL}/skills/${r.style.id}.md`
         }))
       });
     }
 
-    // 8. Remote MCP Server (/mcp)
+    // 12. Remote MCP Server (/mcp)
     if (path === "/mcp") {
       if (method === "GET") {
         return jsonResponse({
           name: "vlog-library",
           title: "Vlog Studio Remote MCP (Viral Editz)",
           org: "viraleditz",
+          version: "2.0.0",
           transport: "streamable-http",
           endpoint: `${SITE_URL}/mcp`,
           protocol_versions: SUPPORTED_MCP_VERSIONS,
+          claude_cli: `claude mcp add --transport http vlog-library ${SITE_URL}/mcp`,
           tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description })),
           llms_txt: `${SITE_URL}/llms.txt`,
           repo: REPO_URL,
@@ -714,7 +885,7 @@ export default {
       return jsonResponse({ error: "Method not allowed on /mcp" }, 405);
     }
 
-    // 9. Static site assets fallback
+    // 13. Static site assets fallback
     if (env?.ASSETS) {
       return env.ASSETS.fetch(request);
     }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vlog Studio — 18 AI-Ready Vlog Styles &amp; Edit Templates | Viral Editz</title>
-  <meta name="description" content="Public, AI-readable library of 18 deeply analyzed vlog styles with exact cut cadence, LUFS targets, beat breakdowns, pre-shoot planners, copy-paste AI editing templates, and a remote MCP server at vlog.dreytools.com/mcp.">
+  <title>Vlog Studio — 24 AI-Ready Vlog Styles, Templates &amp; MCP | Viral Editz</title>
+  <meta name="description" content="Public, AI-readable library of 24 deeply analyzed vlog styles with exact cut cadence, LUFS targets, hook formulas, FFmpeg scripts, Agent SKILL.md cards, CMX EDLs, pre-shoot planners, and a remote MCP server at vlog.dreytools.com/mcp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,9 +24,9 @@
       </a>
 
       <nav class="nav-tabs" aria-label="Primary navigation">
-        <button class="nav-btn is-active" data-view="library" type="button">Library <span class="count-pill" id="nav-count">18</span></button>
+        <button class="nav-btn is-active" data-view="library" type="button">Library <span class="count-pill" id="nav-count">24</span></button>
         <button class="nav-btn" data-view="planner" type="button">Plan &amp; Generate</button>
-        <button class="nav-btn" data-view="compare" type="button">Compare <span class="count-pill" id="compare-count">0</span></button>
+        <button class="nav-btn" data-view="compare" type="button">Compare <span class="count-pill" id="compare-count">2</span></button>
         <button class="nav-btn" data-view="mcp" type="button">MCP &amp; Agents</button>
       </nav>
 
@@ -42,21 +42,22 @@
     <section id="view-library" class="view">
       <div class="hero-strip">
         <div class="hero-copy">
-          <div class="eyebrow">18 ANALYZED FORMATS · V-01 TO V-18 · PUBLIC MCP &amp; AGENT READY</div>
-          <h1>Every vlog style broken down to the millisecond — ready to shoot or hand straight to AI.</h1>
-          <p class="hero-sub">Pick a format to inspect exact cut cadence, silence thresholds, A/B-roll splits, LUFS targets, and beat maps — or hit <strong>Copy AI Template</strong> to paste a locked edit brief directly into Claude, Codex, Agentic Cuts, FFmpeg, or Resolve.</p>
+          <div class="eyebrow">24 ANALYZED FORMATS · V-01 TO V-24 · PUBLIC MCP &amp; EXECUTABLE EXPORTS</div>
+          <h1>Every vlog style broken down to the millisecond — ready to shoot, simulate, or hand straight to AI.</h1>
+          <p class="hero-sub">Inspect exact cut cadence, silence thresholds, hook formulas, music/SFX briefs, and phone-vs-pro gear matrices — or copy a locked <strong>AI Edit Template</strong>, <strong>FFmpeg .sh</strong>, <strong>Agent Skill .md</strong>, or <strong>Resolve .edl</strong> in one click.</p>
         </div>
         <div class="hero-agent-card">
           <div class="agent-card-head">
             <span class="pulse-dot"></span>
-            <span>AI Agent &amp; MCP Ready</span>
+            <span>AI Agent &amp; MCP Ready (6 Tools)</span>
           </div>
           <code class="mono-url">https://vlog.dreytools.com/mcp</code>
           <div class="agent-quick-links">
             <a href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
             <a href="/styles.json" target="_blank" rel="noopener">/styles.json</a>
-            <a href="/templates/V-04.txt" target="_blank" rel="noopener">/templates/V-04.txt</a>
-            <a href="/styles/V-14.md" target="_blank" rel="noopener">/styles/V-14.md</a>
+            <a href="/skills/V-14.md" target="_blank" rel="noopener">/skills/V-14.md</a>
+            <a href="/scripts/V-04.sh" target="_blank" rel="noopener">/scripts/V-04.sh</a>
+            <a href="/edl/V-04.edl" target="_blank" rel="noopener">/edl/V-04.edl</a>
           </div>
         </div>
       </div>
@@ -85,7 +86,7 @@
             <select id="finder-aspect">
               <option value="any">Either 16:9 or 9:16</option>
               <option value="9:16">Vertical Short-Form (9:16 · 20–60s)</option>
-              <option value="16:9">YouTube Horizontal (16:9 · 5–20 min)</option>
+              <option value="16:9">YouTube Horizontal (16:9 · 5–30 min)</option>
             </select>
           </label>
           <label class="field">
@@ -99,7 +100,7 @@
           </label>
           <label class="field">
             <span>Topic / Goal (optional)</span>
-            <input id="finder-goal" type="text" placeholder="e.g. launching an AI app, city food tour, pizza debate...">
+            <input id="finder-goal" type="text" placeholder="e.g. launching an AI app, gym talk, pizza debate...">
           </label>
         </div>
         <div id="finder-results" class="finder-results"></div>
@@ -108,7 +109,7 @@
       <!-- Filter Bar -->
       <div class="filter-bar">
         <div class="search-wrap">
-          <input id="search-input" type="search" placeholder="Search styles, IDs (V-14), tools (FFmpeg, HyperFrames), or use cases..." aria-label="Search vlog styles">
+          <input id="search-input" type="search" placeholder="Search styles, IDs (V-14, V-24), genres, tools (FFmpeg, HyperFrames), or use cases..." aria-label="Search vlog styles">
         </div>
         <div class="filter-controls">
           <select id="filter-family" aria-label="Filter by family">
@@ -130,11 +131,12 @@
             <button class="pill" data-ai="high" type="button">High AI (80%+)</button>
             <button class="pill" data-ai="assisted" type="button">Assisted</button>
           </div>
+          <button class="pill pill-fav" id="filter-fav-btn" type="button" aria-pressed="false">★ Saved (<span id="fav-count">0</span>)</button>
         </div>
       </div>
 
       <div class="results-meta">
-        <span id="results-label">Showing 18 of 18 styles</span>
+        <span id="results-label">Showing 24 of 24 styles</span>
         <div class="legend">
           <span><i class="dot dot-hook"></i>Hook</span>
           <span><i class="dot dot-setup"></i>Setup</span>
@@ -153,8 +155,8 @@
       <div class="section-header">
         <div>
           <div class="eyebrow">PRE-SHOOT &amp; POST-PRODUCTION GENERATOR</div>
-          <h1>Plan a Vlog or Generate an AI Edit Prompt</h1>
-          <p class="hero-sub">Pick a style, enter your topic and runtime, and get an instant scaled beat sheet, checkable phone shot list, and locked AI edit prompt.</p>
+          <h1>Plan a Vlog or Generate Executable AI Assets</h1>
+          <p class="hero-sub">Pick a style, paste your topic or rough transcript bullets, and generate a timestamped beat sheet, filled AI edit prompt, scaled JSON spec, Resolve/Premiere `.edl`, and FFmpeg `.sh`.</p>
         </div>
       </div>
 
@@ -180,13 +182,15 @@
                 <option value="agentic-cuts">Agentic Cuts + HyperFrames</option>
                 <option value="ffmpeg">FFmpeg CLI Pipeline</option>
                 <option value="descript">Descript / Text-Based Editor</option>
-                <option value="resolve-premiere">DaVinci Resolve / Premiere XML</option>
+                <option value="resolve-premiere">DaVinci Resolve / Premiere XML/EDL</option>
+                <option value="agent-skill-md">Drop-In Agent SKILL.md</option>
+                <option value="cmx-edl">CMX 3600 .EDL</option>
               </select>
             </label>
           </div>
           <label class="field">
-            <span>Footage / Transcript / Location Notes (optional)</span>
-            <textarea id="plan-notes" rows="4" placeholder="Paste rough clip list, filming locations, or transcript notes here so they get baked straight into your prompt..."></textarea>
+            <span>Clips, Transcript Lines, or Location Notes (auto-mapped across beats)</span>
+            <textarea id="plan-notes" rows="4" placeholder="Paste rough clip bullets or transcript lines (one per line) — they get automatically mapped across your beats..."></textarea>
           </label>
           <div class="planner-presets">
             <span class="muted-label">Quick runtime presets:</span>
@@ -237,6 +241,21 @@
             </div>
             <pre class="code-box code-box-sm" id="plan-json-out"></pre>
           </div>
+
+          <div class="output-card card">
+            <div class="output-head">
+              <div>
+                <h3>4. Resolve / Premiere `.edl` &amp; FFmpeg `.sh`</h3>
+                <p>Import the scaled CMX 3600 timeline directly into your NLE or run the FFmpeg starter.</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" id="copy-plan-edl-btn" type="button">Copy .edl</button>
+                <button class="btn btn-ghost btn-sm" id="download-plan-edl-btn" type="button">Download .edl</button>
+                <button class="btn btn-ghost btn-sm" id="download-plan-sh-btn" type="button">Download .sh</button>
+              </div>
+            </div>
+            <pre class="code-box code-box-sm" id="plan-edl-out"></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -247,7 +266,7 @@
         <div>
           <div class="eyebrow">SIDE-BY-SIDE TELEMETRY</div>
           <h1>Compare Any Two Vlog Styles</h1>
-          <p class="hero-sub">Check pacing, cut counts, audio loudness, A/B-roll balance, and AI automation side-by-side.</p>
+          <p class="hero-sub">Check pacing, cut counts, audio loudness, A/B-roll balance, gear setup, and AI automation side-by-side.</p>
         </div>
       </div>
       <div class="compare-selectors card">
@@ -267,9 +286,9 @@
     <section id="view-mcp" class="view" hidden>
       <div class="section-header">
         <div>
-          <div class="eyebrow">PUBLIC REMOTE MCP SERVER &amp; AGENT ENDPOINTS</div>
+          <div class="eyebrow">PUBLIC REMOTE MCP SERVER &amp; LIVE TEST RUNNER</div>
           <h1>Connect Any AI Agent to Vlog Studio</h1>
-          <p class="hero-sub">Zero auth required, open CORS, deterministic outputs. Connect via Streamable HTTP MCP or fetch clean JSON, Markdown, and copy-paste templates over HTTP.</p>
+          <p class="hero-sub">Zero auth required, open CORS, 6 MCP tools, 50 resources, and executable HTTP endpoints. Connect your client or test live JSON-RPC calls below.</p>
         </div>
       </div>
 
@@ -278,35 +297,78 @@
           <div class="output-head">
             <div>
               <h3>Remote MCP Server (Streamable HTTP)</h3>
-              <p>Works with Claude, Cursor, Codex, Antigravity, and any MCP client.</p>
+              <p>Works with Claude Code, Cursor, Codex, and Antigravity.</p>
             </div>
             <button class="btn btn-cyan btn-sm" id="mcp-copy-endpoint" type="button">Copy URL</button>
           </div>
           <code class="mono-block">https://vlog.dreytools.com/mcp</code>
 
           <div class="output-head mt-16">
-            <h4>Client Config JSON</h4>
+            <h4>Claude Code CLI (One-Liner)</h4>
+            <button class="btn btn-ghost btn-sm" id="mcp-copy-cli" type="button">Copy CLI</button>
+          </div>
+          <code class="mono-block" id="mcp-cli-cmd">claude mcp add --transport http vlog-library https://vlog.dreytools.com/mcp</code>
+
+          <div class="output-head mt-16">
+            <h4>Client Config JSON (Cursor / Codex / Antigravity)</h4>
             <button class="btn btn-ghost btn-sm" id="mcp-copy-config" type="button">Copy Config</button>
           </div>
           <pre class="code-box code-box-sm" id="mcp-config-box"></pre>
         </div>
 
         <div class="card mcp-card">
-          <h3>5 Built-In MCP Tools</h3>
+          <h3>6 Built-In MCP Tools</h3>
           <ul class="tool-list">
-            <li><code>list_vlog_styles</code> — Filter all 18 styles by family, aspect, pacing, gear, AI tier, or keyword.</li>
-            <li><code>get_vlog_style</code> — Fetch full analyzed dossier in Markdown or JSON for any <code>V-01..V-18</code>.</li>
+            <li><code>list_vlog_styles</code> — Filter all 24 styles by family, aspect, pacing, gear, AI tier, or keyword.</li>
+            <li><code>get_vlog_style</code> — Fetch full analyzed dossier in Markdown or JSON for any <code>V-01..V-24</code>.</li>
             <li><code>recommend_vlog_style</code> — Score and return top 3 formats from gear, energy, runtime, and goal.</li>
-            <li><code>generate_vlog_plan</code> — Scale beats to exact timestamps + phone shot list + filled AI prompt.</li>
-            <li><code>get_ai_edit_template</code> — Get a ready-to-execute AI edit prompt tailored to FFmpeg, Agentic Cuts, Descript, or Resolve/Premiere.</li>
+            <li><code>generate_vlog_plan</code> — Scale beats to exact timestamps + hooks + shot list + filled AI prompt.</li>
+            <li><code>get_ai_edit_template</code> — Get a deterministic AI edit prompt for 7 workflow targets.</li>
+            <li><code>get_executable_assets</code> — Pull runnable FFmpeg <code>.sh</code>, Agent <code>SKILL.md</code>, CMX <code>.edl</code>, or Hooks &amp; Packaging JSON.</li>
           </ul>
           <div class="example-prompts">
-            <h4>Example Prompts for Your AI Agent</h4>
+            <h4>Example Prompts (Click to Copy)</h4>
             <div class="prompt-pill" data-copy="Use the vlog-library MCP to inspect V-04 and generate a 7-minute vlog plan about launching our new feature.">
               “Use the vlog-library MCP to inspect V-04 and generate a 7-minute vlog plan about launching our new feature.”
             </div>
-            <div class="prompt-pill" data-copy="Pull the AI edit template for V-14 from vlog.dreytools.com/mcp and cut my raw room footage to match -14.6 LUFS and the centered single quote box.">
-              “Pull the AI edit template for V-14 from vlog.dreytools.com/mcp and cut my raw room footage to match -14.6 LUFS and the centered single quote box.”
+            <div class="prompt-pill" data-copy="Call get_executable_assets on vlog-library for V-14 (asset: ffmpeg-script) and run it on my raw pizza debate footage at -14.6 LUFS.">
+              “Call get_executable_assets on vlog-library for V-14 (asset: ffmpeg-script) and run it on my raw pizza debate footage at -14.6 LUFS.”
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE MCP PLAYGROUND -->
+        <div class="card mcp-card mcp-wide">
+          <div class="output-head">
+            <div>
+              <h3>Live MCP Playground (Hits <code>POST /mcp</code> Directly)</h3>
+              <p>Test any of the 6 remote MCP tools right here in the browser and inspect the raw JSON-RPC 2.0 response.</p>
+            </div>
+            <button class="btn btn-cyan btn-sm" id="mcp-run-btn" type="button">Run Live against /mcp</button>
+          </div>
+          <div class="playground-grid">
+            <div class="playground-inputs">
+              <label class="field">
+                <span>MCP Tool</span>
+                <select id="mcp-play-tool">
+                  <option value="list_vlog_styles">list_vlog_styles</option>
+                  <option value="get_vlog_style">get_vlog_style</option>
+                  <option value="recommend_vlog_style">recommend_vlog_style</option>
+                  <option value="generate_vlog_plan">generate_vlog_plan</option>
+                  <option value="get_ai_edit_template">get_ai_edit_template</option>
+                  <option value="get_executable_assets">get_executable_assets</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Arguments (JSON)</span>
+                <textarea id="mcp-play-args" rows="6"></textarea>
+              </label>
+            </div>
+            <div class="playground-output">
+              <div class="field">
+                <span id="mcp-play-status">Live JSON-RPC Response</span>
+                <pre class="code-box code-box-sm" id="mcp-play-out">Click "Run Live against /mcp" to execute a real JSON-RPC 2.0 call.</pre>
+              </div>
             </div>
           </div>
         </div>
@@ -314,12 +376,14 @@
         <div class="card mcp-card mcp-wide">
           <h3>Direct AI-Readable HTTP Endpoints (Public · CORS Open)</h3>
           <div class="endpoint-table">
-            <div class="ep-row"><code>GET /llms.txt</code><span>Concise agent index of all 18 IDs, MCP URL, and direct links</span><a href="/llms.txt" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /llms.txt</code><span>Concise agent index of all 24 IDs, MCP URL, and direct links</span><a href="/llms.txt" target="_blank" rel="noopener">Open</a></div>
             <div class="ep-row"><code>GET /llms-full.txt</code><span>Full reference dump of every style + edit template in one text file</span><a href="/llms-full.txt" target="_blank" rel="noopener">Open</a></div>
-            <div class="ep-row"><code>GET /styles.json</code><span>Full machine-readable JSON catalog (18 styles, 6 families)</span><a href="/styles.json" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /styles.json</code><span>Full machine-readable JSON catalog (24 styles, 6 families)</span><a href="/styles.json" target="_blank" rel="noopener">Open</a></div>
             <div class="ep-row"><code>GET /styles/:id.md</code><span>Complete Markdown dossier for one style (e.g. <code>/styles/V-14.md</code>)</span><a href="/styles/V-14.md" target="_blank" rel="noopener">Open V-14</a></div>
-            <div class="ep-row"><code>GET /styles/:id.json</code><span>Single style JSON + prebuilt edit prompt (e.g. <code>/styles/V-04.json</code>)</span><a href="/styles/V-04.json" target="_blank" rel="noopener">Open V-04</a></div>
             <div class="ep-row"><code>GET /templates/:id.txt</code><span>Pure copy-paste AI prompt (<code>?topic=...&amp;duration=480&amp;tool=ffmpeg</code>)</span><a href="/templates/V-04.txt" target="_blank" rel="noopener">Open V-04</a></div>
+            <div class="ep-row"><code>GET /skills/:id.md</code><span>Drop-in Agent SKILL.md rule card for any repo (<code>/skills/V-14.md</code>)</span><a href="/skills/V-14.md" target="_blank" rel="noopener">Open V-14</a></div>
+            <div class="ep-row"><code>GET /scripts/:id.sh</code><span>Runnable FFmpeg bash starter locked to LUFS &amp; silence rules</span><a href="/scripts/V-14.sh" target="_blank" rel="noopener">Open V-14</a></div>
+            <div class="ep-row"><code>GET /edl/:id.edl</code><span>CMX 3600 .EDL beat timeline for DaVinci Resolve / Premiere Pro</span><a href="/edl/V-04.edl" target="_blank" rel="noopener">Open V-04</a></div>
             <div class="ep-row"><code>GET /api/plan</code><span>Scaled beat sheet &amp; shot list (<code>?style=V-04&amp;topic=...&amp;duration=480&amp;format=md</code>)</span><a href="/api/plan?style=V-04&topic=Shipping+Today&duration=480&format=md" target="_blank" rel="noopener">Try Plan</a></div>
             <div class="ep-row"><code>GET /api/recommend</code><span>Style recommender API (<code>?aspect=9:16&amp;gear=solo-phone&amp;energy=fast</code>)</span><a href="/api/recommend?aspect=9:16&gear=solo-phone&energy=fast" target="_blank" rel="noopener">Try Rec</a></div>
           </div>
@@ -342,17 +406,18 @@
 
       <div class="modal-copy-bar">
         <button class="btn btn-cyan btn-sm" id="modal-copy-prompt" type="button">Copy AI Edit Prompt</button>
+        <button class="btn btn-ghost btn-sm" id="modal-copy-skill" type="button">Copy Skill .md</button>
         <button class="btn btn-ghost btn-sm" id="modal-copy-shoot" type="button">Copy Shoot List</button>
         <button class="btn btn-ghost btn-sm" id="modal-copy-json" type="button">Copy JSON</button>
-        <button class="btn btn-ghost btn-sm" id="modal-copy-md-link" type="button">Copy .md Link</button>
+        <button class="btn btn-ghost btn-sm" id="modal-copy-share" type="button">Copy Share Link</button>
         <button class="btn btn-ghost btn-sm" id="modal-open-planner" type="button">Open in Planner</button>
       </div>
 
-      <!-- Interactive Beat Timeline + Frame Wireframe -->
+      <!-- Interactive Beat Timeline + Live Cut & Pacing Simulator -->
       <div class="dossier-stage">
         <div class="stage-timeline">
           <div class="stage-head">
-            <span class="eyebrow">INTERACTIVE NARRATIVE SPINE (CLICK A BEAT)</span>
+            <span class="eyebrow">INTERACTIVE NARRATIVE SPINE (CLICK ANY BEAT)</span>
             <span class="mono-meta" id="dossier-runtime-meta"></span>
           </div>
           <div id="dossier-timeline-bar" class="timeline-bar timeline-bar-lg"></div>
@@ -360,7 +425,13 @@
         </div>
 
         <div class="stage-frame-box">
-          <span class="eyebrow">FRAME &amp; CAPTION SPEC</span>
+          <div class="sim-header">
+            <span class="eyebrow" style="margin:0">LIVE PACING SIMULATOR</span>
+            <div class="btn-row">
+              <button class="btn btn-cyan btn-sm" id="sim-toggle-btn" type="button">▶ Play Cut Rhythm</button>
+              <button class="btn btn-ghost btn-sm" id="sim-speed-btn" type="button">1x</button>
+            </div>
+          </div>
           <div id="dossier-frame-preview" class="frame-preview"></div>
         </div>
       </div>
@@ -368,6 +439,7 @@
       <div class="dossier-tabs" role="tablist">
         <button class="dtab is-active" data-dtab="breakdown" type="button">Full Breakdown</button>
         <button class="dtab" data-dtab="ai-template" type="button">AI Edit Template</button>
+        <button class="dtab" data-dtab="exports" type="button">Executable Exports</button>
         <button class="dtab" data-dtab="preshoot" type="button">Pre-Shoot List</button>
         <button class="dtab" data-dtab="raw-json" type="button">Raw JSON &amp; Links</button>
       </div>
@@ -378,7 +450,7 @@
 
   <footer class="site-footer">
     <div>
-      <strong>Vlog Studio</strong> · 18 AI-ready vlog templates · Part of <strong>Viral Editz</strong> &amp; <strong>dreytools.com</strong>
+      <strong>Vlog Studio</strong> · 24 AI-ready vlog templates · Part of <strong>Viral Editz</strong> &amp; <strong>dreytools.com</strong>
     </div>
     <div class="footer-links">
       <a href="/mcp" target="_blank" rel="noopener">MCP</a>
