@@ -1,0 +1,14 @@
+{
+  "name": "vlog-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public AI-readable vlog style library, edit templates, planner, and remote MCP server (vlog.dreytools.com) by Viral Editz",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify.mjs",
+    "types": "env -u CLOUDFLARE_API_TOKEN npx wrangler types",
+    "dev": "env -u CLOUDFLARE_API_TOKEN npx wrangler dev",
+    "deploy": "node scripts/build.mjs && node tests/verify.mjs && env -u CLOUDFLARE_API_TOKEN npx wrangler deploy"
+  }
+}
