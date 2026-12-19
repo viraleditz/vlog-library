@@ -1,72 +1,72 @@
-// Chronological history of YouTube & short-form vlogging (2005–2026)
-// plus curated directory of iconic vloggers and filmmakers who vlog.
+// Chronological history of YouTube and short-form vlogging (2005 to 2026)
+// plus 28 verified creators across YouTube, Reels/TikTok, and filmmaking.
 // Pure ES module (zero Node imports) so Worker, Node tests, and browser share one source of truth.
 
 export const VLOG_ERAS = [
   {
     id: "2005-2012-bedroom",
-    years: "2005–2012",
+    years: "2005 to 2012",
     title: "The Bedroom Diary Era",
-    vibe: "Lo-fi, direct webcam honesty, and the birth of the YouTube jump cut.",
-    camera_tech: "Built-in webcams, Flip cameras, early 360p/480p Handycam camcorders.",
-    editing_leap: "Jump cuts invented out of necessity in iMovie/Windows Movie Maker to strip breaths without rewriting scripts.",
+    vibe: "Lo-fi webcam honesty and the birth of the YouTube jump cut.",
+    camera_tech: "Built-in webcams, Flip cameras, early 360p and 480p Handycam camcorders.",
+    editing_leap: "Jump cuts started in iMovie and Windows Movie Maker to strip breaths without rewriting scripts.",
     audio_signature: "Built-in room mic, zero background music, candid vocal intimacy.",
     pioneers: ["Charles Trippy", "Early Daily Vloggers", "Hank & John Green"],
     mapped_style_ids: ["V-11", "V-12"]
   },
   {
     id: "2013-2016-daily",
-    years: "2013–2016",
-    title: "Golden Age & Daily Vlog Obsession",
-    vibe: "Relentless upload-every-day energy turning life into a fast-moving reality show.",
-    camera_tech: "Canon 70D DSLR (flip screen + Dual Pixel AF), Joby GorillaPod, Rode VideoMic Pro.",
-    editing_leap: "Standardized daily vlog grammar: cold open, upbeat indie-pop beds, timelapses, and end-of-day wrap.",
-    audio_signature: "Upbeat Epidemic-style indie/tropical tracks ducked under energetic daily narration.",
-    pioneers: ["ShayCarl", "Roman Atwood", "Casey Neistat (2015 launch)"],
+    years: "2013 to 2016",
+    title: "Golden Age & Daily Vlogs",
+    vibe: "Daily upload schedules turning ordinary routines into ongoing reality series.",
+    camera_tech: "Canon 70D DSLR (flip screen, Dual Pixel AF), Joby GorillaPod, Rode VideoMic Pro.",
+    editing_leap: "Standard daily vlog grammar: cold open, indie pop beds, timelapses, and end-of-day wrap.",
+    audio_signature: "Upbeat indie tracks ducked under energetic daily narration.",
+    pioneers: ["ShayCarl", "Roman Atwood", "Casey Neistat"],
     mapped_style_ids: ["V-06", "V-09", "V-18"]
   },
   {
     id: "2015-2019-cinematic",
-    years: "2015–2019",
+    years: "2015 to 2019",
     title: "The Cinematic Filmmaker Era",
-    vibe: "Every mundane errand filmed and scored like a short movie with crafted motion.",
+    vibe: "Every mundane errand filmed and scored like a compact short film.",
     camera_tech: "Sony Alpha mirrorless, gimbals, DJI drones, variable ND filters, fast primes.",
-    editing_leap: "Whip-pans, match cuts on motion, 60fps->24fps speed ramps, custom sound design, and film LUT grading.",
-    audio_signature: "Beat-synced boom-bap/future-bass drops layered with real street Foley and subtle whooshes.",
-    pioneers: ["Casey Neistat", "Peter McKinnon", "Sam Kolder", "Dan Mace", "Jesse Driftwood"],
+    editing_leap: "Whip-pans, match cuts on motion, 60fps to 24fps speed ramps, Foley sound design, and film LUT grading.",
+    audio_signature: "Beat-synced boom-bap drops layered with real street Foley and subtle whooshes.",
+    pioneers: ["Casey Neistat", "Peter McKinnon", "Sam Kolder", "Dan Mace", "Van Neistat"],
     mapped_style_ids: ["V-01", "V-03", "V-21", "V-26", "V-27"]
   },
   {
     id: "2017-2021-squad-hypercut",
-    years: "2017–2021",
+    years: "2017 to 2021",
     title: "Squad Chaos & Hyper-Cut Era",
-    vibe: "Rapid-fire group chemistry, 4:20 micro-bit montages, and zero wasted frames.",
-    camera_tech: "Wide 16–24mm handheld rigs, multi-cam phones, studio warehouses.",
-    editing_leap: "Ultra-fast 1.8s–2.3s ASL, smash cuts on peak laughs, deadpan zoom-ins, and strict elimination of setup fluff.",
+    vibe: "Fast group chemistry, 4:20 micro-bit montages, and zero wasted frames.",
+    camera_tech: "Wide 16mm to 24mm handheld rigs, multi-cam phones, studio warehouses.",
+    editing_leap: "Tight 1.8s to 2.3s average shot length, smash cuts on peak laughs, deadpan zoom-ins.",
     audio_signature: "Loud normalized banter, abrupt music drops on awkward beats, punchline stings.",
     pioneers: ["David Dobrik", "Beta Squad", "Yes Theory", "Airrack"],
     mapped_style_ids: ["V-05", "V-08", "V-22", "V-28"]
   },
   {
     id: "2021-2025-anti-vlog-retention",
-    years: "2021–2025",
-    title: "Anti-Vlogger & Story Retention Split",
-    vibe: "Polarized into raw unpolished intimacy (anti-edit) vs. high-stakes narrative quests.",
-    camera_tech: "iPhone rear cameras, retro CCD digicams, dual wireless lav mics (DJI Mic / Rode).",
-    editing_leap: "Emma Chamberlain's self-aware zoom-roasts, Sam Sulek's uncut car monologues, and Ryan Trahan's open-loop quests.",
-    audio_signature: "Either 100% pure room tone (-14.6 LUFS / no music) OR dynamic multi-act cinematic tension scores.",
+    years: "2021 to 2025",
+    title: "Anti-Vlogger & Story Split",
+    vibe: "Split into raw unpolished honesty on one side and high-stakes narrative quests on the other.",
+    camera_tech: "iPhone rear cameras, retro CCD digicams, dual wireless lav mics.",
+    editing_leap: "Emma Chamberlain zoom-roasts, Sam Sulek uncut car monologues, and Ryan Trahan open-loop quests.",
+    audio_signature: "Either pure room tone (-14.6 LUFS, zero music) or multi-act cinematic tension scores.",
     pioneers: ["Emma Chamberlain", "Sam Sulek", "Ryan Trahan", "Life of Riza", "Johnny Harris", "Matt D'Avella"],
     mapped_style_ids: ["V-02", "V-07", "V-10", "V-19", "V-20"]
   },
   {
     id: "2024-2026-vertical-ai-native",
-    years: "2024–2026",
-    title: "Vertical, Hybrid & AI-Native Era",
-    vibe: "High-leverage founder logs, split-screen builds, measured 9:16 candids, and AI-assisted cuts.",
-    camera_tech: "Vertical 9:16 4K phones, Osmo Pocket 3, OBS split tracks, WhisperX + HyperFrames/FFmpeg pipelines.",
-    editing_leap: "Programmatic silence cuts, motion callout cards, centered locked quotes, single-word pop captions, and MCP templates.",
-    audio_signature: "Ultra-crisp close lavs (-14 LUFS) or authentic measured room candids (-14.6 LUFS).",
-    pioneers: ["Ryan Magin", "Alex Hormozi", "Cleo Abram", "GaryVee", "Marc Lou", "Drey Thomas / Viral Editz"],
+    years: "2024 to 2026",
+    title: "Vertical, Reels & AI-Native Era",
+    vibe: "Short-form hooks, founder logs, measured 9:16 candids, and programmable cut pipelines.",
+    camera_tech: "Vertical 9:16 phones, Osmo Pocket 3, OBS split tracks, WhisperX and FFmpeg pipelines.",
+    editing_leap: "Programmatic silence cuts, 6s hook captions, locked center quotes, and MCP style templates.",
+    audio_signature: "Crisp close lavs (-14 LUFS) or measured room candids (-14.6 LUFS).",
+    pioneers: ["Devin Jatho", "Alix Earle", "Ryan Magin", "Dan Koe", "Caleb Simpson", "Drey Thomas"],
     mapped_style_ids: ["V-04", "V-13", "V-14", "V-15", "V-16", "V-17", "V-23", "V-24", "V-25"]
   }
 ];
@@ -79,38 +79,245 @@ export const CREATOR_DIRECTORY = [
     era: "2015-2019-cinematic",
     style_id: "V-01",
     youtube_url: "https://www.youtube.com/@casey",
-    signature_hook: "Drop mid-motion on a boosted board / subway whip-pan straight into a sharp problem statement.",
-    camera_dna: "Wide 16–24mm handheld, heavy tripod drop-downs, overhead tabletop inserts, iconic sunglasses framing.",
-    editing_leap_short: "Story structure before gear: turning a normal errand into a 3-act short film.",
+    handles: { youtube: "@casey", instagram: "@caseyneistat", tiktok: "@caseyneistat" },
+    featured_video: {
+      youtube_id: "WxfZkMm3wcg",
+      title: "Make It Count",
+      thumbnail_url: "https://i.ytimg.com/vi/WxfZkMm3wcg/maxresdefault.jpg"
+    },
+    signature_hook: "Drop mid-motion on a board or subway whip-pan straight into a sharp problem statement.",
+    camera_dna: "Wide 16mm to 24mm handheld, heavy tripod drop-downs, overhead tabletop inserts.",
     editing_dna: "2.6s ASL, match cuts on physical movement, handwritten marker overlays, zero bloated intros.",
-    audio_dna: "Boom-bap / dusty lo-fi snare loops synced to transit cuts + raw NYC street transients.",
-    why_study: "Architect of modern cinematic daily vlogging — proves tight narrative beats beat expensive cameras."
+    audio_dna: "Boom-bap snare loops synced to transit cuts plus raw NYC street transients.",
+    why_study: "Built the blueprint for modern cinematic daily vlogging using tight 3-act micro-stories."
   },
   {
     id: "emma-chamberlain",
     name: "Emma Chamberlain",
-    category: "vlogger",
+    category: "youtube",
     era: "2021-2025-anti-vlog-retention",
     style_id: "V-20",
     youtube_url: "https://www.youtube.com/@emmachamberlain",
-    signature_hook: "Camera propped inside fridge or crooked car angle opening on a petty relatable disaster.",
-    camera_dna: "Casual handheld 4K, funny mundane tripod spots, unflattering honest angles.",
-    editing_dna: "Snappy 2.4s jump cuts, sudden 130% deadpan crop zooms, dry self-roasting center text notes.",
-    audio_dna: "Quirky bossa/jazz background abruptly hard-muted on awkward stares.",
-    why_study: "Invented the Anti-Vlogger era — replaced fake YouTube perfection with dry self-aware intimacy."
+    handles: { youtube: "@emmachamberlain", instagram: "@emmachamberlain", tiktok: "@emmachamberlain" },
+    featured_video: {
+      youtube_id: "IrKUfT6Br0A",
+      title: "AN ACCURATE COACHELLA VLOG",
+      thumbnail_url: "https://i.ytimg.com/vi/IrKUfT6Br0A/maxresdefault.jpg"
+    },
+    signature_hook: "Camera propped inside a fridge or crooked car angle opening on a relatable disaster.",
+    camera_dna: "Casual handheld 4K, mundane tripod spots, honest unpolished framing.",
+    editing_dna: "Snappy 2.4s jump cuts, sudden 130% deadpan crop zooms, dry self-roasting center text.",
+    audio_dna: "Quirky jazz background abruptly hard-muted on awkward stares.",
+    why_study: "Replaced polished YouTube perfection with self-aware honesty and sharp comedic timing."
+  },
+  {
+    id: "devin-jatho",
+    name: "Devin Jatho",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-13",
+    youtube_url: "https://www.youtube.com/@devinjatho",
+    handles: { youtube: "@devinjatho", instagram: "@devinjatho", tiktok: "@devinjatho" },
+    featured_video: {
+      youtube_id: "zBRbnwXk19M",
+      title: "The NEW Strategy to Get Millions of Views on Instagram",
+      thumbnail_url: "https://i.ytimg.com/vi/zBRbnwXk19M/maxresdefault.jpg"
+    },
+    signature_hook: "Immediate frame-1 visual movement paired with a crisp outcome claim.",
+    camera_dna: "Clean 9:16 vertical lens with punchy transitions and tight lighting control.",
+    editing_dna: "High-retention cut rhythm snapped to sound design and clean visual proof cards.",
+    audio_dna: "Tactile transition SFX and clear compressed dialogue sitting above the bed.",
+    why_study: "Leading reference for structured Instagram Reels editing and hook engineering."
+  },
+  {
+    id: "alix-earle",
+    name: "Alix Earle",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-15",
+    youtube_url: "https://www.youtube.com/@alixearle",
+    handles: { youtube: "@alixearle", instagram: "@alix_earle", tiktok: "@alixearle" },
+    featured_video: {
+      youtube_id: "Xo1cz2kJ9MY",
+      title: "Get Reale With Me",
+      thumbnail_url: "https://i.ytimg.com/vi/Xo1cz2kJ9MY/maxresdefault.jpg"
+    },
+    signature_hook: "Start mid-routine doing makeup or packing while dropping an unfiltered story.",
+    camera_dna: "Close vertical mirror or desk phone framing with bright natural window light.",
+    editing_dna: "Tight breath-only jump cuts that keep real-time task motion flowing.",
+    audio_dna: "Raw room vocal with zero distracting music bed during storytelling peaks.",
+    why_study: "Shows why doing a real physical task makes talking-to-camera Reels feel like FaceTime."
+  },
+  {
+    id: "lexi-hidalgo",
+    name: "Lexi Hidalgo",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-15",
+    youtube_url: "https://www.youtube.com/watch?v=5tvD_aiF4g8",
+    handles: { youtube: "@lexihidalgo", instagram: "@lexihidalgo", tiktok: "@lexihidalgo" },
+    featured_video: {
+      youtube_id: "5tvD_aiF4g8",
+      title: "Day in my life",
+      thumbnail_url: "https://i.ytimg.com/vi/5tvD_aiF4g8/maxresdefault.jpg"
+    },
+    signature_hook: "Warm morning reset montage opening with honest reflection voiceover.",
+    camera_dna: "Handheld 9:16 lifestyle frames mixing coffee, fitness, and candid car talks.",
+    editing_dna: "Smooth morning-to-night diary cuts balanced with grounded spoken pacing.",
+    audio_dna: "Warm acoustic or indie beds tucked gently beneath calm narration.",
+    why_study: "Comfort-watch daily Reel format that builds loyalty without fake hype."
+  },
+  {
+    id: "monet-mcmichael",
+    name: "Monet McMichael",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-15",
+    youtube_url: "https://www.youtube.com/watch?v=DWRbBeR4vWU",
+    handles: { youtube: "@monetmcmichael", instagram: "@monetmcmichael", tiktok: "@monetmcmichael" },
+    featured_video: {
+      youtube_id: "DWRbBeR4vWU",
+      title: "chit chat grwm girls talk",
+      thumbnail_url: "https://i.ytimg.com/vi/DWRbBeR4vWU/maxresdefault.jpg"
+    },
+    signature_hook: "High-energy friendly greeting paired with fast outfit or glam reveal beats.",
+    camera_dna: "Crisp vertical framing with steady mirror setups and dynamic handheld cutaways.",
+    editing_dna: "Playful punch-in zooms, crisp product hold cuts, and upbeat conversational pace.",
+    audio_dna: "Natural enthusiastic room voice plus crisp Foley taps and light backing rhythm.",
+    why_study: "Great study in bridging short-form TikTok charisma into longer weekly vlogs."
+  },
+  {
+    id: "caleb-simpson",
+    name: "Caleb Simpson",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-25",
+    youtube_url: "https://www.youtube.com/@CalebSimpson",
+    handles: { youtube: "@CalebSimpson", instagram: "@calebwsimpson", tiktok: "@calebsimpson" },
+    featured_video: {
+      youtube_id: "_T7Wpg7A_xw",
+      title: "This tiny NYC apartment goes for $650 a month!",
+      thumbnail_url: "https://i.ytimg.com/vi/_T7Wpg7A_xw/sddefault.jpg"
+    },
+    signature_hook: "Open on the exact dollar question on the sidewalk before entering the space.",
+    camera_dna: "Handheld street POV walking directly into real interiors with wide framing.",
+    editing_dna: "Zero-fluff cold question, rapid room tour cuts, instant payoff number reveal.",
+    audio_dna: "Punchy handheld mic dialogue retaining authentic city room sound.",
+    why_study: "Most repeatable curiosity-loop street interview format in short-form history."
   },
   {
     id: "ryan-magin",
     name: "Ryan Magin",
-    category: "short-form",
+    category: "reels",
     era: "2024-2026-vertical-ai-native",
     style_id: "V-25",
     youtube_url: "https://www.youtube.com/@RyanMagin",
-    signature_hook: "Question hook in the first 2 seconds with guest on screen and zero wasted breath.",
-    camera_dna: "9:16 vertical primary (16:9 secondary), punchy close framing making the guest the star.",
-    editing_dna: "Fast jump cuts on energy dips, zero dead air (120ms), zoom punches on reaction moments, single-word pop captions.",
-    audio_dna: "Crisp street/room dialogue, upbeat strategic bed never competing with voice.",
-    why_study: "Masterclass in conversational short-form authority — fast, disruptive, curiosity-led street interviews."
+    handles: { youtube: "@RyanMagin", instagram: "@ryanmagin", tiktok: "@ryanmagin" },
+    featured_video: {
+      youtube_id: "EE6fukZ9f-w",
+      title: "What Is A Visual Hook?",
+      thumbnail_url: "https://i.ytimg.com/vi/EE6fukZ9f-w/maxresdefault.jpg"
+    },
+    signature_hook: "Bold curiosity question inside the first 2 seconds with zero wasted breath.",
+    camera_dna: "9:16 vertical primary framing that puts the guest front and center.",
+    editing_dna: "Tight 120ms silence trims, zoom punches on reactions, single-word pop captions.",
+    audio_dna: "Crisp street and room dialogue with restrained music under spoken hooks.",
+    why_study: "Sharp playbook for conversational short-form authority and visual hooks."
+  },
+  {
+    id: "dan-koe",
+    name: "Dan Koe",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-24",
+    youtube_url: "https://www.youtube.com/@thedankoe",
+    handles: { youtube: "@thedankoe", instagram: "@thedankoe", tiktok: "@thedankoe" },
+    featured_video: {
+      youtube_id: "9Gwp-bqzxwQ",
+      title: "A Day In The Life Of Dan Koe",
+      thumbnail_url: "https://i.ytimg.com/vi/9Gwp-bqzxwQ/maxresdefault.jpg"
+    },
+    signature_hook: "Calm contrarian thesis spoken over dark moody deep-work B-roll.",
+    camera_dna: "Minimal dark monochrome studio setups mixed with clean outdoor walking clips.",
+    editing_dna: "Measured calm cuts paired with clean typography and proof-drop structure.",
+    audio_dna: "Low minimal ambient bed supporting clear low-register narration.",
+    why_study: "Turns everyday solo founder routines into focused authority content."
+  },
+  {
+    id: "caleb-ralston",
+    name: "Caleb Ralston",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-24",
+    youtube_url: "https://www.youtube.com/watch?v=Ch4Sl0POBhU",
+    handles: { youtube: "@calebralston", instagram: "@calebralston", tiktok: "@calebralston" },
+    featured_video: {
+      youtube_id: "Ch4Sl0POBhU",
+      title: "How to Build a Personal Brand",
+      thumbnail_url: "https://i.ytimg.com/vi/Ch4Sl0POBhU/maxresdefault.jpg"
+    },
+    signature_hook: "Direct operator takeaway backed by real backstage creator systems.",
+    camera_dna: "Balanced two-camera office and studio shots with clean documentary framing.",
+    editing_dna: "Crisp jump cuts on spoken beats with clear proof overlays.",
+    audio_dna: "Close clean lavalier mix normalized for mobile speakers.",
+    why_study: "Practical modern standard for founder and strategist personal-brand content."
+  },
+  {
+    id: "kallmekris",
+    name: "KallMeKris",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-08",
+    youtube_url: "https://www.youtube.com/watch?v=SwAD8NzExJw",
+    handles: { youtube: "@kallmekris", instagram: "@kallmekris", tiktok: "@kallmekris" },
+    featured_video: {
+      youtube_id: "SwAD8NzExJw",
+      title: "Day in my Life",
+      thumbnail_url: "https://i.ytimg.com/vi/SwAD8NzExJw/maxresdefault.jpg"
+    },
+    signature_hook: "Immediate deadpan face reaction cutting rapidly into chaotic daily energy.",
+    camera_dna: "Close expressive framing built for facial micro-reactions in vertical and wide.",
+    editing_dna: "Rapid comedic timing cuts with punchy zoom accents on punchlines.",
+    audio_dna: "Crisp room vocals paired with quick silence drops before jokes land.",
+    why_study: "Shows how comedic pacing translates cleanly between TikTok sketches and full vlogs."
+  },
+  {
+    id: "brandon-li",
+    name: "Brandon Li",
+    category: "filmmaker",
+    era: "2015-2019-cinematic",
+    style_id: "V-14",
+    youtube_url: "https://www.youtube.com/@BrandonLiUnscripted",
+    handles: { youtube: "@BrandonLiUnscripted", instagram: "@brandonli_film", tiktok: "@brandonli" },
+    featured_video: {
+      youtube_id: "dKkq6GeBWxs",
+      title: "How to Film Your Day Cinematically with Osmo Pocket 4P",
+      thumbnail_url: "https://i.ytimg.com/vi/dKkq6GeBWxs/maxresdefault.jpg"
+    },
+    signature_hook: "Fluid one-take gimbal or pocket-cam glide tying objects to human reaction.",
+    camera_dna: "Ultra-mobile Osmo Pocket and mirrorless handheld moves through tight spaces.",
+    editing_dna: "Deliberate match-on-action flow where camera motion motivates every cut.",
+    audio_dna: "Layered environmental ambiance grounding fast travel montages.",
+    why_study: "Demonstrates how tiny pocket cameras deliver cinema framing on real streets."
+  },
+  {
+    id: "drey-thomas",
+    name: "Drey Thomas",
+    category: "reels",
+    era: "2024-2026-vertical-ai-native",
+    style_id: "V-14",
+    youtube_url: "https://www.instagram.com/itisdrey",
+    handles: { youtube: "@itisdrey", instagram: "@itisdrey", tiktok: "@dreydrey9000" },
+    featured_video: {
+      youtube_id: "dKkq6GeBWxs",
+      title: "Measured Handheld Micro-Vlog Reference",
+      thumbnail_url: "https://i.ytimg.com/vi/dKkq6GeBWxs/maxresdefault.jpg"
+    },
+    signature_hook: "Moving phone close-up on the physical object with one locked centered black-box quote.",
+    camera_dna: "9:16 vertical moving phone: object to people reacting to object close-up.",
+    editing_dna: "Measured ~28s spec, ~1 cut every 10s, zero hyper-cutting, zero karaoke clutter.",
+    audio_dna: "Exact -14.6 LUFS natural room sound with zero background music.",
+    why_study: "Proof that restraint and authentic room realism outperform noisy short-form templates."
   },
   {
     id: "van-neistat",
@@ -119,11 +326,17 @@ export const CREATOR_DIRECTORY = [
     era: "2015-2019-cinematic",
     style_id: "V-26",
     youtube_url: "https://www.youtube.com/@vanneistat",
-    signature_hook: "Tactile shop action paired with a bold handwritten cardboard or index-card chapter title.",
-    camera_dna: "Locked overhead workbench shots, crisp analog 16mm-inspired warmth, deliberate compositions.",
-    editing_dna: "4.6s ASL, thoughtful pauses, physical handwritten slates, essayistic storytelling pacing.",
-    audio_dna: "Dry authoritative voiceover, real workshop Foley, classical/vintage jazz needle drops.",
-    why_study: "Shows how analog craft, patience, and strong philosophy cut through hyper-digital noise."
+    handles: { youtube: "@vanneistat", instagram: "@vanneistat", tiktok: "" },
+    featured_video: {
+      youtube_id: "C8BsOTAol_o",
+      title: "Tickets, A Necktie & 26 Years of Footage",
+      thumbnail_url: "https://i.ytimg.com/vi/C8BsOTAol_o/maxresdefault.jpg"
+    },
+    signature_hook: "Tactile workshop action paired with a handwritten cardboard chapter title.",
+    camera_dna: "Locked overhead workbench shots with warm 16mm-inspired composition.",
+    editing_dna: "4.6s ASL, thoughtful pauses, physical cardboard slates, calm essay pacing.",
+    audio_dna: "Dry authoritative voiceover, real workshop Foley, vintage jazz drops.",
+    why_study: "Analog craft and clear philosophy stand out sharply against synthetic feeds."
   },
   {
     id: "peter-mckinnon",
@@ -132,141 +345,17 @@ export const CREATOR_DIRECTORY = [
     era: "2015-2019-cinematic",
     style_id: "V-21",
     youtube_url: "https://www.youtube.com/@PeterMcKinnon",
-    signature_hook: "8-second 60fps->24fps speed-ramped coffee & camera macro sequence snapping to bass drops.",
-    camera_dna: "Fast prime lenses (f/1.4), orbital push-ins, moody rim-lit practical studio lighting.",
-    editing_dna: "2.9s ASL, optical-flow speed ramps (400%->40%->300%), directional whip wipes.",
-    audio_dna: "Heavy crisp Foley clicks/snaps layered with bass-forward electronic percussion and subtle whooshes.",
-    why_study: "Gold standard for making tools, studio setups, and craft look hypnotic without losing creator warmth."
-  },
-  {
-    id: "sam-sulek",
-    name: "Sam Sulek",
-    category: "vlogger",
-    era: "2021-2025-anti-vlog-retention",
-    style_id: "V-19",
-    youtube_url: "https://www.youtube.com/@sam_sulek",
-    signature_hook: "Propped parked-car frame starting mid-thought with zero intro graphics or music.",
-    camera_dna: "Single propped phone/handheld lens, raw everyday lighting, zero staging.",
-    editing_dna: "11.5s ASL, minimal cuts (only trimming setup wobble and rare dead pauses).",
-    audio_dna: "Pure natural room/car voice at -14.5 LUFS — zero background music, zero SFX.",
-    why_study: "Ultimate proof that consistent honesty and direct connection out-perform flashy production tricks."
-  },
-  {
-    id: "ryan-trahan",
-    name: "Ryan Trahan",
-    category: "vlogger",
-    era: "2021-2025-anti-vlog-retention",
-    style_id: "V-07",
-    youtube_url: "https://www.youtube.com/@ryantrahan",
-    signature_hook: "Simple absurd constraint stated in 10 seconds with a clear win/lose counter on screen.",
-    camera_dna: "Immersion-first 24mm handheld, clear stranger interactions, high-contrast faces.",
-    editing_dna: "2.7s ASL, open-loop micro-goals every 90s, escalating rules, live HUD/map trackers.",
-    audio_dna: "Playful pizzicato shifting to tense pulse, hard silence drops on awkward twists.",
-    why_study: "Modern retention storytelling masterclass — proves stakes and likability beat raw budget."
-  },
-  {
-    id: "gawx",
-    name: "Gawx",
-    category: "filmmaker",
-    era: "2015-2019-cinematic",
-    style_id: "V-27",
-    youtube_url: "https://www.youtube.com/@GawxArt",
-    signature_hook: "Rapid stop-motion burst transitioning cleanly into bold primary-colored studio motion.",
-    camera_dna: "Vibrant color-blocked framing, rhythmic whip tilts, overhead progress timelapses.",
-    editing_dna: "2.2s ASL, 12fps stop-motion flourishes, seamless object match cuts, punchy zoom transitions.",
-    audio_dna: "High-energy indie/funk stems tied frame-accurately to creative strokes and cuts.",
-    why_study: "Turns solitary creative art/process into exhilarating cinema."
-  },
-  {
-    id: "dan-mace",
-    name: "Dan Mace",
-    category: "filmmaker",
-    era: "2015-2019-cinematic",
-    style_id: "V-27",
-    youtube_url: "https://www.youtube.com/@danmace",
-    signature_hook: "Metaphorical visual cold open cutting between wide human scale and micro sensory texture.",
-    camera_dna: "Handheld intimacy blended with experimental framing, bold color grading.",
-    editing_dna: "Poetic fast-to-slow rhythm shifts, visual metaphors answering spoken narration.",
-    audio_dna: "Deep immersive soundscapes swelling straight into emotional vocal peaks.",
-    why_study: "Casey protégé who elevated YouTube vlogging into emotionally charged short filmmaking."
-  },
-  {
-    id: "david-dobrik",
-    name: "David Dobrik",
-    category: "vlogger",
-    era: "2017-2021-squad-hypercut",
-    style_id: "V-28",
-    youtube_url: "https://www.youtube.com/@DavidDobrik",
-    signature_hook: "Zero greeting — drop instantly into the peak laugh/reveal of bit #1 inside 2 seconds.",
-    camera_dna: "Wide 16–24mm handheld catching 3–5 reacting faces simultaneously.",
-    editing_dna: "Signature 4:20 runtime, 1.8s ASL (~33 cuts/min), 8–15s micro-bits smash-cut right on punchline.",
-    audio_dna: "Normalized group laughter, zero filler dialogue, brief punchline beat tags.",
-    why_study: "Mastered the highest-density comedy montage structure in YouTube history."
-  },
-  {
-    id: "johnny-harris",
-    name: "Johnny Harris",
-    category: "filmmaker",
-    era: "2021-2025-anti-vlog-retention",
-    style_id: "V-03",
-    youtube_url: "https://www.youtube.com/@johnnyharris",
-    signature_hook: "High-stakes historical/travel paradox backed by animated map & receipt highlights.",
-    camera_dna: "Clean key-lit sit-down A-roll + textured handheld documentary field footage.",
-    editing_dna: "4.1s ASL, numbered chapter slates, custom animated maps/highlight overlays, 600ms L-cuts.",
-    audio_dna: "Multi-act investigative synth pulse transitioning into warm reflective stems.",
-    why_study: "Bridged personal travel vlogging with Netflix-grade visual journalism."
-  },
-  {
-    id: "life-of-riza",
-    name: "Life of Riza",
-    category: "filmmaker",
-    era: "2021-2025-anti-vlog-retention",
-    style_id: "V-02",
-    youtube_url: "https://www.youtube.com/@lifeofriza",
-    signature_hook: "Quiet morning window light held 6 seconds with pure ambient room sound.",
-    camera_dna: "Locked tripod 35mm/50mm compositions, shallow depth of field, soft natural sidelight.",
-    editing_dna: "7.5s ASL, zero frantic jump cuts, poetic diary captions at calm breathing moments.",
-    audio_dna: "Gentle felt piano + tactile real Foley (kettle, pages, rain); 35%+ silence.",
-    why_study: "Modern slow-cinema vlogging benchmark — proves peace and restraint drive deep watch time."
-  },
-  {
-    id: "matt-davella",
-    name: "Matt D'Avella",
-    category: "filmmaker",
-    era: "2021-2025-anti-vlog-retention",
-    style_id: "V-06",
-    youtube_url: "https://www.youtube.com/@mattdavella",
-    signature_hook: "Crisp minimalist morning ritual paired with one clear self-improvement hypothesis.",
-    camera_dna: "Clean daylight skin tones, balanced tripod framing, subtle architectural negative space.",
-    editing_dna: "3.8s ASL, 3-shot B-roll triplets (wide->action->detail), dry subtle humor cuts.",
-    audio_dna: "Warm chill-hop beds ducked gently to -20 dB under podcast-clean vocal mix.",
-    why_study: "Cleanest minimalist day-in-the-life and habit-experiment framing on YouTube."
-  },
-  {
-    id: "yes-theory",
-    name: "Yes Theory",
-    category: "vlogger",
-    era: "2017-2021-squad-hypercut",
-    style_id: "V-22",
-    youtube_url: "https://www.youtube.com/@YesTheory",
-    signature_hook: "Cold approach to a total stranger with real social tension and an optimistic daring ask.",
-    camera_dna: "Warm handheld 24mm two-shots framing both host and stranger comfortably.",
-    editing_dna: "2.8s ASL, honest rejections shown early, clean subtitles for street voices, emotional finale montage.",
-    audio_dna: "Clean dual wireless mics + warm acoustic/indie adventure swells.",
-    why_study: "Blueprint for making stranger-driven storytelling feel heartfelt, brave, and deeply human."
-  },
-  {
-    id: "mark-wiens",
-    name: "Mark Wiens",
-    category: "vlogger",
-    era: "2013-2016-daily",
-    style_id: "V-09",
-    youtube_url: "https://www.youtube.com/@MarkWiens",
-    signature_hook: "Sizzling street-food macro steam shots leading into storefront sign and first-bite reaction.",
-    camera_dna: "Wide street environment + ultra-tight appetizing food close-ups filling 70% of frame.",
-    editing_dna: "3.3s ASL, repeatable Storefront -> Prep -> Macro Dish -> Verdict loop per stop.",
-    audio_dna: "Boosted crunch/sizzle Foley + clean regional groove.",
-    why_study: "Perfected the repeatable travel/food discovery loop that viewers binge effortlessly."
+    handles: { youtube: "@PeterMcKinnon", instagram: "@petermckinnon", tiktok: "@petermckinnon" },
+    featured_video: {
+      youtube_id: "5PXCa6RCG28",
+      title: "8 Camera HACKS in 90 SECONDS!",
+      thumbnail_url: "https://i.ytimg.com/vi/5PXCa6RCG28/maxresdefault.jpg"
+    },
+    signature_hook: "Fast 60fps to 24fps speed-ramped macro B-roll snapping straight to bass hits.",
+    camera_dna: "Fast f/1.4 primes, orbital push-ins, moody rim-lit practical lighting.",
+    editing_dna: "2.9s ASL, optical-flow speed ramps, directional whip wipes.",
+    audio_dna: "Crisp Foley clicks and snaps layered over punchy electronic beds.",
+    why_study: "Benchmark for making everyday gear and studio craft look rich and tactile."
   },
   {
     id: "sam-kolder",
@@ -275,36 +364,244 @@ export const CREATOR_DIRECTORY = [
     era: "2015-2019-cinematic",
     style_id: "V-21",
     youtube_url: "https://www.youtube.com/@koldercreative",
-    signature_hook: "Seamless sky-to-ocean speed-ramp hyperlapse landing directly on a musical drop.",
-    camera_dna: "Ultra-wide 16mm gimbal/drone sweeps + 120fps slow-motion action inserts.",
-    editing_dna: "Beat-locked speed ramps, masking transitions, bold cinematic teal/gold color science.",
-    audio_dna: "Huge atmospheric risers, wind/water Foley, dramatic electronic drops.",
-    why_study: "Pushed travel filmmaking transitions and visual grading to commercial-grade extremes."
+    handles: { youtube: "@koldercreative", instagram: "@samkolder", tiktok: "@samkolder" },
+    featured_video: {
+      youtube_id: "QJbpJQscn9E",
+      title: "KOLD - My Year 2016",
+      thumbnail_url: "https://i.ytimg.com/vi/QJbpJQscn9E/maxresdefault.jpg"
+    },
+    signature_hook: "Clean speed-ramp hyperlapse landing precisely on a musical drop.",
+    camera_dna: "Ultra-wide 16mm gimbal and drone sweeps plus 120fps slow-motion inserts.",
+    editing_dna: "Beat-locked speed ramps, masking transitions, bold teal and amber grading.",
+    audio_dna: "Atmospheric risers, wind and water Foley, dramatic electronic drops.",
+    why_study: "Pushed travel transition craft and visual grading into commercial territory."
+  },
+  {
+    id: "gawx",
+    name: "Gawx",
+    category: "filmmaker",
+    era: "2015-2019-cinematic",
+    style_id: "V-27",
+    youtube_url: "https://www.youtube.com/@GawxArt",
+    handles: { youtube: "@GawxArt", instagram: "@gawx_art", tiktok: "@gawxart" },
+    featured_video: {
+      youtube_id: "LX_4HSqMX5g",
+      title: "THE CREATIVE PROCESS, a film by Gawx",
+      thumbnail_url: "https://i.ytimg.com/vi/LX_4HSqMX5g/maxresdefault.jpg"
+    },
+    signature_hook: "Rapid stop-motion burst snapping cleanly into bold color-blocked motion.",
+    camera_dna: "Vibrant color-blocked framing, rhythmic whip tilts, overhead timelapses.",
+    editing_dna: "2.2s ASL, 12fps stop-motion bursts, clean object match cuts.",
+    audio_dna: "High-energy indie and funk stems locked tightly to visual strokes.",
+    why_study: "Turns solitary making and art progression into kinetic visual storytelling."
+  },
+  {
+    id: "dan-mace",
+    name: "Dan Mace",
+    category: "filmmaker",
+    era: "2015-2019-cinematic",
+    style_id: "V-27",
+    youtube_url: "https://www.youtube.com/@danmace",
+    handles: { youtube: "@danmace", instagram: "@danmace", tiktok: "" },
+    featured_video: {
+      youtube_id: "cRxRLG5K1jg",
+      title: "GETTING TO 368",
+      thumbnail_url: "https://i.ytimg.com/vi/cRxRLG5K1jg/maxresdefault.jpg"
+    },
+    signature_hook: "Visual metaphor cold open cutting between wide human scale and micro texture.",
+    camera_dna: "Handheld intimacy blended with experimental framing and bold color.",
+    editing_dna: "Fast-to-slow rhythm shifts where visual metaphors answer narration.",
+    audio_dna: "Deep immersive soundscapes swelling into emotional vocal peaks.",
+    why_study: "Bridged daily vlogging with emotionally charged short filmmaking."
+  },
+  {
+    id: "sam-sulek",
+    name: "Sam Sulek",
+    category: "youtube",
+    era: "2021-2025-anti-vlog-retention",
+    style_id: "V-19",
+    youtube_url: "https://www.youtube.com/@sam_sulek",
+    handles: { youtube: "@sam_sulek", instagram: "@sam_sulek", tiktok: "" },
+    featured_video: {
+      youtube_id: "I3wI-DWb0Vg",
+      title: "Light Shoulder Pump",
+      thumbnail_url: "https://i.ytimg.com/vi/I3wI-DWb0Vg/maxresdefault.jpg"
+    },
+    signature_hook: "Propped parked-car frame starting mid-thought with zero graphics or music.",
+    camera_dna: "Single propped phone or handheld lens, everyday lighting, zero staging.",
+    editing_dna: "11.5s ASL, minimal cuts stripping only wobble and rare dead pauses.",
+    audio_dna: "Pure natural car and room voice at -14.5 LUFS with zero music.",
+    why_study: "Clear proof that consistent honesty beats flashy editing tricks."
+  },
+  {
+    id: "ryan-trahan",
+    name: "Ryan Trahan",
+    category: "youtube",
+    era: "2021-2025-anti-vlog-retention",
+    style_id: "V-07",
+    youtube_url: "https://www.youtube.com/@ryantrahan",
+    handles: { youtube: "@ryantrahan", instagram: "@ryantrahan", tiktok: "@ryantrahan" },
+    featured_video: {
+      youtube_id: "Py_tOOG99Hw",
+      title: "I crossed America with $0.01",
+      thumbnail_url: "https://i.ytimg.com/vi/Py_tOOG99Hw/maxresdefault.jpg"
+    },
+    signature_hook: "Absurd simple constraint stated in 10 seconds with a live win/lose counter.",
+    camera_dna: "Immersion-first 24mm handheld focused on expressive stranger moments.",
+    editing_dna: "2.7s ASL, open-loop goals every 90s, live HUD and map trackers.",
+    audio_dna: "Playful pizzicato shifting to tension pulse and hard silence drops.",
+    why_study: "Modern retention storytelling showing how clear stakes outlast big budgets."
+  },
+  {
+    id: "david-dobrik",
+    name: "David Dobrik",
+    category: "youtube",
+    era: "2017-2021-squad-hypercut",
+    style_id: "V-28",
+    youtube_url: "https://www.youtube.com/@DavidDobrik",
+    handles: { youtube: "@DavidDobrik", instagram: "@daviddobrik", tiktok: "@daviddobrik" },
+    featured_video: {
+      youtube_id: "oy80-T0JJtA",
+      title: "SURPRISING BEST FRIENDS WITH 3 NEW CARS!",
+      thumbnail_url: "https://i.ytimg.com/vi/oy80-T0JJtA/maxresdefault.jpg"
+    },
+    signature_hook: "Zero greeting. Drop straight into the peak laugh inside 2 seconds.",
+    camera_dna: "Wide 16mm to 24mm handheld catching three to five reacting faces at once.",
+    editing_dna: "Signature 4:20 runtime, 1.8s ASL, smash cuts right on the punchline.",
+    audio_dna: "Normalized group laughter with zero filler setup dialogue.",
+    why_study: "Highest-density comedy montage structure in YouTube history."
+  },
+  {
+    id: "johnny-harris",
+    name: "Johnny Harris",
+    category: "filmmaker",
+    era: "2021-2025-anti-vlog-retention",
+    style_id: "V-03",
+    youtube_url: "https://www.youtube.com/@johnnyharris",
+    handles: { youtube: "@johnnyharris", instagram: "@johnnyharris", tiktok: "@johnnyharris" },
+    featured_video: {
+      youtube_id: "20CgG5pUv9Q",
+      title: "How One River Built Egypt",
+      thumbnail_url: "https://i.ytimg.com/vi/20CgG5pUv9Q/maxresdefault.jpg"
+    },
+    signature_hook: "Historical or travel paradox backed immediately by animated maps and receipts.",
+    camera_dna: "Clean key-lit sit-down A-roll paired with textured field documentary shots.",
+    editing_dna: "4.1s ASL, numbered chapter slates, animated maps, 600ms L-cuts.",
+    audio_dna: "Multi-act investigative synth pulse resolving into warm reflective beds.",
+    why_study: "Blends personal travel vlogging with high-trust visual journalism."
+  },
+  {
+    id: "life-of-riza",
+    name: "Life of Riza",
+    category: "filmmaker",
+    era: "2021-2025-anti-vlog-retention",
+    style_id: "V-02",
+    youtube_url: "https://www.youtube.com/@lifeofriza",
+    handles: { youtube: "@lifeofriza", instagram: "@lifeofriza", tiktok: "" },
+    featured_video: {
+      youtube_id: "m0FYJ3s67hg",
+      title: "Days Of Summer",
+      thumbnail_url: "https://i.ytimg.com/vi/m0FYJ3s67hg/maxresdefault.jpg"
+    },
+    signature_hook: "Quiet morning window light held 6 seconds with pure ambient room sound.",
+    camera_dna: "Locked tripod 35mm and 50mm frames with soft natural sidelight.",
+    editing_dna: "7.5s ASL, calm deliberate holds, poetic diary captions.",
+    audio_dna: "Gentle felt piano plus tactile Foley and 35% silence.",
+    why_study: "Slow-cinema benchmark showing restraint drives deep watch time."
+  },
+  {
+    id: "matt-davella",
+    name: "Matt D'Avella",
+    category: "filmmaker",
+    era: "2021-2025-anti-vlog-retention",
+    style_id: "V-06",
+    youtube_url: "https://www.youtube.com/@mattdavella",
+    handles: { youtube: "@mattdavella", instagram: "@mattdavella", tiktok: "" },
+    featured_video: {
+      youtube_id: "tG2GJZcBKOE",
+      title: "A Day in the Life of a Minimalist",
+      thumbnail_url: "https://i.ytimg.com/vi/tG2GJZcBKOE/maxresdefault.jpg"
+    },
+    signature_hook: "Minimalist morning ritual framing one clear habit experiment.",
+    camera_dna: "Clean daylight skin tones, balanced tripod framing, architectural space.",
+    editing_dna: "3.8s ASL, 3-shot B-roll triplets, dry understated humor cuts.",
+    audio_dna: "Warm chill beds ducked to -20 dB under clean vocal mix.",
+    why_study: "Cleanest minimalist day-in-the-life framing template on YouTube."
+  },
+  {
+    id: "yes-theory",
+    name: "Yes Theory",
+    category: "youtube",
+    era: "2017-2021-squad-hypercut",
+    style_id: "V-22",
+    youtube_url: "https://www.youtube.com/@YesTheory",
+    handles: { youtube: "@YesTheory", instagram: "@yestheory", tiktok: "@yestheory" },
+    featured_video: {
+      youtube_id: "00fGpWJ1r0g",
+      title: "Convincing Strangers at Airport to Fly Somewhere Else with us...",
+      thumbnail_url: "https://i.ytimg.com/vi/00fGpWJ1r0g/maxresdefault.jpg"
+    },
+    signature_hook: "Cold approach to a stranger with real social tension and a bold ask.",
+    camera_dna: "Warm handheld 24mm two-shots framing both host and stranger clearly.",
+    editing_dna: "2.8s ASL, honest rejections early, clean subtitles, emotional finale.",
+    audio_dna: "Clean dual wireless mics plus warm acoustic adventure swells.",
+    why_study: "Shows how to make stranger-driven storytelling feel brave and genuine."
+  },
+  {
+    id: "mark-wiens",
+    name: "Mark Wiens",
+    category: "youtube",
+    era: "2013-2016-daily",
+    style_id: "V-09",
+    youtube_url: "https://www.youtube.com/@MarkWiens",
+    handles: { youtube: "@MarkWiens", instagram: "@migrationology", tiktok: "@markwiens" },
+    featured_video: {
+      youtube_id: "0W9V5TTplDw",
+      title: "Best STREET FOOD in Mauritius!",
+      thumbnail_url: "https://i.ytimg.com/vi/0W9V5TTplDw/maxresdefault.jpg"
+    },
+    signature_hook: "Sizzling macro steam shots leading into storefront sign and first-bite reaction.",
+    camera_dna: "Wide street context paired with tight food close-ups filling 70% of frame.",
+    editing_dna: "3.3s ASL, repeatable storefront to prep to bite to verdict loop.",
+    audio_dna: "Boosted crunch and sizzle Foley over clean regional grooves.",
+    why_study: "Repeatable travel food discovery structure built for long binge sessions."
   },
   {
     id: "alex-hormozi",
     name: "Alex Hormozi",
-    category: "short-form",
+    category: "reels",
     era: "2024-2026-vertical-ai-native",
     style_id: "V-10",
     youtube_url: "https://www.youtube.com/@AlexHormozi",
-    signature_hook: "Direct zero-fluff contrarian hook on frame 1 spoken straight into the lens.",
-    camera_dna: "Simple tight walking/desk framing with zero cinematic distraction.",
-    editing_dna: "Strict silence trimming, alternating micro-punch-ins, crisp high-legibility emphasis captions.",
+    handles: { youtube: "@AlexHormozi", instagram: "@hormozi", tiktok: "@ahormozi" },
+    featured_video: {
+      youtube_id: "OHu1FY1R-x0",
+      title: "It took me 37 years to realize what I'll tell you in 18 minutes.",
+      thumbnail_url: "https://i.ytimg.com/vi/OHu1FY1R-x0/maxresdefault.jpg"
+    },
+    signature_hook: "Direct contrarian claim on frame 1 spoken straight into the lens.",
+    camera_dna: "Tight simple walking or desk framing with zero visual clutter.",
+    editing_dna: "Strict silence trims, alternating micro-punch-ins, bold crisp captions.",
     audio_dna: "Isolated vocal (-14 LUFS) with minimal or zero background music.",
-    why_study: "Demonstrates how pure conviction and idea density carry long and short conversational vlogs."
+    why_study: "Proves sharp conviction and idea density carry both long and short vlogs."
   },
   {
-    id: "drey-thomas",
-    name: "Drey Thomas (Viral Editz)",
-    category: "short-form",
+    id: "marc-lou",
+    name: "Marc Lou",
+    category: "youtube",
     era: "2024-2026-vertical-ai-native",
-    style_id: "V-14",
-    youtube_url: "https://vlog.dreytools.com/v/V-14",
-    signature_hook: "Moving phone close-up on the physical object with one locked centered black-box quote.",
-    camera_dna: "9:16 vertical moving phone camera — object -> people reacting -> object close-up.",
-    editing_dna: "~28s measured spec, ~1 cut every 10s, zero hyper-cutting, zero karaoke clutter.",
-    audio_dna: "Exact -14.6 LUFS pure natural room sound — zero background music, zero SFX.",
-    why_study: "Proof that restraint and authentic room realism outperform over-edited short-form templates."
+    style_id: "V-04",
+    youtube_url: "https://www.youtube.com/watch?v=GxW4EShS8qM",
+    handles: { youtube: "@marclou", instagram: "@marclou", tiktok: "" },
+    featured_video: {
+      youtube_id: "GxW4EShS8qM",
+      title: "I made my SaaS ready for AI agents (in San Francisco)",
+      thumbnail_url: "https://i.ytimg.com/vi/GxW4EShS8qM/maxresdefault.jpg"
+    },
+    signature_hook: "Show real code, live deploy error, or metric screenshot inside 5 seconds.",
+    camera_dna: "Casual handheld founder camera interleaved with clean screen recordings.",
+    editing_dna: "Fast error-to-ship progression cutting dead coding time.",
+    audio_dna: "Clear upbeat bed ducked cleanly beneath dry humor narration.",
+    why_study: "Shows indie builders how to turn shipping software into watchable stories."
   }
 ];

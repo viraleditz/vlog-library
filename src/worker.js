@@ -5,99 +5,247 @@ import {
   REPO_URL,
   ORG_NAME,
   findStyle,
+  getFamilyName,
+  getEraLabel,
   filterStyles,
   filterCreatorsAndHistory,
   recommendStyles,
   remixStyle,
   compareStyles,
+  formatDuration,
   buildScaledPlan,
   renderEditTemplatePrompt,
   renderFfmpegScript,
+  renderFcpxml,
+  renderAssCaptions,
+  renderCapcutPalmierGuide,
   renderAgentSkillMarkdown,
   renderCmxEdl,
+  parseTranscriptToCutlist,
+  auditEditAgainstStyle,
   renderStyleMarkdown,
   renderHistoryMarkdown,
   renderLlmsTxt,
-  renderLlmsFullTxt,
-  getFamilyName,
-  formatDuration
+  renderLlmsFullTxt
 } from "../data/formatters.js";
+
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+};
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version"
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS, DELETE",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Last-Event-ID, MCP-Protocol-Version",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id"
 };
 
-const SUPPORTED_MCP_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const READONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  idempotentHint: true,
+  openWorldHint: false
+};
+
+const CACHE_PUBLIC = "public, max-age=300, stale-while-revalidate=3600";
+
+function withHeaders(extra = {}, cacheable = false) {
+  return {
+    ...SECURITY_HEADERS,
+    ...CORS_HEADERS,
+    ...(cacheable ? { "Cache-Control": CACHE_PUBLIC } : {}),
+    ...extra
+  };
+}
+
+function jsonResponse(payload, status = 200, cacheable = false) {
+  return new Response(JSON.stringify(payload, null, 2), {
+    status,
+    headers: withHeaders({ "Content-Type": "application/json; charset=utf-8" }, cacheable)
+  });
+}
+
+function textResponse(body, contentType = "text/plain; charset=utf-8", status = 200, cacheable = false) {
+  return new Response(body, {
+    status,
+    headers: withHeaders({ "Content-Type": contentType }, cacheable)
+  });
+}
+
+function htmlEscape(input) {
+  return String(input || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderStyleHtmlPage(style) {
+  const thumb = style.reference_video?.thumbnail_url || "";
+  const refUrl = style.reference_video?.url || style.creators.youtube_url;
+  const swatches = (style.color_palette || [])
+    .map((sw) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #26262c;border-radius:8px;background:#141416"><span style="width:20px;height:20px;border-radius:4px;background:${htmlEscape(sw.hex)};border:1px solid rgba(255,255,255,0.2)"></span><span>${htmlEscape(sw.name)} <code>${htmlEscape(sw.hex)}</code></span></div>`)
+    .join("");
+  const beatsHtml = style.beats
+    .map((beat) => `<li><strong>${htmlEscape(beat.label)}</strong> (${beat.pct_start}% to ${beat.pct_end}%): ${htmlEscape(beat.goal)} <em>Cut:</em> ${htmlEscape(beat.cut_rule)}</li>`)
+    .join("");
+  const reelsHtml = (style.reel_creators || [])
+    .map((rc) => `<li>${htmlEscape(rc.name)} (${htmlEscape(rc.handle)} on ${htmlEscape(rc.platform)})</li>`)
+    .join("");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": `How to edit a ${style.name} vlog (${style.id})`,
+        "description": style.tagline,
+        "step": style.ai_steps.map((item) => ({
+          "@type": "HowToStep",
+          "position": item.step,
+          "name": item.title,
+          "text": item.instruction
+        }))
+      },
+      {
+        "@type": "VideoObject",
+        "name": style.reference_video?.title || `${style.creators.primary} reference`,
+        "description": style.reference_video?.study_note || style.tagline,
+        "thumbnailUrl": thumb,
+        "uploadDate": "2024-01-01",
+        "contentUrl": refUrl,
+        "embedUrl": style.reference_video?.youtube_id
+          ? `https://www.youtube-nocookie.com/embed/${style.reference_video.youtube_id}`
+          : undefined
+      }
+    ]
+  };
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${htmlEscape(style.id)}: ${htmlEscape(style.name)} | Vlog Studio by ${ORG_NAME}</title>
+  <meta name="description" content="${htmlEscape(style.tagline)}" />
+  <link rel="canonical" href="${SITE_URL}/styles/${htmlEscape(style.id)}" />
+  <meta property="og:title" content="${htmlEscape(style.id)}: ${htmlEscape(style.name)}" />
+  <meta property="og:description" content="${htmlEscape(style.tagline)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="${SITE_URL}/styles/${htmlEscape(style.id)}" />
+  ${thumb ? `<meta property="og:image" content="${htmlEscape(thumb)}" />` : ""}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <style>
+    body{margin:0;background:#0b0b0c;color:#f3f3f1;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}
+    main{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+    a{color:#c8f169;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .meta{color:#9a9aa3;font-size:14px;display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 24px}
+    img.hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid #26262c;display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+    .card{padding:16px;border:1px solid #26262c;border-radius:12px;background:#141416}
+    .btn{display:inline-block;padding:12px 20px;border-radius:999px;background:#c8f169;color:#0b0b0c;font-weight:700;margin-right:12px}
+    code{font-family:ui-monospace,monospace;font-size:13px;color:#c8f169}
+    h1{font-size:clamp(28px,5vw,44px);margin:8px 0;line-height:1.1}
+    h2{margin-top:32px;font-size:22px}
+    li{margin:8px 0}
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">&larr; Back to Vlog Studio</a></p>
+    <p style="color:#c8f169;font-family:ui-monospace,monospace;font-size:14px">${htmlEscape(style.id)} | ${htmlEscape(getFamilyName(style.family))}</p>
+    <h1>${htmlEscape(style.name)}</h1>
+    <p style="font-size:18px;color:#d4d4d8">${htmlEscape(style.tagline)}</p>
+    <div class="meta">
+      <span>Creator: <strong>${htmlEscape(style.creators.primary)}</strong></span>
+      <span>Aspect: ${htmlEscape(style.format.aspect)} at ${style.format.fps}fps</span>
+      <span>ASL: ${style.cut_rules.avg_shot_length_sec}s (${style.cut_rules.cuts_per_min} cuts/min)</span>
+      <span>Loudness: ${style.audio_rules.target_lufs} LUFS</span>
+      <span>AI Score: ${style.ai_editability.score}/10</span>
+    </div>
+    ${thumb ? `<a href="${htmlEscape(refUrl)}" target="_blank" rel="noopener"><img class="hero" src="${htmlEscape(thumb)}" alt="${htmlEscape(style.creators.primary)} ${htmlEscape(style.reference_video?.title || "")}" /></a>` : ""}
+    <p style="margin:24px 0">
+      <a class="btn" href="/#${htmlEscape(style.id)}">Open in Interactive Studio</a>
+      <a href="${htmlEscape(refUrl)}" target="_blank" rel="noopener">Watch Reference Video &rarr;</a>
+    </p>
+    <h2>Color Palette</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">${swatches}</div>
+    <p style="color:#9a9aa3;margin-top:12px">LUT: ${htmlEscape(style.lut_recipe?.reference_lut || "")} | Temp ${htmlEscape(style.lut_recipe?.temp_shift || "0K")} | Contrast ${htmlEscape(style.lut_recipe?.contrast || "0")} | Grain ${style.lut_recipe?.grain_pct ?? 0}%</p>
+    <h2>Beat Timeline</h2>
+    <ol>${beatsHtml}</ol>
+    <h2>Reel & Short-Form Creators</h2>
+    <ul>${reelsHtml}</ul>
+    <h2>Downloads & AI Agent Exports</h2>
+    <div class="grid">
+      <a class="card" href="/styles/${htmlEscape(style.id)}.json">Style JSON</a>
+      <a class="card" href="/styles/${htmlEscape(style.id)}.md">Style Markdown</a>
+      <a class="card" href="/templates/${htmlEscape(style.id)}.txt">AI Edit Prompt</a>
+      <a class="card" href="/skills/${htmlEscape(style.id)}.md">Agent SKILL.md</a>
+      <a class="card" href="/fcpxml/${htmlEscape(style.id)}.fcpxml">FCPXML Markers</a>
+      <a class="card" href="/captions/${htmlEscape(style.id)}.ass">.ASS Captions</a>
+      <a class="card" href="/edl/${htmlEscape(style.id)}.edl">CMX 3600 EDL</a>
+      <a class="card" href="/scripts/${htmlEscape(style.id)}.sh">FFmpeg Script (.sh)</a>
+    </div>
+  </main>
+</body>
+</html>`;
+}
 
 const MCP_TOOLS = [
   {
     name: "list_vlog_styles",
-    description:
-      "List or filter all 28 creator-backed vlog styles (V-01..V-28) by family, aspect ratio, pacing, gear effort, AI tier, creator name, vlogging era, or keyword.",
+    description: "List and filter all 28 vlog styles by family, aspect ratio, platform (YouTube, Reels, TikTok), pacing, effort, AI level, creator, era, or keyword.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
-        family: { type: "string", enum: ["all", ...FAMILIES.map((f) => f.id)] },
-        aspect: { type: "string", enum: ["all", "16:9", "9:16"] },
-        pacing: { type: "string", enum: ["all", "slow", "medium", "fast"] },
-        effort: { type: "string", enum: ["all", "solo-phone", "handheld", "planned"] },
+        family: { type: "string", enum: ["all", ...FAMILIES.map((item) => item.id)] },
+        aspect: { type: "string", enum: ["all", "16:9", "9:16", "both"] },
+        platform: { type: "string", description: "Filter by YouTube, Reels, TikTok, or Shorts" },
+        pacing: { type: "string", enum: ["all", "fast", "medium", "slow"] },
+        effort: { type: "string", enum: ["all", "minimal", "light", "planned"] },
         ai_level: { type: "string", enum: ["all", "high", "assisted", "human-led"] },
-        era: { type: "string", enum: ["all", ...VLOG_ERAS.map((e) => e.id)] },
-        creator: { type: "string", description: "Filter by creator name (e.g. Casey, Emma, Ryan Magin, Van)" },
-        query: { type: "string", description: "Free-text search across names, creators, genres, and tools" }
+        creator: { type: "string", description: "Creator name or handle (e.g. Casey, Devin Jatho, Alix Earle, Ryan Magin)" },
+        era: { type: "string", enum: ["all", ...VLOG_ERAS.map((item) => item.id)] },
+        query: { type: "string" }
       }
     }
   },
   {
     name: "get_vlog_style",
-    description:
-      "Get the complete analyzed specification for one vlog style by ID (V-01..V-28) or slug (e.g., founder-build-in-public, ryan-magin-street-interview).",
+    description: "Get the complete spec for a single vlog style including verified reference video URL/thumbnail, Reel creators, color palette hexes, LUT recipe, caption spec, beat sheet, and NLE workflows.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       required: ["id"],
       properties: {
-        id: { type: "string", description: "Style ID (V-01..V-28) or slug" },
-        format: { type: "string", enum: ["json", "markdown"], default: "markdown" }
+        id: { type: "string", description: "Style ID (V-01 to V-28) or slug" }
       }
     }
   },
   {
     name: "recommend_vlog_style",
-    description:
-      "Recommend the top 3 matching vlog styles given a goal/topic/creator reference, duration, aspect ratio, gear level, energy, and AI automation priority.",
+    description: "Recommend the top 5 matching vlog styles based on goal, duration, aspect ratio, gear, energy, and AI automation priority.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       properties: {
         goal: { type: "string" },
         duration_seconds: { type: "number" },
-        aspect: { type: "string", enum: ["any", "16:9", "9:16"] },
-        gear: { type: "string", enum: ["any", "solo-phone", "handheld", "planned"] },
-        energy: { type: "string", enum: ["any", "slow", "medium", "fast"] },
+        aspect: { type: "string", enum: ["any", "16:9", "9:16", "both"] },
+        gear: { type: "string", enum: ["phone", "creator", "cinema"] },
+        energy: { type: "string", enum: ["any", "fast", "medium", "slow"] },
         ai_automation_priority: { type: "boolean", default: true }
       }
     }
   },
   {
-    name: "generate_vlog_plan",
-    description:
-      "Generate a timestamped beat sheet, hook formulas, cut/B-roll counts, pre-shoot checklist, scaled JSON spec, and filled AI editing prompt.",
-    inputSchema: {
-      type: "object",
-      required: ["style_id", "topic"],
-      properties: {
-        style_id: { type: "string" },
-        topic: { type: "string" },
-        target_duration_seconds: { type: "number" },
-        notes: { type: "string" }
-      }
-    }
-  },
-  {
-    name: "get_ai_edit_template",
-    description:
-      "Return a deterministic, copy-pasteable AI editing prompt locked to exact cut cadence, silence ms, LUFS, ducking dB, beats, and target editing tool.",
+    name: "get_edit_template",
+    description: "Return a copy-paste AI editing prompt formatted for CapCut, Palmier, Resolve, Agentic Cuts, FFmpeg, or generic agents.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       required: ["style_id"],
@@ -105,88 +253,142 @@ const MCP_TOOLS = [
         style_id: { type: "string" },
         topic: { type: "string" },
         target_duration_seconds: { type: "number" },
-        transcript_summary: { type: "string" },
-        tool_target: {
-          type: "string",
-          enum: ["generic", "ffmpeg", "agentic-cuts", "descript", "resolve-premiere", "agent-skill-md", "cmx-edl"],
-          default: "generic"
-        }
+        notes: { type: "string" },
+        tool_target: { type: "string", enum: ["generic", "capcut", "palmier", "resolve", "agentic-cuts", "ffmpeg"] }
       }
     }
   },
   {
-    name: "get_executable_assets",
-    description:
-      "Return a ready-to-run executable artifact for a vlog style: FFmpeg bash script, Agent SKILL.md, CMX 3600 .edl, or hooks & packaging JSON.",
+    name: "generate_vlog_plan",
+    description: "Scale any style's beat timeline, shot mix, shoot checklist, and edit template to a target duration, topic, tool target, and optional transcript notes.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
-      required: ["style_id", "asset"],
+      required: ["style_id", "topic"],
       properties: {
         style_id: { type: "string" },
-        asset: { type: "string", enum: ["ffmpeg-script", "agent-skill-md", "cmx-edl", "hooks-and-packaging"] },
+        topic: { type: "string" },
+        target_duration_seconds: { type: "number" },
+        notes: { type: "string" },
+        tool_target: { type: "string", enum: ["generic", "capcut", "palmier", "resolve", "agentic-cuts", "ffmpeg"] }
+      }
+    }
+  },
+  {
+    name: "remix_vlog_style",
+    description: "Blend two styles with custom weight (0 to 100%) and override ASL, silence trim, FPS, runtime, LUFS, shot mix, music mode, caption mode, or color grade.",
+    annotations: READONLY_ANNOTATIONS,
+    inputSchema: {
+      type: "object",
+      required: ["base_id"],
+      properties: {
+        base_id: { type: "string" },
+        blend_with_id: { type: "string" },
+        blend_weight: { type: "number", minimum: 0, maximum: 100 },
+        name: { type: "string" },
+        aspect: { type: "string", enum: ["16:9", "9:16", "both"] },
+        fps: { type: "number" },
+        ideal_runtime: { type: "number" },
+        avg_shot_length_sec: { type: "number" },
+        silence_trim_ms: { type: "number" },
+        target_lufs: { type: "number" },
+        a_roll_pct: { type: "number" },
+        b_roll_pct: { type: "number" },
+        screen_or_graphic_pct: { type: "number" },
+        music_mode: { type: "string", enum: ["default", "none", "subtle", "beat-driven"] },
+        caption_mode: { type: "string", enum: ["default", "none", "locked-box", "hook-only-6s", "word-pop", "three-word"] },
+        color_grade: { type: "string" },
+        creator_note: { type: "string" }
+      }
+    }
+  },
+  {
+    name: "compare_vlog_styles",
+    description: "Compare 2 to 5 vlog styles side by side across pacing, loudness, shot mix, captions, color palette, and AI editability.",
+    annotations: READONLY_ANNOTATIONS,
+    inputSchema: {
+      type: "object",
+      required: ["ids"],
+      properties: {
+        ids: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 }
+      }
+    }
+  },
+  {
+    name: "list_creators_and_history",
+    description: "Browse the 6 vlog eras (2005 to 2026) and 28 verified YouTube, Reels/TikTok, and filmmaker creators with video thumbnails and handles.",
+    annotations: READONLY_ANNOTATIONS,
+    inputSchema: {
+      type: "object",
+      properties: {
+        focus: { type: "string", enum: ["all", "youtube", "reels", "filmmaker"] },
+        era: { type: "string", enum: ["all", ...VLOG_ERAS.map((item) => item.id)] },
+        query: { type: "string" }
+      }
+    }
+  },
+  {
+    name: "export_vlog_asset",
+    description: "Export a style as markdown, skill-md, ffmpeg-sh, cmx-edl, fcpxml, ass-captions, capcut-guide, or template.",
+    annotations: READONLY_ANNOTATIONS,
+    inputSchema: {
+      type: "object",
+      required: ["style_id", "format"],
+      properties: {
+        style_id: { type: "string" },
+        format: {
+          type: "string",
+          enum: ["markdown", "skill-md", "ffmpeg-sh", "cmx-edl", "fcpxml", "ass-captions", "capcut-guide", "template"]
+        },
         topic: { type: "string" },
         target_duration_seconds: { type: "number" }
       }
     }
   },
   {
-    name: "list_vlog_creators_and_history",
-    description:
-      "Explore the History of Vlogging (2005–2026) and the famous Vloggers & Filmmakers Directory (Casey Neistat, Emma Chamberlain, Ryan Magin, Van Neistat, Peter McKinnon, Sam Sulek, Ryan Trahan, Gawx, Dan Mace, Johnny Harris, etc.).",
+    name: "parse_transcript_to_cutlist",
+    description: "Parse an SRT, VTT, or plain-text transcript into beat-mapped segments, silence cuts, and B-roll insert timestamps for a style.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
+      required: ["style_id", "transcript"],
       properties: {
-        focus: { type: "string", enum: ["all", "vlogger", "filmmaker", "short-form"], default: "all" },
-        era: { type: "string", enum: ["all", ...VLOG_ERAS.map((e) => e.id)] },
-        query: { type: "string" }
+        style_id: { type: "string" },
+        transcript: { type: "string", description: "Raw SRT, VTT, or line-separated transcript text" },
+        target_duration_seconds: { type: "number" }
       }
     }
   },
   {
-    name: "remix_vlog_style",
-    description:
-      "Make a creator style yours! Optionally blend 2 styles (e.g. Casey Neistat V-01 + Ryan Magin V-25) and customize pacing, silence trim, A/B-roll mix, music mode, LUFS, captions, and brand notes.",
+    name: "export_nle_package",
+    description: "Generate a ready-to-import NLE deliverable (fcpxml, ass-captions, cmx-edl, ffmpeg-sh, or capcut-guide) with color palette and LUT sliders.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
-      required: ["base_style_id"],
+      required: ["style_id", "format"],
       properties: {
-        base_style_id: { type: "string" },
-        blend_with_id: { type: "string" },
-        custom_name: { type: "string" },
-        aspect: { type: "string", enum: ["16:9", "9:16"] },
-        avg_shot_length_sec: { type: "number" },
-        silence_trim_ms: { type: "number" },
-        a_roll_pct: { type: "number" },
-        b_roll_pct: { type: "number" },
-        screen_or_graphic_pct: { type: "number" },
-        music_mode: { type: "string", enum: ["keep", "none", "subtle", "beat-synced"] },
-        target_lufs: { type: "number" },
-        caption_mode: {
-          type: "string",
-          enum: ["keep", "none", "centered-box", "single-word-pop", "3-word-reels", "roast-notes", "diary-serif"]
-        },
-        brand_notes: { type: "string" },
-        output_format: {
-          type: "string",
-          enum: ["all", "prompt", "skill", "ffmpeg", "edl", "json"],
-          default: "all"
-        }
+        style_id: { type: "string" },
+        format: { type: "string", enum: ["fcpxml", "ass-captions", "cmx-edl", "ffmpeg-sh", "capcut-guide"] },
+        topic: { type: "string" },
+        target_duration_seconds: { type: "number" }
       }
     }
   },
   {
-    name: "compare_vlog_styles",
-    description:
-      "Compare 2 to 5 vlog styles side-by-side across pacing, shot mix, LUFS, music bed, captions, creator DNA, and AI automation.",
+    name: "audit_edit_against_style",
+    description: "QC-grade an edit's measured metrics (ASL, LUFS, duration, aspect, caption density, music presence) against a target vlog style spec.",
+    annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
-      required: ["style_ids"],
+      required: ["style_id"],
       properties: {
-        style_ids: {
-          type: "array",
-          items: { type: "string" },
-          description: "Array of 2–5 style IDs (e.g., ['V-01', 'V-20', 'V-25'])"
-        }
+        style_id: { type: "string" },
+        asl_sec: { type: "number" },
+        lufs: { type: "number" },
+        duration_sec: { type: "number" },
+        aspect: { type: "string" },
+        caption_words_per_line: { type: "number" },
+        has_music: { type: "boolean" }
       }
     }
   }
@@ -194,539 +396,498 @@ const MCP_TOOLS = [
 
 const MCP_PROMPTS = [
   {
-    name: "plan_vlog",
-    description: "Build a timestamped pre-shoot beat sheet and shot list for a vlog idea.",
+    name: "plan_vlog_shoot",
+    description: "Generate a pre-shoot plan and shot checklist for a chosen vlog style.",
     arguments: [
-      { name: "style_id", description: "Style ID (V-01..V-28)", required: true },
-      { name: "topic", description: "Vlog topic or premise", required: true },
-      { name: "target_duration_seconds", description: "Target duration in seconds", required: false }
+      { name: "style_id", description: "Style ID (e.g. V-01, V-14, V-25)", required: true },
+      { name: "topic", description: "Episode topic", required: true }
     ]
   },
   {
-    name: "edit_vlog_with_ai",
-    description: "Generate an execution-ready AI editing template locked to exact cut, audio, and beat rules.",
+    name: "edit_my_footage",
+    description: "Produce an executable editing instruction brief for an AI video editor.",
     arguments: [
-      { name: "style_id", description: "Style ID (V-01..V-28)", required: true },
-      { name: "topic", description: "Vlog topic or premise", required: false },
-      { name: "tool_target", description: "generic | ffmpeg | agentic-cuts | descript | resolve-premiere | agent-skill-md | cmx-edl", required: false }
+      { name: "style_id", description: "Style ID", required: true },
+      { name: "duration_seconds", description: "Target runtime in seconds", required: false }
     ]
   },
   {
-    name: "remix_creator_style",
-    description: "Blend or customize famous creator styles into a personal reusable vlog template.",
+    name: "build_reels_cut",
+    description: "Draft a 9:16 vertical Reels/TikTok plan with safe-zone captions and hook timing.",
     arguments: [
-      { name: "base_style_id", description: "Base Style ID (e.g., V-01)", required: true },
-      { name: "blend_with_id", description: "Optional secondary Style ID (e.g., V-25)", required: false },
-      { name: "custom_name", description: "Your custom template name", required: false },
-      { name: "brand_notes", description: "Your signature twist or rules", required: false }
+      { name: "style_id", description: "Short-form style ID (V-13, V-14, V-15, V-24, V-25)", required: true },
+      { name: "topic", description: "Reel topic", required: true }
     ]
   }
 ];
 
-function jsonResponse(data, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(data, null, 2), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      ...CORS_HEADERS,
-      ...extraHeaders
-    }
-  });
-}
+const RESOURCE_TEMPLATES = [
+  { uriTemplate: "vlog://style/{id}", name: "Vlog Style JSON", mimeType: "application/json" },
+  { uriTemplate: "vlog://skill/{id}", name: "Agent SKILL.md", mimeType: "text/markdown" },
+  { uriTemplate: "vlog://fcpxml/{id}", name: "FCPXML Beat Markers", mimeType: "application/xml" },
+  { uriTemplate: "vlog://captions/{id}", name: "Styled .ASS Captions", mimeType: "text/plain" },
+  { uriTemplate: "vlog://edl/{id}", name: "CMX 3600 EDL", mimeType: "text/plain" },
+  { uriTemplate: "vlog://script/{id}", name: "Synced FFmpeg Script", mimeType: "text/x-shellscript" }
+];
 
-function textResponse(body, contentType = "text/plain; charset=utf-8", status = 200) {
-  return new Response(body, {
-    status,
-    headers: { "Content-Type": contentType, ...CORS_HEADERS }
-  });
-}
-
-function logEvent(level, event, fields = {}) {
-  console.log(
-    JSON.stringify({ ts: new Date().toISOString(), level, service: "vlog-library", org: "viraleditz", event, ...fields })
-  );
-}
-
-function mcpResult(id, result) {
-  return { jsonrpc: "2.0", id, result };
-}
-
-function mcpError(id, code, message, data) {
+function toolResult(textOrObj, isError = false) {
+  const text = typeof textOrObj === "string" ? textOrObj : JSON.stringify(textOrObj, null, 2);
   return {
-    jsonrpc: "2.0",
-    id: id ?? null,
-    error: data !== undefined ? { code, message, data } : { code, message }
+    content: [{ type: "text", text }],
+    ...(isError ? { isError: true } : {})
   };
 }
 
-function callMcpTool(name, args = {}) {
-  if (name === "list_vlog_styles") {
-    const matched = filterStyles(args);
-    const summary = matched.map((s) => ({
-      id: s.id,
-      slug: s.slug,
-      name: s.name,
-      creator: s.creators?.primary || "Original",
-      era: s.era,
-      family: s.family,
-      aspect: s.format.aspect,
-      ideal_runtime: formatDuration(s.format.runtime_sec.ideal),
-      pacing: s.pacing,
-      avg_shot_length_sec: s.cut_rules.avg_shot_length_sec,
-      ai_score: s.ai_editability.score,
-      tagline: s.tagline,
-      urls: {
-        json: `${SITE_URL}/styles/${s.id}.json`,
-        markdown: `${SITE_URL}/styles/${s.id}.md`,
-        template: `${SITE_URL}/templates/${s.id}.txt`,
-        skill: `${SITE_URL}/skills/${s.id}.md`,
-        ffmpeg: `${SITE_URL}/scripts/${s.id}.sh`,
-        edl: `${SITE_URL}/edl/${s.id}.edl`
+function handleToolCall(name, args = {}) {
+  switch (name) {
+    case "list_vlog_styles": {
+      const matched = filterStyles(args);
+      return toolResult({
+        count: matched.length,
+        styles: matched.map((styleItem) => ({
+          id: styleItem.id,
+          name: styleItem.name,
+          family: getFamilyName(styleItem.family),
+          creator: styleItem.creators.primary,
+          platforms: styleItem.platform_tags,
+          reel_creators: styleItem.reel_creators,
+          thumbnail_url: styleItem.reference_video?.thumbnail_url,
+          reference_url: styleItem.reference_video?.url,
+          aspect: styleItem.format.aspect,
+          ideal_duration: formatDuration(styleItem.format.runtime_sec.ideal),
+          avg_shot_length_sec: styleItem.cut_rules.avg_shot_length_sec,
+          target_lufs: styleItem.audio_rules.target_lufs,
+          ai_score: styleItem.ai_editability.score
+        }))
+      });
+    }
+    case "get_vlog_style": {
+      const style = findStyle(args.id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.id}` }, true);
+      return toolResult(style);
+    }
+    case "recommend_vlog_style": {
+      return toolResult({ recommendations: recommendStyles(args) });
+    }
+    case "get_edit_template": {
+      const style = findStyle(args.style_id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.style_id}` }, true);
+      return toolResult(renderEditTemplatePrompt(style, args));
+    }
+    case "generate_vlog_plan": {
+      const style = findStyle(args.style_id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.style_id}` }, true);
+      return toolResult(buildScaledPlan(style, args));
+    }
+    case "remix_vlog_style": {
+      const baseStyle = findStyle(args.base_id);
+      if (!baseStyle) return toolResult({ error: `Unknown base_id: ${args.base_id}` }, true);
+      if (args.blend_with_id && !findStyle(args.blend_with_id)) {
+        return toolResult({ error: `Unknown blend_with_id: ${args.blend_with_id}` }, true);
       }
-    }));
-    return { content: [{ type: "text", text: JSON.stringify({ count: summary.length, styles: summary }, null, 2) }] };
-  }
-
-  if (name === "get_vlog_style") {
-    const style = findStyle(args.id);
-    if (!style) {
-      return { isError: true, content: [{ type: "text", text: `Unknown vlog style "${args.id}". Valid IDs: V-01..V-28.` }] };
+      return toolResult(remixStyle(baseStyle, args));
     }
-    const text =
-      (args.format || "markdown") === "json"
-        ? JSON.stringify({ ...style, family_name: getFamilyName(style.family), edit_template_prompt: renderEditTemplatePrompt(style) }, null, 2)
-        : renderStyleMarkdown(style);
-    return { content: [{ type: "text", text }] };
-  }
-
-  if (name === "recommend_vlog_style") {
-    const recs = recommendStyles(args);
-    return {
-      content: [
-        {
-          type: "text",
-          text: JSON.stringify(
-            {
-              recommendations: recs.map((r, idx) => ({
-                rank: idx + 1,
-                id: r.style.id,
-                name: r.style.name,
-                creator: r.style.creators?.primary || "Original",
-                score: r.score,
-                reasons: r.reasons,
-                aspect: r.style.format.aspect,
-                ideal_runtime: formatDuration(r.style.format.runtime_sec.ideal),
-                ai_score: r.style.ai_editability.score
-              }))
-            },
-            null,
-            2
-          )
-        }
-      ]
-    };
-  }
-
-  if (name === "generate_vlog_plan") {
-    const style = findStyle(args.style_id);
-    if (!style) return { isError: true, content: [{ type: "text", text: `Unknown style "${args.style_id}".` }] };
-    if (!args.topic || !String(args.topic).trim()) {
-      return { isError: true, content: [{ type: "text", text: "Missing required argument: topic" }] };
+    case "compare_vlog_styles": {
+      const ids = Array.isArray(args.ids) ? args.ids : [];
+      const found = ids.map((itemId) => findStyle(itemId)).filter(Boolean);
+      if (found.length < 2) {
+        return toolResult({ error: "Provide at least 2 valid style IDs to compare." }, true);
+      }
+      return toolResult(compareStyles(found));
     }
-    const plan = buildScaledPlan(style, {
-      topic: String(args.topic).trim(),
-      target_duration_seconds: args.target_duration_seconds,
-      notes: args.notes || ""
-    });
-    return {
-      content: [{ type: "text", text: `${plan.beat_sheet_markdown}\n\n---\n\n## Filled AI Editing Prompt\n\`\`\`text\n${plan.ai_edit_prompt}\n\`\`\`` }]
-    };
-  }
-
-  if (name === "get_ai_edit_template") {
-    const style = findStyle(args.style_id);
-    if (!style) return { isError: true, content: [{ type: "text", text: `Unknown style "${args.style_id}".` }] };
-    return {
-      content: [
-        {
-          type: "text",
-          text: renderEditTemplatePrompt(style, {
-            topic: args.topic || "[INSERT YOUR VLOG TOPIC]",
-            target_duration_seconds: args.target_duration_seconds,
-            transcript_summary: args.transcript_summary || "",
-            tool_target: args.tool_target || "generic"
-          })
-        }
-      ]
-    };
-  }
-
-  if (name === "get_executable_assets") {
-    const style = findStyle(args.style_id);
-    if (!style) return { isError: true, content: [{ type: "text", text: `Unknown style "${args.style_id}".` }] };
-    if (args.asset === "ffmpeg-script") return { content: [{ type: "text", text: renderFfmpegScript(style) }] };
-    if (args.asset === "agent-skill-md") return { content: [{ type: "text", text: renderAgentSkillMarkdown(style) }] };
-    if (args.asset === "cmx-edl") {
-      return { content: [{ type: "text", text: renderCmxEdl(style, { topic: args.topic || "Vlog Episode", target_duration_seconds: args.target_duration_seconds }) }] };
+    case "list_creators_and_history": {
+      return toolResult(filterCreatorsAndHistory(args));
     }
-    if (args.asset === "hooks-and-packaging") {
-      return {
-        content: [
-          {
-            type: "text",
-            text: JSON.stringify({ id: style.id, name: style.name, creators: style.creators, hooks: style.hooks, packaging: style.packaging, music_brief: style.music_brief, gear_matrix: style.gear_matrix }, null, 2)
-          }
-        ]
-      };
+    case "export_vlog_asset":
+    case "export_nle_package": {
+      const style = findStyle(args.style_id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.style_id}` }, true);
+      switch (args.format) {
+        case "markdown": return toolResult(renderStyleMarkdown(style));
+        case "skill-md": return toolResult(renderAgentSkillMarkdown(style));
+        case "ffmpeg-sh": return toolResult(renderFfmpegScript(style));
+        case "cmx-edl": return toolResult(renderCmxEdl(style, args));
+        case "fcpxml": return toolResult(renderFcpxml(style, args));
+        case "ass-captions": return toolResult(renderAssCaptions(style, args));
+        case "capcut-guide": return toolResult(renderCapcutPalmierGuide(style));
+        case "template": return toolResult(renderEditTemplatePrompt(style, args));
+        default: return toolResult({ error: `Unsupported format: ${args.format}` }, true);
+      }
     }
-    return { isError: true, content: [{ type: "text", text: `Unknown asset "${args.asset}".` }] };
-  }
-
-  if (name === "list_vlog_creators_and_history") {
-    const result = filterCreatorsAndHistory(args);
-    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
-  }
-
-  if (name === "remix_vlog_style") {
-    const base = findStyle(args.base_style_id);
-    if (!base) return { isError: true, content: [{ type: "text", text: `Unknown base_style_id "${args.base_style_id}".` }] };
-    const out = remixStyle(base, args);
-    const fmt = args.output_format || "all";
-    if (fmt === "prompt") return { content: [{ type: "text", text: out.ai_edit_prompt }] };
-    if (fmt === "skill") return { content: [{ type: "text", text: out.agent_skill_md }] };
-    if (fmt === "ffmpeg") return { content: [{ type: "text", text: out.ffmpeg_script }] };
-    if (fmt === "edl") return { content: [{ type: "text", text: out.cmx_edl }] };
-    if (fmt === "json") return { content: [{ type: "text", text: JSON.stringify(out.style, null, 2) }] };
-    return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
-  }
-
-  if (name === "compare_vlog_styles") {
-    const ids = Array.isArray(args.style_ids) ? args.style_ids.slice(0, 5) : [];
-    const found = ids.map((id) => findStyle(id)).filter(Boolean);
-    if (found.length < 2) {
-      return { isError: true, content: [{ type: "text", text: "Provide at least 2 valid style IDs in style_ids." }] };
+    case "parse_transcript_to_cutlist": {
+      const style = findStyle(args.style_id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.style_id}` }, true);
+      return toolResult(parseTranscriptToCutlist(style, args.transcript, args.target_duration_seconds));
     }
-    return { content: [{ type: "text", text: JSON.stringify(compareStyles(found), null, 2) }] };
+    case "audit_edit_against_style": {
+      const style = findStyle(args.style_id);
+      if (!style) return toolResult({ error: `Unknown style id: ${args.style_id}` }, true);
+      return toolResult(auditEditAgainstStyle(style, args));
+    }
+    default:
+      return toolResult({ error: `Unknown tool: ${name}` }, true);
   }
-
-  return null;
 }
 
-function handleSingleRpc(msg) {
-  if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
-    return mcpError(msg?.id ?? null, -32600, "Invalid JSON-RPC 2.0 request");
-  }
-  const isNotification = msg.id === undefined || msg.id === null;
-  if (msg.method === "notifications/initialized" || (isNotification && msg.method.startsWith("notifications/"))) {
+function handleJsonRpc(message) {
+  const { id = null, method, params = {} } = message || {};
+  const respond = (result) => ({ jsonrpc: "2.0", id, result });
+  const rpcError = (code, errMsg) => ({ jsonrpc: "2.0", id, error: { code, message: errMsg } });
+
+  if (method === "notifications/initialized" || method === "notifications/cancelled") {
     return null;
   }
-  if (msg.method === "ping") return mcpResult(msg.id, {});
 
-  if (msg.method === "initialize") {
-    const requestedVersion = msg.params?.protocolVersion;
-    const protocolVersion = SUPPORTED_MCP_VERSIONS.includes(requestedVersion) ? requestedVersion : "2025-03-26";
-    return mcpResult(msg.id, {
-      protocolVersion,
-      capabilities: {
-        tools: { listChanged: false },
-        resources: { subscribe: false, listChanged: false },
-        prompts: { listChanged: false }
-      },
-      serverInfo: {
-        name: "vlog-library",
-        title: "Vlog Studio v3 (Viral Editz)",
-        version: "3.0.0"
-      },
-      instructions:
-        "Vlog Studio v3 by Viral Editz (vlog.dreytools.com) provides 28 creator-backed vlog styles (V-01..V-28), the 2005–2026 History of Vlogging, Famous Vloggers & Filmmakers Directory, interactive Style Remixer ('Make It Mine'), FFmpeg scripts, Agent SKILL.md cards, and CMX 3600 EDLs."
-    });
-  }
-
-  if (msg.method === "tools/list") return mcpResult(msg.id, { tools: MCP_TOOLS });
-
-  if (msg.method === "tools/call") {
-    const toolName = msg.params?.name;
-    if (!toolName) return mcpError(msg.id, -32602, "Missing tool name");
-    const result = callMcpTool(toolName, msg.params?.arguments || {});
-    if (!result) return mcpError(msg.id, -32601, `Unknown tool: ${toolName}`);
-    return mcpResult(msg.id, result);
-  }
-
-  if (msg.method === "resources/list") {
-    const resources = [
-      { uri: "vlog://index", name: "Vlog Studio Catalog JSON", description: `All ${STYLES.length} styles & ${FAMILIES.length} families`, mimeType: "application/json" },
-      { uri: "vlog://llms.txt", name: "Vlog Studio llms.txt", description: "Concise AI agent index", mimeType: "text/plain" },
-      { uri: "vlog://history", name: "History of Vlogging (2005–2026)", description: "Full chronological eras & creator DNA", mimeType: "text/markdown" },
-      { uri: "vlog://creators", name: "Famous Vloggers & Filmmakers JSON", description: `${CREATOR_DIRECTORY.length} creators directory`, mimeType: "application/json" },
-      ...STYLES.map((s) => ({ uri: `vlog://style/${s.id}`, name: `${s.id} · ${s.name}`, description: s.tagline, mimeType: "text/markdown" })),
-      ...STYLES.map((s) => ({ uri: `vlog://skill/${s.id}`, name: `${s.id} · Agent Skill Card`, description: `Drop-in SKILL.md for ${s.name}`, mimeType: "text/markdown" }))
-    ];
-    return mcpResult(msg.id, { resources });
-  }
-
-  if (msg.method === "resources/read") {
-    const uri = msg.params?.uri;
-    if (!uri) return mcpError(msg.id, -32602, "Missing resource uri");
-    if (uri === "vlog://index") {
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "application/json", text: JSON.stringify({ families: FAMILIES, styles: STYLES }, null, 2) }] });
-    }
-    if (uri === "vlog://llms.txt") {
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "text/plain", text: renderLlmsTxt(STYLES) }] });
-    }
-    if (uri === "vlog://history") {
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "text/markdown", text: renderHistoryMarkdown() }] });
-    }
-    if (uri === "vlog://creators") {
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "application/json", text: JSON.stringify({ eras: VLOG_ERAS, creators: CREATOR_DIRECTORY }, null, 2) }] });
-    }
-    if (uri.startsWith("vlog://style/")) {
-      const style = findStyle(uri.slice("vlog://style/".length));
-      if (!style) return mcpError(msg.id, -32602, `Unknown style resource: ${uri}`);
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "text/markdown", text: renderStyleMarkdown(style) }] });
-    }
-    if (uri.startsWith("vlog://skill/")) {
-      const style = findStyle(uri.slice("vlog://skill/".length));
-      if (!style) return mcpError(msg.id, -32602, `Unknown skill resource: ${uri}`);
-      return mcpResult(msg.id, { contents: [{ uri, mimeType: "text/markdown", text: renderAgentSkillMarkdown(style) }] });
-    }
-    return mcpError(msg.id, -32602, `Resource not found: ${uri}`);
-  }
-
-  if (msg.method === "prompts/list") return mcpResult(msg.id, { prompts: MCP_PROMPTS });
-
-  if (msg.method === "prompts/get") {
-    const name = msg.params?.name;
-    const args = msg.params?.arguments || {};
-    if (name === "plan_vlog") {
-      const style = findStyle(args.style_id) || STYLES[0];
-      const plan = buildScaledPlan(style, { topic: args.topic || "My Vlog Episode", target_duration_seconds: args.target_duration_seconds });
-      return mcpResult(msg.id, { description: `Vlog plan for ${style.id}`, messages: [{ role: "user", content: { type: "text", text: plan.beat_sheet_markdown } }] });
-    }
-    if (name === "edit_vlog_with_ai") {
-      const style = findStyle(args.style_id) || STYLES[0];
-      return mcpResult(msg.id, {
-        description: `AI editing template for ${style.id}`,
-        messages: [{ role: "user", content: { type: "text", text: renderEditTemplatePrompt(style, { topic: args.topic || "[INSERT YOUR VLOG TOPIC]", tool_target: args.tool_target || "generic" }) } }]
+  switch (method) {
+    case "initialize":
+      return respond({
+        protocolVersion: params.protocolVersion || "2025-06-18",
+        capabilities: {
+          tools: { listChanged: false },
+          resources: { listChanged: false, subscribe: false },
+          prompts: { listChanged: false }
+        },
+        serverInfo: {
+          name: "vlog-studio-mcp",
+          title: "Vlog Studio MCP by Viral Editz",
+          version: "2.0.0"
+        },
+        instructions: "Public library of 28 vlog styles and 28 verified YouTube/Reels creators. Use list_vlog_styles, get_vlog_style, remix_vlog_style, parse_transcript_to_cutlist, export_nle_package, and audit_edit_against_style."
       });
+    case "ping":
+      return respond({});
+    case "tools/list":
+      return respond({ tools: MCP_TOOLS });
+    case "tools/call":
+      return respond(handleToolCall(params.name, params.arguments || {}));
+    case "resources/templates/list":
+      return respond({ resourceTemplates: RESOURCE_TEMPLATES });
+    case "resources/list": {
+      const resources = [
+        { uri: "vlog://catalog/llms.txt", name: "llms.txt", mimeType: "text/plain" },
+        { uri: "vlog://catalog/history.md", name: "Vlog History & Creators", mimeType: "text/markdown" },
+        { uri: "vlog://catalog/styles.json", name: "Full Styles JSON", mimeType: "application/json" },
+        ...STYLES.flatMap((styleItem) => [
+          { uri: `vlog://style/${styleItem.id}`, name: `${styleItem.id} ${styleItem.name} (JSON)`, mimeType: "application/json" },
+          { uri: `vlog://skill/${styleItem.id}`, name: `${styleItem.id} SKILL.md`, mimeType: "text/markdown" }
+        ])
+      ];
+      return respond({ resources });
     }
-    if (name === "remix_creator_style") {
-      const base = findStyle(args.base_style_id) || STYLES[0];
-      const remixed = remixStyle(base, args);
-      return mcpResult(msg.id, {
-        description: `Custom remix prompt for ${remixed.style.name}`,
-        messages: [{ role: "user", content: { type: "text", text: remixed.ai_edit_prompt } }]
-      });
-    }
-    return mcpError(msg.id, -32601, `Unknown prompt: ${name}`);
-  }
+    case "resources/read": {
+      const uri = String(params.uri || "");
+      if (uri === "vlog://catalog/llms.txt") return respond({ contents: [{ uri, mimeType: "text/plain", text: renderLlmsTxt() }] });
+      if (uri === "vlog://catalog/history.md") return respond({ contents: [{ uri, mimeType: "text/markdown", text: renderHistoryMarkdown() }] });
+      if (uri === "vlog://catalog/styles.json") return respond({ contents: [{ uri, mimeType: "application/json", text: JSON.stringify({ families: FAMILIES, eras: VLOG_ERAS, creators: CREATOR_DIRECTORY, styles: STYLES }) }] });
 
-  return mcpError(msg.id, -32601, `Method not found: ${msg.method}`);
+      const match = uri.match(/^vlog:\/\/(style|skill|fcpxml|captions|edl|script)\/([A-Za-z0-9-]+)$/);
+      if (!match) return rpcError(-32002, `Resource not found: ${uri}`);
+      const [, kind, targetId] = match;
+      const style = findStyle(targetId);
+      if (!style) return rpcError(-32002, `Unknown style resource: ${uri}`);
+      if (kind === "style") return respond({ contents: [{ uri, mimeType: "application/json", text: JSON.stringify(style, null, 2) }] });
+      if (kind === "skill") return respond({ contents: [{ uri, mimeType: "text/markdown", text: renderAgentSkillMarkdown(style) }] });
+      if (kind === "fcpxml") return respond({ contents: [{ uri, mimeType: "application/xml", text: renderFcpxml(style) }] });
+      if (kind === "captions") return respond({ contents: [{ uri, mimeType: "text/plain", text: renderAssCaptions(style) }] });
+      if (kind === "edl") return respond({ contents: [{ uri, mimeType: "text/plain", text: renderCmxEdl(style) }] });
+      if (kind === "script") return respond({ contents: [{ uri, mimeType: "text/x-shellscript", text: renderFfmpegScript(style) }] });
+      return rpcError(-32002, `Resource not found: ${uri}`);
+    }
+    case "prompts/list":
+      return respond({ prompts: MCP_PROMPTS });
+    case "prompts/get": {
+      const promptName = params.name;
+      const promptArgs = params.arguments || {};
+      const style = findStyle(promptArgs.style_id);
+      if (!style) {
+        return rpcError(-32602, `Invalid or missing style_id: ${promptArgs.style_id || "(empty)"}`);
+      }
+      if (promptName === "plan_vlog_shoot") {
+        const plan = buildScaledPlan(style, { topic: promptArgs.topic || "Untitled Vlog" });
+        return respond({
+          description: `Pre-shoot plan for ${style.id} ${style.name}`,
+          messages: [{ role: "user", content: { type: "text", text: JSON.stringify(plan, null, 2) } }]
+        });
+      }
+      if (promptName === "edit_my_footage") {
+        return respond({
+          description: `Edit brief for ${style.id} ${style.name}`,
+          messages: [{ role: "user", content: { type: "text", text: renderEditTemplatePrompt(style, { target_duration_seconds: Number(promptArgs.duration_seconds) || undefined }) } }]
+        });
+      }
+      if (promptName === "build_reels_cut") {
+        return respond({
+          description: `9:16 Reels brief for ${style.id} ${style.name}`,
+          messages: [{ role: "user", content: { type: "text", text: renderEditTemplatePrompt(style, { topic: promptArgs.topic || "Vertical Reel", tool_target: "capcut" }) } }]
+        });
+      }
+      return rpcError(-32602, `Unknown prompt: ${promptName}`);
+    }
+    default:
+      return rpcError(-32601, `Method not found: ${method}`);
+  }
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const path = url.pathname;
-    const method = request.method.toUpperCase();
+    const { pathname, searchParams } = url;
 
-    if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS_HEADERS });
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: withHeaders() });
+    }
 
-    if (path === "/health" && method === "GET") {
+    if (pathname === "/health") {
       return jsonResponse({
         ok: true,
         service: "vlog-library",
-        org: "viraleditz",
-        version: "3.0.0",
+        version: "2.0.0",
+        org: ORG_NAME,
         styles: STYLES.length,
-        families: FAMILIES.length,
         creators: CREATOR_DIRECTORY.length,
-        eras: VLOG_ERAS.length,
-        tools: MCP_TOOLS.length,
-        mcp: `${SITE_URL}/mcp`,
-        repo: REPO_URL
+        mcp_tools: MCP_TOOLS.length
       });
     }
 
-    if (path === "/llms.txt" && method === "GET") return textResponse(renderLlmsTxt(STYLES));
-    if (path === "/llms-full.txt" && method === "GET") return textResponse(renderLlmsFullTxt(STYLES));
-    if (path === "/history.md" && method === "GET") return textResponse(renderHistoryMarkdown(), "text/markdown; charset=utf-8");
-
-    if (path === "/creators.json" && method === "GET") {
-      return jsonResponse({ site: SITE_URL, org: ORG_NAME, eras: VLOG_ERAS, creators: CREATOR_DIRECTORY });
+    if (pathname === "/llms.txt") {
+      return textResponse(renderLlmsTxt(), "text/plain; charset=utf-8", 200, true);
     }
-
-    if (path === "/styles.json" && method === "GET") {
+    if (pathname === "/llms-full.txt") {
+      return textResponse(renderLlmsFullTxt(), "text/plain; charset=utf-8", 200, true);
+    }
+    if (pathname === "/history.md") {
+      return textResponse(renderHistoryMarkdown(), "text/markdown; charset=utf-8", 200, true);
+    }
+    if (pathname === "/styles.json") {
+      const filters = Object.fromEntries(searchParams.entries());
+      const matched = Object.keys(filters).length ? filterStyles(filters) : STYLES;
       return jsonResponse({
         site: SITE_URL,
         org: ORG_NAME,
         repo: REPO_URL,
-        mcp_endpoint: `${SITE_URL}/mcp`,
-        llms_txt: `${SITE_URL}/llms.txt`,
-        count: STYLES.length,
+        count: matched.length,
         families: FAMILIES,
         eras: VLOG_ERAS,
         creators: CREATOR_DIRECTORY,
-        styles: STYLES
-      });
+        styles: matched
+      }, 200, true);
+    }
+    if (pathname === "/creators.json") {
+      const focus = searchParams.get("focus") || "all";
+      const era = searchParams.get("era") || "all";
+      const query = searchParams.get("query") || "";
+      return jsonResponse(filterCreatorsAndHistory({ focus, era, query }), 200, true);
     }
 
-    if (path === "/api/remix" && (method === "GET" || method === "POST")) {
-      let opts = {};
-      if (method === "POST") {
-        try { opts = await request.json(); } catch { return jsonResponse({ error: "Invalid JSON body" }, 400); }
+    // Legacy short redirect /v/:id -> /styles/:id
+    if (pathname.startsWith("/v/")) {
+      const style = findStyle(pathname.slice(3));
+      if (style) {
+        return new Response(null, {
+          status: 302,
+          headers: withHeaders({ Location: `/styles/${style.id}` })
+        });
+      }
+      return jsonResponse({ error: "Style not found" }, 404);
+    }
+
+    // SSR Style Detail Page for SEO / AI Crawlers: /styles/V-01
+    const stylePageMatch = pathname.match(/^\/styles\/([A-Za-z0-9-]+)$/);
+    if (stylePageMatch) {
+      const style = findStyle(stylePageMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderStyleHtmlPage(style), "text/html; charset=utf-8", 200, true);
+    }
+
+    const jsonMatch = pathname.match(/^\/styles\/([A-Za-z0-9-]+)\.json$/);
+    if (jsonMatch) {
+      const style = findStyle(jsonMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return jsonResponse(style, 200, true);
+    }
+
+    const mdMatch = pathname.match(/^\/styles\/([A-Za-z0-9-]+)\.md$/);
+    if (mdMatch) {
+      const style = findStyle(mdMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderStyleMarkdown(style), "text/markdown; charset=utf-8", 200, true);
+    }
+
+    const tplMatch = pathname.match(/^\/templates\/([A-Za-z0-9-]+)\.txt$/);
+    if (tplMatch) {
+      const style = findStyle(tplMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderEditTemplatePrompt(style, {
+        topic: searchParams.get("topic") || "Untitled Vlog",
+        target_duration_seconds: Number(searchParams.get("duration")) || undefined,
+        tool_target: searchParams.get("tool") || "generic"
+      }), "text/plain; charset=utf-8", 200, true);
+    }
+
+    const skillMatch = pathname.match(/^\/skills\/([A-Za-z0-9-]+)\.md$/);
+    if (skillMatch) {
+      const style = findStyle(skillMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderAgentSkillMarkdown(style), "text/markdown; charset=utf-8", 200, true);
+    }
+
+    const scriptMatch = pathname.match(/^\/scripts\/([A-Za-z0-9-]+)\.sh$/);
+    if (scriptMatch) {
+      const style = findStyle(scriptMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderFfmpegScript(style), "text/x-shellscript; charset=utf-8", 200, true);
+    }
+
+    const edlMatch = pathname.match(/^\/edl\/([A-Za-z0-9-]+)\.edl$/);
+    if (edlMatch) {
+      const style = findStyle(edlMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderCmxEdl(style, {
+        topic: searchParams.get("topic") || "Vlog Episode",
+        target_duration_seconds: Number(searchParams.get("duration")) || undefined
+      }), "text/plain; charset=utf-8", 200, true);
+    }
+
+    const fcpxmlMatch = pathname.match(/^\/fcpxml\/([A-Za-z0-9-]+)\.fcpxml$/);
+    if (fcpxmlMatch) {
+      const style = findStyle(fcpxmlMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderFcpxml(style, {
+        topic: searchParams.get("topic") || "Vlog Episode",
+        target_duration_seconds: Number(searchParams.get("duration")) || undefined
+      }), "application/xml; charset=utf-8", 200, true);
+    }
+
+    const assMatch = pathname.match(/^\/captions\/([A-Za-z0-9-]+)\.ass$/);
+    if (assMatch) {
+      const style = findStyle(assMatch[1]);
+      if (!style) return jsonResponse({ error: "Style not found" }, 404);
+      return textResponse(renderAssCaptions(style, {
+        topic: searchParams.get("topic") || "Vlog Episode",
+        target_duration_seconds: Number(searchParams.get("duration")) || undefined
+      }), "text/plain; charset=utf-8", 200, true);
+    }
+
+    if (pathname === "/api/recommend") {
+      let body = {};
+      if (request.method === "POST") {
+        body = await request.json().catch(() => ({}));
       } else {
-        opts = {
-          base_style_id: url.searchParams.get("base") || url.searchParams.get("base_style_id") || "V-01",
-          blend_with_id: url.searchParams.get("blend") || url.searchParams.get("blend_with_id") || undefined,
-          custom_name: url.searchParams.get("name") || url.searchParams.get("custom_name") || undefined,
-          aspect: url.searchParams.get("aspect") || undefined,
-          avg_shot_length_sec: url.searchParams.get("asl") ? Number(url.searchParams.get("asl")) : undefined,
-          silence_trim_ms: url.searchParams.get("silence") ? Number(url.searchParams.get("silence")) : undefined,
-          music_mode: url.searchParams.get("music") || undefined,
-          caption_mode: url.searchParams.get("captions") || undefined,
-          brand_notes: url.searchParams.get("notes") || undefined
+        body = Object.fromEntries(searchParams.entries());
+      }
+      return jsonResponse({ recommendations: recommendStyles(body) });
+    }
+
+    if (pathname === "/api/plan") {
+      let body = {};
+      if (request.method === "POST") {
+        body = await request.json().catch(() => ({}));
+      } else {
+        body = Object.fromEntries(searchParams.entries());
+      }
+      const style = findStyle(body.style_id || body.id);
+      if (!style) return jsonResponse({ error: "Valid style_id required" }, 400);
+      return jsonResponse(buildScaledPlan(style, body));
+    }
+
+    if (pathname === "/api/remix") {
+      let body = {};
+      if (request.method === "POST") {
+        body = await request.json().catch(() => ({}));
+      } else {
+        body = {
+          base_id: searchParams.get("base_id"),
+          blend_with_id: searchParams.get("blend_with_id") || undefined,
+          blend_weight: searchParams.get("blend_weight") || undefined,
+          name: searchParams.get("name") || undefined,
+          aspect: searchParams.get("aspect") || undefined,
+          fps: searchParams.get("fps") || undefined,
+          ideal_runtime: searchParams.get("ideal_runtime") || undefined,
+          avg_shot_length_sec: searchParams.get("avg_shot_length_sec") || undefined,
+          silence_trim_ms: searchParams.get("silence_trim_ms") || undefined,
+          target_lufs: searchParams.get("target_lufs") || undefined,
+          a_roll_pct: searchParams.get("a_roll_pct") || undefined,
+          b_roll_pct: searchParams.get("b_roll_pct") || undefined,
+          screen_or_graphic_pct: searchParams.get("screen_or_graphic_pct") || undefined,
+          music_mode: searchParams.get("music_mode") || undefined,
+          caption_mode: searchParams.get("caption_mode") || undefined,
+          color_grade: searchParams.get("color_grade") || undefined,
+          creator_note: searchParams.get("creator_note") || undefined
         };
       }
-      const base = findStyle(opts.base_style_id || opts.base);
-      if (!base) return jsonResponse({ error: "Base style not found" }, 404);
-      return jsonResponse(remixStyle(base, opts));
+      const baseStyle = findStyle(body.base_id);
+      if (!baseStyle) return jsonResponse({ error: "Valid base_id required" }, 400);
+      if (body.blend_with_id && !findStyle(body.blend_with_id)) {
+        return jsonResponse({ error: `Unknown blend_with_id: ${body.blend_with_id}` }, 400);
+      }
+      return jsonResponse(remixStyle(baseStyle, body));
     }
 
-    if (path === "/api/compare" && method === "GET") {
-      const raw = url.searchParams.get("ids") || "V-01,V-20,V-25";
-      const ids = raw.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5);
-      const found = ids.map((id) => findStyle(id)).filter(Boolean);
-      if (found.length < 2) return jsonResponse({ error: "Provide at least 2 valid comma-separated IDs" }, 400);
+    if (pathname === "/api/compare") {
+      let ids = [];
+      if (request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        ids = Array.isArray(body.ids) ? body.ids : [];
+      } else {
+        ids = (searchParams.get("ids") || "").split(",").map((item) => item.trim()).filter(Boolean);
+      }
+      const found = ids.map((itemId) => findStyle(itemId)).filter(Boolean);
+      if (found.length < 2) return jsonResponse({ error: "Provide at least 2 valid style IDs" }, 400);
       return jsonResponse(compareStyles(found));
     }
 
-    const shortMatch = path.match(/^\/v\/([^/]+)$/i);
-    if (shortMatch && method === "GET") {
-      const style = findStyle(shortMatch[1]);
-      if (!style) return jsonResponse({ error: "Style not found", requested: shortMatch[1] }, 404);
-      return Response.redirect(`${SITE_URL}/#${style.id}`, 302);
+    if (pathname === "/api/cutlist" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const style = findStyle(body.style_id);
+      if (!style) return jsonResponse({ error: "Valid style_id required" }, 400);
+      return jsonResponse(parseTranscriptToCutlist(style, body.transcript || "", body.target_duration_seconds));
     }
 
-    const styleMatch = path.match(/^\/styles\/([^/]+)\.(json|md)$/i);
-    if (styleMatch && method === "GET") {
-      const [, rawId, ext] = styleMatch;
-      const style = findStyle(rawId);
-      if (!style) return jsonResponse({ error: "Style not found", requested: rawId }, 404);
-      if (ext.toLowerCase() === "md") return textResponse(renderStyleMarkdown(style), "text/markdown; charset=utf-8");
-      return jsonResponse({ site: SITE_URL, org: ORG_NAME, ...style, family_name: getFamilyName(style.family), edit_template_prompt: renderEditTemplatePrompt(style) });
+    if (pathname === "/api/audit" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const style = findStyle(body.style_id);
+      if (!style) return jsonResponse({ error: "Valid style_id required" }, 400);
+      return jsonResponse(auditEditAgainstStyle(style, body));
     }
 
-    const skillMatch = path.match(/^\/skills\/([^/]+)\.md$/i);
-    if (skillMatch && method === "GET") {
-      const style = findStyle(skillMatch[1]);
-      if (!style) return textResponse(`Style not found: ${skillMatch[1]}`, "text/plain; charset=utf-8", 404);
-      return textResponse(renderAgentSkillMarkdown(style), "text/markdown; charset=utf-8");
-    }
-
-    const scriptMatch = path.match(/^\/scripts\/([^/]+)\.sh$/i);
-    if (scriptMatch && method === "GET") {
-      const style = findStyle(scriptMatch[1]);
-      if (!style) return textResponse(`Style not found: ${scriptMatch[1]}`, "text/plain; charset=utf-8", 404);
-      return textResponse(renderFfmpegScript(style), "text/plain; charset=utf-8");
-    }
-
-    const edlMatch = path.match(/^\/edl\/([^/]+)\.edl$/i);
-    if (edlMatch && method === "GET") {
-      const style = findStyle(edlMatch[1]);
-      if (!style) return textResponse(`Style not found: ${edlMatch[1]}`, "text/plain; charset=utf-8", 404);
-      const duration = url.searchParams.get("duration");
-      return textResponse(renderCmxEdl(style, { topic: url.searchParams.get("topic") || "Vlog Episode", target_duration_seconds: duration ? Number(duration) : undefined }));
-    }
-
-    const tplMatch = path.match(/^\/templates\/([^/]+)\.txt$/i);
-    if (tplMatch && method === "GET") {
-      const style = findStyle(tplMatch[1]);
-      if (!style) return textResponse(`Style not found: ${tplMatch[1]}`, "text/plain; charset=utf-8", 404);
-      const duration = url.searchParams.get("duration");
-      return textResponse(
-        renderEditTemplatePrompt(style, {
-          topic: url.searchParams.get("topic") || "[INSERT YOUR VLOG TOPIC]",
-          target_duration_seconds: duration ? Number(duration) : undefined,
-          transcript_summary: url.searchParams.get("notes") || "",
-          tool_target: url.searchParams.get("tool") || "generic"
-        })
-      );
-    }
-
-    if (path === "/api/plan" && method === "GET") {
-      const style = findStyle(url.searchParams.get("style") || "V-04");
-      if (!style) return jsonResponse({ error: "Style not found" }, 404);
-      const duration = url.searchParams.get("duration");
-      const plan = buildScaledPlan(style, {
-        topic: url.searchParams.get("topic") || "My Vlog Episode",
-        target_duration_seconds: duration ? Number(duration) : undefined,
-        notes: url.searchParams.get("notes") || "",
-        tool_target: url.searchParams.get("tool") || "generic"
-      });
-      if ((url.searchParams.get("format") || "json").toLowerCase().startsWith("md")) {
-        return textResponse(`${plan.beat_sheet_markdown}\n\n---\n\n## Filled AI Edit Prompt\n\`\`\`text\n${plan.ai_edit_prompt}\n\`\`\`\n`, "text/markdown; charset=utf-8");
+    if (pathname === "/mcp") {
+      if (request.method === "DELETE") {
+        return new Response(null, { status: 204, headers: withHeaders() });
       }
-      return jsonResponse(plan);
-    }
-
-    if (path === "/api/recommend" && method === "GET") {
-      const recs = recommendStyles({
-        goal: url.searchParams.get("goal") || "",
-        duration_seconds: url.searchParams.get("duration"),
-        aspect: url.searchParams.get("aspect") || "any",
-        gear: url.searchParams.get("gear") || "any",
-        energy: url.searchParams.get("energy") || "any",
-        ai_automation_priority: url.searchParams.get("ai_priority") !== "false"
-      });
-      return jsonResponse({
-        recommendations: recs.map((r, i) => ({
-          rank: i + 1,
-          id: r.style.id,
-          name: r.style.name,
-          creator: r.style.creators?.primary || "Original",
-          score: r.score,
-          reasons: r.reasons,
-          aspect: r.style.format.aspect,
-          ideal_runtime_sec: r.style.format.runtime_sec.ideal,
-          ai_score: r.style.ai_editability.score
-        }))
-      });
-    }
-
-    if (path === "/mcp") {
-      if (method === "GET") {
+      if (request.method === "GET") {
+        const accept = request.headers.get("Accept") || "";
+        if (accept.includes("text/event-stream") && !accept.includes("application/json")) {
+          return new Response("SSE stream not supported on stateless endpoint; POST JSON-RPC 2.0.", {
+            status: 405,
+            headers: withHeaders({ Allow: "POST, OPTIONS" })
+          });
+        }
         return jsonResponse({
-          name: "vlog-library",
-          title: "Vlog Studio v3 Remote MCP (Viral Editz)",
-          org: "viraleditz",
-          version: "3.0.0",
+          server: "vlog-studio-mcp",
+          version: "2.0.0",
           transport: "streamable-http",
           endpoint: `${SITE_URL}/mcp`,
-          protocol_versions: SUPPORTED_MCP_VERSIONS,
-          claude_cli: `claude mcp add --transport http vlog-library ${SITE_URL}/mcp`,
-          tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description })),
-          llms_txt: `${SITE_URL}/llms.txt`,
-          repo: REPO_URL,
-          client_config: { mcpServers: { "vlog-library": { url: `${SITE_URL}/mcp` } } }
+          tools: MCP_TOOLS.map((tool) => tool.name),
+          prompts: MCP_PROMPTS.map((prompt) => prompt.name),
+          resourceTemplates: RESOURCE_TEMPLATES.map((tpl) => tpl.uriTemplate)
         });
       }
-      if (method === "DELETE") return new Response(null, { status: 204, headers: CORS_HEADERS });
-      if (method === "POST") {
+      if (request.method === "POST") {
         let payload;
-        try { payload = await request.json(); } catch { return jsonResponse(mcpError(null, -32700, "Parse error"), 400); }
-        if (Array.isArray(payload)) {
-          if (!payload.length) return jsonResponse(mcpError(null, -32600, "Empty batch"), 400);
-          const responses = payload.map((item) => handleSingleRpc(item)).filter((r) => r !== null);
-          return responses.length ? jsonResponse(responses) : new Response(null, { status: 202, headers: CORS_HEADERS });
+        try {
+          payload = await request.json();
+        } catch {
+          return jsonResponse({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
         }
-        logEvent("info", "mcp_rpc", { method: payload?.method, tool: payload?.params?.name });
-        const response = handleSingleRpc(payload);
-        return response === null ? new Response(null, { status: 202, headers: CORS_HEADERS }) : jsonResponse(response);
+        if (Array.isArray(payload)) {
+          const replies = payload.map(handleJsonRpc).filter(Boolean);
+          return replies.length ? jsonResponse(replies) : new Response(null, { status: 202, headers: withHeaders() });
+        }
+        const reply = handleJsonRpc(payload);
+        return reply ? jsonResponse(reply) : new Response(null, { status: 202, headers: withHeaders() });
       }
-      return jsonResponse({ error: "Method not allowed on /mcp" }, 405);
     }
 
-    if (env?.ASSETS) return env.ASSETS.fetch(request);
-    return new Response("Not Found", { status: 404 });
+    return env.ASSETS.fetch(request);
   }
 };

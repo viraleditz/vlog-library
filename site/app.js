@@ -1,819 +1,1329 @@
-import { FAMILIES, STYLES } from "/lib/styles.js";
-import { VLOG_ERAS, CREATOR_DIRECTORY } from "/lib/history.js";
+import { FAMILIES, STYLES } from "./lib/styles.js";
+import { VLOG_ERAS, CREATOR_DIRECTORY } from "./lib/history.js";
 import {
-  findStyle,
-  getEraLabel,
+  SITE_URL,
   filterStyles,
   filterCreatorsAndHistory,
-  recommendStyles,
-  remixStyle,
-  compareStyles,
+  getFamilyName,
   formatDuration,
+  remixStyle,
+  encodeRemixParams,
+  decodeRemixParams,
+  compareStyles,
   buildScaledPlan,
   renderEditTemplatePrompt,
-  renderFfmpegScript,
   renderAgentSkillMarkdown,
-  renderCmxEdl
-} from "/lib/formatters.js";
-import { createCinemaEngine } from "/cinema.js";
+  renderFfmpegScript,
+  renderFcpxml,
+  renderAssCaptions,
+  renderCapcutPalmierGuide,
+  renderCmxEdl,
+  parseTranscriptToCutlist,
+  auditEditAgainstStyle
+} from "./lib/formatters.js";
 
-const SITE_ORIGIN = window.location.origin;
-const FAV_KEY = "vlogstudio_favorites_v2";
-const CHK_KEY = "vlogstudio_preshoot_checks_v2";
-const MY_STYLES_KEY = "vlogstudio_my_styles_v1";
+const STORAGE_FAVS = "vlog_studio_favs_v2";
+const STORAGE_MY_CUTS = "vlog_studio_custom_cuts_v2";
+const FEATURED_IDS = ["V-01", "V-13", "V-20", "V-24", "V-14"];
 
-function loadJson(key, fallback) {
+const state = {
+  view: "wall",
+  family: "all",
+  platform: "all",
+  aspect: "all",
+  pacing: "all",
+  era: "all",
+  creatorCat: "all",
+  query: "",
+  favOnly: false,
+  myOnly: false,
+  favs: loadJson(STORAGE_FAVS, []),
+  myCuts: loadJson(STORAGE_MY_CUTS, []),
+  compareIds: ["V-01", "V-20"],
+  activeStyleId: null,
+  activeDtab: "beats",
+  useAltVideo: false,
+  editingCustomId: null,
+  metronomeTimer: null,
+  audioCtx: null,
+  toastTimer: null,
+  lastFocusedBeforeModal: null
+};
+
+function loadJson(storageKey, fallback) {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : fallback;
   } catch {
     return fallback;
   }
 }
 
-function saveJson(key, val) {
+function saveJson(storageKey, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(val));
+    localStorage.setItem(storageKey, JSON.stringify(value));
   } catch {
-    // ignore storage errors
+    // Ignore storage quota errors in restricted browsers.
   }
 }
 
-const state = {
-  families: FAMILIES,
-  styles: STYLES,
-  eras: VLOG_ERAS,
-  creators: CREATOR_DIRECTORY,
-  myStyles: loadJson(MY_STYLES_KEY, []),
-  favorites: new Set(loadJson(FAV_KEY, ["V-01", "V-20", "V-25", "V-14"])),
-  checks: loadJson(CHK_KEY, {}),
-  filters: {
-    query: "",
-    family: "all",
-    era: "all",
-    aspect: "all",
-    pacing: "all",
-    favOnly: false,
-    myOnly: false
-  },
-  creatorFilter: { focus: "all", era: "all" },
-  activeView: "library",
-  compareIds: ["V-01", "V-20"],
-  wallPlaying: true,
-  wallSpeed: 1,
-  modalStyleId: null,
-  modalBeatIdx: 0,
-  modalTab: "breakdown",
-  modalToolTarget: "generic"
-};
-
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+function byId(elementId) {
+  return document.getElementById(elementId);
 }
 
-function allStylesCombined() {
-  return [...state.myStyles, ...state.styles];
+function escapeHtml(input) {
+  return String(input ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
-function resolveAnyStyle(id) {
-  if (!id) return null;
-  const q = String(id).trim().toLowerCase();
-  return state.myStyles.find((s) => s.id.toLowerCase() === q) || findStyle(id);
+function showToast(message, triggerBtn) {
+  const toastEl = byId("toast");
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  if (triggerBtn && triggerBtn.classList) {
+    triggerBtn.classList.remove("bloom");
+    void triggerBtn.offsetWidth;
+    triggerBtn.classList.add("bloom");
+  }
 }
 
-const cinema = createCinemaEngine((id) => resolveAnyStyle(id));
-
-function toast(msg) {
-  const el = $("#toast");
-  el.textContent = msg;
-  el.hidden = false;
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => { el.hidden = true; }, 2200);
-}
-
-async function copyText(text, label = "Copied") {
+async function copyText(content, label, triggerBtn) {
   try {
-    await navigator.clipboard.writeText(text);
-    toast(label);
+    await navigator.clipboard.writeText(content);
+    showToast(`Copied ${label}`, triggerBtn);
   } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
+    const textarea = document.createElement("textarea");
+    textarea.value = content;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
     document.execCommand("copy");
-    ta.remove();
-    toast(label);
+    textarea.remove();
+    showToast(`Copied ${label}`, triggerBtn);
   }
 }
 
-function downloadText(filename, text, mime = "text/plain") {
-  const blob = new Blob([text], { type: mime });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
+function resolveAnyStyle(styleId) {
+  if (!styleId) return null;
+  const customHit = state.myCuts.find((cut) => cut.id === styleId);
+  if (customHit) return customHit;
+  return STYLES.find((styleItem) => styleItem.id === styleId) || null;
 }
 
-function creatorHandNote(s) {
-  const hasMusic = s.audio_rules.music_bed_db_under_voice > -90;
-  const musicStr = hasMusic ? `${s.audio_rules.music_bed_db_under_voice}dB bed` : "no music · room only";
-  const firstMove = s.creators?.signature_moves?.[0] || s.cut_rules.primary_transition;
-  return `${firstMove.toLowerCase()} · ${musicStr}`;
-}
-
-function renderTimelineStrip(beats, selectedIdx = 0) {
-  return beats
-    .map((b, i) => {
-      const w = b.pct_end - b.pct_start;
-      return `<button class="timeline-seg beat-${b.color_role}${i === selectedIdx ? " is-selected" : ""}" style="width:${w}%" data-beat-idx="${i}" title="${esc(b.label)}" type="button">${w >= 14 ? esc(b.label.split(" ")[0]) : ""}</button>`;
-    })
-    .join("");
-}
-
-function getFilteredLibraryList() {
-  const { query, family, era, aspect, pacing, favOnly, myOnly } = state.filters;
-  if (myOnly) {
-    return state.myStyles.filter((s) => !query.trim() || JSON.stringify(s).toLowerCase().includes(query.trim().toLowerCase()));
+function nextCustomCutId() {
+  let maxNum = 0;
+  for (const cut of state.myCuts) {
+    const match = String(cut.id || "").match(/^MY-(\d+)$/);
+    if (match) maxNum = Math.max(maxNum, Number(match[1]));
   }
-  const builtIn = filterStyles({ family, era, aspect, pacing, query });
-  const customMatched = state.myStyles.filter((s) => {
-    if (aspect !== "all" && s.format.aspect !== aspect && s.format.aspect !== "both") return false;
-    if (pacing !== "all" && s.pacing !== pacing) return false;
-    if (query.trim() && !JSON.stringify(s).toLowerCase().includes(query.trim().toLowerCase())) return false;
-    return true;
+  return `MY-${String(maxNum + 1).padStart(2, "0")}`;
+}
+
+function stopInlineVideos() {
+  const frames = document.querySelectorAll(".media-frame iframe");
+  for (const frame of frames) {
+    const holder = frame.closest(".media-frame");
+    const vid = holder?.dataset.youtubeId;
+    const thumb = holder?.dataset.thumbUrl;
+    const title = holder?.dataset.videoTitle || "Creator reference";
+    const startSec = Number(holder?.dataset.startSec || 0);
+    if (holder && vid && thumb) {
+      holder.innerHTML = renderThumbInner(vid, thumb, title, startSec);
+    }
+  }
+  const stopBtn = byId("stop-videos-btn");
+  if (stopBtn) stopBtn.hidden = true;
+}
+
+function renderThumbInner(youtubeId, thumbUrl, title, startSec = 0) {
+  return `<img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" />
+    <button type="button" class="play-trigger" data-inline-play="${escapeHtml(youtubeId)}" data-start-sec="${startSec}" aria-label="Play ${escapeHtml(title)}">
+      <span class="play-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"></polygon></svg>
+      </span>
+    </button>`;
+}
+
+function playInsideFrame(mediaFrame, youtubeId, startSec = 0) {
+  const params = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    modestbranding: "1",
+    start: String(Math.max(0, Number(startSec) || 0))
   });
-  let combined = [...customMatched, ...builtIn];
-  if (favOnly) combined = combined.filter((s) => state.favorites.has(s.id));
-  return combined;
+  mediaFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?${params.toString()}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube reference player"></iframe>`;
+  const stopBtn = byId("stop-videos-btn");
+  if (stopBtn) stopBtn.hidden = false;
 }
 
-function renderCardHtml(s, idx = 0, isCustom = false) {
-  const isVert = s.format.aspect === "9:16";
-  const isFav = state.favorites.has(s.id);
-  const creatorLabel = s.creators?.primary || (isCustom ? "My Cut" : "Original");
-  const tiltCls = idx % 2 === 1 ? " tilt-alt" : "";
+function buildStyleCardHtml(styleItem, isLead = false) {
+  const refVideo = styleItem.reference_video || {};
+  const isFav = state.favs.includes(styleItem.id);
+  const isCmp = state.compareIds.includes(styleItem.id);
+  const numberLabel = styleItem.id.startsWith("MY-") ? styleItem.id : `No. ${styleItem.id.slice(2)}`;
+  const primaryHandle = styleItem.reel_creators?.[0]?.handle || "";
+  const swatchesHtml = (styleItem.color_palette || [])
+    .slice(0, 4)
+    .map((sw) => `<span class="swatch-dot" style="background:${escapeHtml(sw.hex)}" title="${escapeHtml(sw.name)} ${escapeHtml(sw.hex)}"></span>`)
+    .join("");
+  const platformLabel = (styleItem.platform_tags || []).join(" / ");
+  const creatorLine = primaryHandle
+    ? `${styleItem.creators?.primary || ""} (${primaryHandle})`
+    : styleItem.creators?.primary || "";
 
-  return `
-  <article class="style-card${isCustom ? " is-custom-card" : ""}" data-id="${esc(s.id)}">
-    <div class="cinema-bay act-inspect" data-id="${esc(s.id)}" title="Open screening room">
-      <span class="creator-tape${tiltCls}">${esc(creatorLabel)}</span>
-      <canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" data-cinema-id="${esc(s.id)}"></canvas>
-      <span class="reel-stamp">${esc(s.id)} · ${s.format.aspect} · ${s.format.fps}fps</span>
+  return `<article class="style-card rise ${isLead ? "lead-card" : ""}" data-style-id="${escapeHtml(styleItem.id)}">
+    <div class="media-frame" data-youtube-id="${escapeHtml(refVideo.youtube_id || "")}" data-thumb-url="${escapeHtml(refVideo.thumbnail_url || "")}" data-video-title="${escapeHtml(`${styleItem.creators?.primary || ""} ${refVideo.title || styleItem.name}`)}" data-start-sec="${refVideo.highlight_start_sec || 0}">
+      ${refVideo.youtube_id ? renderThumbInner(refVideo.youtube_id, refVideo.thumbnail_url, `${styleItem.creators?.primary || ""} ${refVideo.title || styleItem.name}`, refVideo.highlight_start_sec || 0) : ""}
     </div>
     <div class="card-meta">
-      <div class="card-title-row">
-        <h3>${esc(s.name)}</h3>
-        <span class="card-spec-mini">${s.cut_rules.avg_shot_length_sec}s · ${formatDuration(s.format.runtime_sec.ideal)}</span>
+      <div class="card-top-row">
+        <span class="entry-no">${escapeHtml(numberLabel)} · ${escapeHtml(platformLabel)}</span>
+        <span class="card-spec">${styleItem.cut_rules.avg_shot_length_sec}s · ${escapeHtml(styleItem.format.aspect)}</span>
       </div>
-      <div class="card-hand-note">${esc(creatorHandNote(s))}</div>
+      <h3 class="card-name">${escapeHtml(styleItem.name)}</h3>
+      <p class="card-creator">${escapeHtml(creatorLine)}</p>
+    </div>
+    <div class="card-footer">
+      <div class="swatch-dots" aria-label="Color grade palette">${swatchesHtml}</div>
       <div class="card-actions">
-        <button class="card-act card-act-primary act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy</button>
-        <button class="card-act act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
-        <button class="card-act act-inspect" data-id="${esc(s.id)}" type="button">Inspect</button>
-        <div class="card-actions-right">
-          <button class="fav-star${isFav ? " is-fav" : ""}" data-fav-id="${esc(s.id)}" type="button" aria-label="Save ${esc(s.id)}">${isFav ? "★" : "☆"}</button>
-          ${isCustom
-            ? `<button class="card-act act-del-custom" data-id="${esc(s.id)}" type="button">Del</button>`
-            : `<label class="compare-chk"><input type="checkbox" class="act-cmp" data-id="${esc(s.id)}" ${state.compareIds.includes(s.id) ? "checked" : ""}><span>Cmp</span></label>`}
-        </div>
+        <button type="button" class="card-btn" data-open-dossier="${escapeHtml(styleItem.id)}">Inspect</button>
+        <button type="button" class="card-btn" data-remix-style="${escapeHtml(styleItem.id)}">Remix</button>
+        <label class="cmp-check" title="Add to Compare">
+          <input type="checkbox" data-cmp-toggle="${escapeHtml(styleItem.id)}" ${isCmp ? "checked" : ""} />
+          <span>Cmp</span>
+        </label>
+        <button type="button" class="fav-btn" data-fav-toggle="${escapeHtml(styleItem.id)}" aria-pressed="${isFav}" aria-label="Save ${escapeHtml(styleItem.name)}">
+          ${isFav ? "&#9733;" : "&#9734;"}
+        </button>
       </div>
     </div>
   </article>`;
 }
 
-function renderGrid() {
-  const list = getFilteredLibraryList();
-  $("#results-label").textContent = `${list.length} of ${state.styles.length + state.myStyles.length} reels · ${state.wallPlaying ? "screening live" : "paused"}`;
-  $("#fav-count").textContent = String(state.favorites.size);
-  $("#my-count-pill").textContent = String(state.myStyles.length);
-  $("#my-styles-nav-count").textContent = String(state.myStyles.length);
-  $("#nav-count").textContent = String(state.styles.length + state.myStyles.length);
+function getFilteredStyles() {
+  const baseMatches = state.myOnly
+    ? []
+    : filterStyles({
+        family: state.family,
+        platform: state.platform,
+        aspect: state.aspect,
+        pacing: state.pacing,
+        era: state.era,
+        query: state.query
+      });
 
-  const grid = $("#styles-grid");
-  if (!list.length) {
-    grid.innerHTML = `<div class="panel"><h3>Nothing on the wall.</h3><p class="muted-sm">Clear filters or cut a custom reel in <strong>Make It Mine</strong>.</p></div>`;
+  const customMatches = state.myCuts.filter((cut) => {
+    if (state.family !== "all" && cut.family !== state.family) return false;
+    if (state.era !== "all" && cut.era !== state.era) return false;
+    if (state.aspect !== "all" && cut.format.aspect !== state.aspect && cut.format.aspect !== "both") return false;
+    if (state.pacing !== "all" && cut.pacing !== state.pacing) return false;
+    if (state.query.trim()) {
+      const hay = `${cut.id} ${cut.name} ${cut.tagline} ${cut.creators?.primary || ""}`.toLowerCase();
+      if (!hay.includes(state.query.trim().toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  let combined = state.myOnly ? customMatches : [...customMatches, ...baseMatches];
+  if (state.favOnly) {
+    combined = combined.filter((styleItem) => state.favs.includes(styleItem.id));
+  }
+  return combined;
+}
+
+function renderFilterSidebar() {
+  const famContainer = byId("family-filter-list");
+  const allCount = STYLES.length;
+  const famRows = [
+    `<span class="panel-label">Style family</span>`,
+    `<button type="button" class="filter-row" data-family-filter="all" aria-current="${state.family === "all" && !state.myOnly && !state.favOnly}"><span>All styles</span><span class="filter-row-n">${allCount}</span></button>`,
+    ...FAMILIES.map((family) => {
+      const count = STYLES.filter((styleItem) => styleItem.family === family.id).length;
+      return `<button type="button" class="filter-row" data-family-filter="${escapeHtml(family.id)}" aria-current="${state.family === family.id}"><span>${escapeHtml(family.name.split("&")[0].trim())}</span><span class="filter-row-n">${count}</span></button>`;
+    })
+  ];
+  famContainer.innerHTML = famRows.join("");
+
+  const platContainer = byId("platform-filter-list");
+  const platforms = ["all", "YouTube", "Reels", "TikTok", "Shorts"];
+  platContainer.innerHTML = [
+    `<span class="panel-label">Platform</span>`,
+    ...platforms.map((plat) => {
+      const count = plat === "all"
+        ? STYLES.length
+        : STYLES.filter((styleItem) => (styleItem.platform_tags || []).includes(plat)).length;
+      return `<button type="button" class="filter-row" data-platform-filter="${escapeHtml(plat)}" aria-current="${state.platform === plat}"><span>${plat === "all" ? "Every platform" : plat}</span><span class="filter-row-n">${count}</span></button>`;
+    })
+  ].join("");
+
+  const paceContainer = byId("pacing-filter-list");
+  const pacings = [
+    { id: "all", label: "Any pace" },
+    { id: "fast", label: "Fast cuts (<3s)" },
+    { id: "medium", label: "Balanced (3s to 4.5s)" },
+    { id: "slow", label: "Slow holds (>4.5s)" }
+  ];
+  paceContainer.innerHTML = [
+    `<span class="panel-label">Pacing</span>`,
+    ...pacings.map((pace) => {
+      const count = pace.id === "all"
+        ? STYLES.length
+        : STYLES.filter((styleItem) => styleItem.pacing === pace.id).length;
+      return `<button type="button" class="filter-row" data-pacing-filter="${pace.id}" aria-current="${state.pacing === pace.id}"><span>${pace.label}</span><span class="filter-row-n">${count}</span></button>`;
+    })
+  ].join("");
+
+  byId("fav-count-num").textContent = String(state.favs.length);
+  byId("fav-filter-btn").setAttribute("aria-current", String(state.favOnly));
+  byId("my-cuts-count-num").textContent = String(state.myCuts.length);
+  byId("my-cuts-filter-btn").setAttribute("aria-current", String(state.myOnly));
+}
+
+function renderActiveChips(totalCount) {
+  const chips = [];
+  if (state.family !== "all") chips.push({ key: "family", label: getFamilyName(state.family) });
+  if (state.platform !== "all") chips.push({ key: "platform", label: state.platform });
+  if (state.aspect !== "all") chips.push({ key: "aspect", label: state.aspect });
+  if (state.pacing !== "all") chips.push({ key: "pacing", label: state.pacing });
+  if (state.era !== "all") chips.push({ key: "era", label: state.era });
+  if (state.favOnly) chips.push({ key: "favOnly", label: "Starred" });
+  if (state.myOnly) chips.push({ key: "myOnly", label: "My cuts" });
+  if (state.query.trim()) chips.push({ key: "query", label: `"${state.query.trim()}"` });
+
+  byId("wall-status").textContent = `Showing ${totalCount} ${totalCount === 1 ? "style" : "styles"}`;
+  byId("mobile-filter-count").textContent = String(totalCount);
+
+  const chipWrap = byId("active-chips");
+  if (!chips.length) {
+    chipWrap.innerHTML = "";
     return;
   }
-  grid.innerHTML = list.map((s, idx) => renderCardHtml(s, idx, String(s.id).startsWith("MY-"))).join("");
-  cinema.observeAll($("#styles-grid"));
+  chipWrap.innerHTML = chips
+    .map((chip) => `<button type="button" class="chip" data-clear-chip="${chip.key}">${escapeHtml(chip.label)} &times;</button>`)
+    .join("") + `<button type="button" class="chip" data-clear-chip="all">Clear all</button>`;
 }
 
-function renderCreatorsAndHistory() {
-  const { creators } = filterCreatorsAndHistory({
-    focus: state.creatorFilter.focus,
-    era: state.creatorFilter.era
-  });
+function renderWall() {
+  const matched = getFilteredStyles();
+  const isUnfiltered = state.family === "all" && state.platform === "all" && state.aspect === "all" &&
+    state.pacing === "all" && state.era === "all" && !state.favOnly && !state.myOnly && !state.query.trim();
 
-  $("#history-timeline").innerHTML = state.eras
-    .map(
-      (e) => `
-    <article class="era-card${state.creatorFilter.era === e.id ? " is-active" : ""}" data-era-pick="${e.id}">
-      <span class="era-years">${esc(e.years)}</span>
-      <h3>${esc(e.title)}</h3>
-      <p>${esc(e.vibe)}</p>
-      <div class="era-meta"><strong>Tech:</strong> ${esc(e.camera_tech)}</div>
-      <div class="era-meta"><strong>Pioneers:</strong> ${esc(e.pioneers.join(", "))}</div>
-    </article>`
-    )
-    .join("");
+  renderFilterSidebar();
+  renderActiveChips(matched.length);
 
-  $("#creator-count").textContent = String(creators.length);
-  $("#creators-grid").innerHTML = creators
-    .map(
-      (c) => `
-    <article class="creator-card">
-      <div class="card-title-row">
-        <span class="tape-chip">${esc(c.style_id)} · ${esc(c.category)}</span>
-        <a href="${esc(c.youtube_url)}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:11px">YouTube ↗</a>
-      </div>
-      <h3>${esc(c.name)}</h3>
-      <p>${esc(c.why_study)}</p>
-      <div class="creator-dna-box">
-        <div><strong>Hook:</strong> ${esc(c.signature_hook)}</div>
-        <div><strong>Camera:</strong> ${esc(c.camera_dna)}</div>
-        <div><strong>Cut:</strong> ${esc(c.editing_dna)}</div>
-        <div><strong>Audio:</strong> ${esc(c.audio_dna)}</div>
-      </div>
-      <div class="btn-row">
-        <button class="btn-paper act-copy-tpl" data-id="${esc(c.style_id)}" type="button">Copy Style</button>
-        <button class="btn-quiet act-make-mine" data-id="${esc(c.style_id)}" type="button">Make It Mine</button>
-        <button class="btn-quiet act-inspect" data-id="${esc(c.style_id)}" type="button">Inspect</button>
-      </div>
-    </article>`
-    )
-    .join("");
-}
-
-function loadRemixDefaults(baseId) {
-  const base = resolveAnyStyle(baseId) || state.styles[0];
-  $("#remix-base").value = base.id;
-  $("#remix-blend").value = "";
-  $("#remix-name").value = `${base.creators?.primary || base.name} (My Cut)`;
-  $("#remix-aspect").value = "keep";
-  $("#remix-asl").value = base.cut_rules.avg_shot_length_sec;
-  $("#remix-sil").value = base.cut_rules.silence_trim_ms;
-  $("#remix-aroll").value = base.shot_recipe.a_roll_pct;
-  $("#remix-broll").value = base.shot_recipe.b_roll_pct;
-  $("#remix-gfx").value = base.shot_recipe.screen_or_graphic_pct;
-  $("#remix-music").value = "keep";
-  $("#remix-lufs").value = base.audio_rules.target_lufs;
-  $("#remix-caption").value = "keep";
-  $("#remix-notes").value = base.custom_brand_notes || "";
-  renderRemixStudio();
-}
-
-function renderRemixStudio() {
-  const base = resolveAnyStyle($("#remix-base").value) || state.styles[0];
-  const asl = Number($("#remix-asl").value);
-  const sil = Number($("#remix-sil").value);
-  const aroll = Number($("#remix-aroll").value);
-  const broll = Number($("#remix-broll").value);
-  const gfx = Number($("#remix-gfx").value);
-  const lufs = Number($("#remix-lufs").value);
-
-  $("#remix-asl-val").textContent = `${asl.toFixed(1)}s`;
-  $("#remix-sil-val").textContent = `${sil}ms`;
-  $("#remix-aroll-val").textContent = String(aroll);
-  $("#remix-broll-val").textContent = String(broll);
-  $("#remix-gfx-val").textContent = String(gfx);
-  $("#remix-lufs-val").textContent = `${lufs.toFixed(1)}`;
-
-  const res = remixStyle(base, {
-    blend_with_id: $("#remix-blend").value || undefined,
-    custom_name: $("#remix-name").value.trim() || undefined,
-    aspect: $("#remix-aspect").value === "keep" ? undefined : $("#remix-aspect").value,
-    avg_shot_length_sec: asl,
-    silence_trim_ms: sil,
-    a_roll_pct: aroll,
-    b_roll_pct: broll,
-    screen_or_graphic_pct: gfx,
-    music_mode: $("#remix-music").value === "keep" ? undefined : $("#remix-music").value,
-    target_lufs: lufs,
-    caption_mode: $("#remix-caption").value === "keep" ? undefined : $("#remix-caption").value,
-    brand_notes: $("#remix-notes").value.trim() || undefined
-  });
-
-  renderRemixStudio._current = res;
-  $("#remix-live-title").textContent = res.style.name;
-  $("#remix-live-sub").textContent = `${res.style.format.aspect} · ${res.style.cut_rules.avg_shot_length_sec}s ASL · ${res.style.shot_recipe.a_roll_pct}/${res.style.shot_recipe.b_roll_pct}/${res.style.shot_recipe.screen_or_graphic_pct}% · ${res.style.audio_rules.target_lufs} LUFS`;
-  $("#remix-live-badge").textContent = res.style.remixed_from.join(" + ");
-
-  const isVert = res.style.format.aspect === "9:16";
-  $("#remix-live-monitor").innerHTML = `<canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" id="remix-cinema-canvas"></canvas>`;
-  cinema.bindStyle($("#remix-cinema-canvas"), res.style);
-  $("#remix-prompt-out").textContent = res.ai_edit_prompt;
-
-  renderMyStylesShelf();
-}
-
-function renderMyStylesShelf() {
-  $("#saved-shelf-count").textContent = String(state.myStyles.length);
-  $("#my-styles-nav-count").textContent = String(state.myStyles.length);
-  $("#my-count-pill").textContent = String(state.myStyles.length);
-  const shelf = $("#my-styles-shelf");
-  if (!state.myStyles.length) {
-    shelf.innerHTML = `<div class="panel"><p class="muted-sm">No saved cuts yet — adjust sliders above and hit <strong>★ Save to My Cuts</strong>.</p></div>`;
-    return;
-  }
-  shelf.innerHTML = state.myStyles.map((s, idx) => renderCardHtml(s, idx, true)).join("");
-  cinema.observeAll(shelf);
-}
-
-function renderFinder() {
-  const recs = recommendStyles({
-    gear: $("#finder-gear").value,
-    aspect: $("#finder-aspect").value,
-    energy: $("#finder-energy").value,
-    goal: $("#finder-goal").value.trim()
-  });
-
-  $("#finder-results").innerHTML = recs
-    .map(
-      (r, idx) => `
-    <div class="rec-card">
-      <div class="card-title-row">
-        <span class="tape-chip">#${idx + 1} · ${r.style.id}</span>
-        <span class="card-spec-mini">${esc(r.style.creators?.primary || "")}</span>
-      </div>
-      <h3>${esc(r.style.name)}</h3>
-      <p class="muted-sm">${esc(r.reasons.join(" · "))}</p>
-      <div class="btn-row">
-        <button class="btn-paper act-copy-tpl" data-id="${r.style.id}" type="button">Copy</button>
-        <button class="btn-quiet act-make-mine" data-id="${r.style.id}" type="button">Make It Mine</button>
-        <button class="btn-quiet act-inspect" data-id="${r.style.id}" type="button">Inspect</button>
-      </div>
-    </div>`
-    )
-    .join("");
-}
-
-function updateBeatStageOnly(s) {
-  $("#dossier-timeline-bar").innerHTML = renderTimelineStrip(s.beats, state.modalBeatIdx);
-  const beat = s.beats[state.modalBeatIdx] || s.beats[0];
-  $("#dossier-beat-detail").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <strong>${esc(beat.label)}</strong>
-      <span class="timecode">${beat.pct_start}% – ${beat.pct_end}%</span>
-    </div>
-    <p>${esc(beat.goal)}</p>
-    <div class="beat-detail-grid">
-      <div class="beat-kv"><span>Camera</span>${esc(beat.camera)}</div>
-      <div class="beat-kv"><span>Cut Rule</span>${esc(beat.cut_rule)}</div>
-      <div class="beat-kv"><span>Audio Cue</span>${esc(beat.audio_cue)}</div>
-      <div class="beat-kv"><span>AI Instruction</span>${esc(beat.ai_instruction)}</div>
-    </div>`;
-}
-
-function renderDossierModal() {
-  const s = resolveAnyStyle(state.modalStyleId);
-  if (!s) return;
-
-  $("#dossier-badges").innerHTML = `
-    <span class="tape-chip">${esc(s.creators?.primary || "Custom")}</span>
-    <span class="badge">${esc(s.id)} · ${s.format.aspect} · ${s.format.fps}fps</span>
-    <span class="badge">${esc(getEraLabel(s.era))}</span>
-    <span class="badge">AI ${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</span>
-  `;
-  $("#dossier-title").textContent = s.name;
-  $("#dossier-tagline").textContent = s.tagline;
-  $("#dossier-runtime-meta").textContent = `Ideal ${formatDuration(s.format.runtime_sec.ideal)} · ${s.cut_rules.cuts_per_min} cuts/min`;
-  $("#modal-watch-yt").hidden = !s.creators?.youtube_url;
-
-  updateBeatStageOnly(s);
-
-  const isVert = s.format.aspect === "9:16";
-  $("#dossier-frame-preview").innerHTML = `<canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" id="modal-cinema-canvas"></canvas>`;
-  cinema.bindStyle($("#modal-cinema-canvas"), s);
-
-  $$(".dtab").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.dtab === state.modalTab));
-  const body = $("#dossier-tab-body");
-
-  if (state.modalTab === "breakdown") {
-    body.innerHTML = `
-      <div class="spec-grid">
-        <div class="spec-box">
-          <h4>Creator DNA (${esc(s.creators?.primary || "Custom")})</h4>
-          <p class="muted">${esc(s.creators?.why_famous || s.reference_feel)}</p>
-          <ul>${(s.creators?.signature_moves || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-        </div>
-        <div class="spec-box">
-          <h4>Cut Rhythm</h4>
-          <div class="kv-row"><span>Avg Shot Length</span><strong>${s.cut_rules.avg_shot_length_sec}s</strong></div>
-          <div class="kv-row"><span>Cuts / Min</span><strong>${s.cut_rules.cuts_per_min}</strong></div>
-          <div class="kv-row"><span>Silence Trim</span><strong>${s.cut_rules.silence_trim_ms}ms</strong></div>
-          <div class="kv-row"><span>J/L-Cut</span><strong>${s.cut_rules.j_l_cut_offset_ms}ms</strong></div>
-          <p class="muted">${esc(s.cut_rules.rhythm_note)}</p>
-        </div>
-        <div class="spec-box">
-          <h4>Audio &amp; Music Brief</h4>
-          <div class="kv-row"><span>Loudness</span><strong>${s.audio_rules.target_lufs} LUFS</strong></div>
-          <div class="kv-row"><span>Music Ducking</span><strong>${s.audio_rules.music_bed_db_under_voice <= -90 ? "No Music" : `${s.audio_rules.music_bed_db_under_voice} dB`}</strong></div>
-          <div class="kv-row"><span>BPM</span><strong>${esc(s.music_brief?.bpm_range || "N/A")}</strong></div>
-          <p class="muted">${esc(s.audio_rules.sound_notes)}</p>
-        </div>
-        <div class="spec-box">
-          <h4>Phone vs. Pro Gear</h4>
-          <p class="muted"><strong>Phone:</strong> ${esc(s.gear_matrix?.phone_setup || "")}</p>
-          <p class="muted"><strong>Pro:</strong> ${esc(s.gear_matrix?.pro_setup || "")}</p>
-          <p class="muted"><strong>Mic:</strong> ${esc(s.gear_matrix?.mic_rule || "")}</p>
-        </div>
-      </div>
-      <div class="spec-grid">
-        <div class="spec-box">
-          <h4>Plug-and-Play Hooks (First 5s)</h4>
-          ${(s.hooks || []).map((hk, i) => `<div class="hook-item"><strong>HOOK ${i + 1} · ${esc(hk.visual)}</strong><p>"${esc(hk.spoken)}"</p></div>`).join("")}
-        </div>
-        <div class="spec-box">
-          <h4>Packaging &amp; Avoid</h4>
-          <p class="muted"><strong>Title:</strong> ${esc(s.packaging?.title_formula || "")}</p>
-          <p class="muted"><strong>Thumbnail:</strong> ${esc(s.packaging?.thumbnail_formula || "")}</p>
-          <ul>${s.avoid.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        </div>
-      </div>`;
-  } else if (state.modalTab === "ai-template") {
-    const prompt = renderEditTemplatePrompt(s, { tool_target: state.modalToolTarget });
-    body.innerHTML = `
-      <div class="step-list">
-        ${s.ai_steps.map((st) => `<div class="step-row"><span class="step-num">${st.step}</span><div><strong>${esc(st.title)}</strong><span class="owner-pill">${st.owner} · ${esc(st.tool)}</span><p class="muted">${esc(st.instruction)}</p></div></div>`).join("")}
-      </div>
-      <div class="spec-box">
-        <div class="output-head">
-          <h4>Copy-Paste AI Edit Prompt</h4>
-          <div class="btn-row">
-            <select id="modal-tool-select" class="select-minimal">
-              <option value="generic" ${state.modalToolTarget === "generic" ? "selected" : ""}>Generic AI Agent</option>
-              <option value="agentic-cuts" ${state.modalToolTarget === "agentic-cuts" ? "selected" : ""}>Agentic Cuts / HyperFrames</option>
-              <option value="ffmpeg" ${state.modalToolTarget === "ffmpeg" ? "selected" : ""}>FFmpeg CLI</option>
-              <option value="descript" ${state.modalToolTarget === "descript" ? "selected" : ""}>Descript</option>
-              <option value="resolve-premiere" ${state.modalToolTarget === "resolve-premiere" ? "selected" : ""}>Resolve / Premiere</option>
-              <option value="agent-skill-md" ${state.modalToolTarget === "agent-skill-md" ? "selected" : ""}>Drop-in SKILL.md</option>
-              <option value="cmx-edl" ${state.modalToolTarget === "cmx-edl" ? "selected" : ""}>CMX 3600 .EDL</option>
-            </select>
-            <button class="btn-paper" id="modal-copy-prompt-inner" type="button">Copy</button>
-          </div>
-        </div>
-        <pre class="code-box">${esc(prompt)}</pre>
-      </div>`;
-  } else if (state.modalTab === "exports") {
-    body.innerHTML = `
-      <div class="spec-box"><div class="output-head"><h4>FFmpeg Starter (.sh)</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-sh" type="button">Copy</button><button class="btn-quiet" id="exp-dl-sh" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderFfmpegScript(s))}</pre></div>
-      <div class="spec-box"><div class="output-head"><h4>Drop-in Agent SKILL.md</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-skill" type="button">Copy</button><button class="btn-quiet" id="exp-dl-skill" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderAgentSkillMarkdown(s))}</pre></div>
-      <div class="spec-box"><div class="output-head"><h4>CMX 3600 .EDL Timeline</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-edl" type="button">Copy</button><button class="btn-quiet" id="exp-dl-edl" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderCmxEdl(s))}</pre></div>`;
-  } else if (state.modalTab === "preshoot") {
-    const savedMap = state.checks[s.id] || {};
-    body.innerHTML = `<ul class="checklist">${s.preshoot_checklist.map((item, idx) => `<li class="${savedMap[idx] ? "is-checked" : ""}"><input type="checkbox" class="chk-item" data-chk-style="${esc(s.id)}" data-chk-idx="${idx}" ${savedMap[idx] ? "checked" : ""}><span>${esc(item)}</span></li>`).join("")}</ul>`;
+  const bentoWrap = byId("lead-bento-wrap");
+  if (isUnfiltered) {
+    const featured = FEATURED_IDS.map((featId) => STYLES.find((item) => item.id === featId)).filter(Boolean);
+    byId("lead-bento").innerHTML = featured.map((item, idx) => buildStyleCardHtml(item, idx === 0)).join("");
+    bentoWrap.style.display = "block";
+    byId("catalog-grid-title").textContent = state.myCuts.length ? `All styles and ${state.myCuts.length} custom cuts` : "All 28 styles";
   } else {
-    body.innerHTML = `
-      <div class="endpoint-table">
-        <div class="ep-row"><code>GET /styles/${s.id}.json</code><span>Full JSON spec</span><a href="/styles/${s.id}.json" target="_blank" rel="noopener">Open</a></div>
-        <div class="ep-row"><code>GET /styles/${s.id}.md</code><span>Markdown dossier</span><a href="/styles/${s.id}.md" target="_blank" rel="noopener">Open</a></div>
-        <div class="ep-row"><code>GET /skills/${s.id}.md</code><span>Agent SKILL.md</span><a href="/skills/${s.id}.md" target="_blank" rel="noopener">Open</a></div>
-        <div class="ep-row"><code>GET /scripts/${s.id}.sh</code><span>FFmpeg bash script</span><a href="/scripts/${s.id}.sh" target="_blank" rel="noopener">Open</a></div>
-        <div class="ep-row"><code>GET /edl/${s.id}.edl</code><span>CMX 3600 EDL</span><a href="/edl/${s.id}.edl" target="_blank" rel="noopener">Open</a></div>
-      </div>
-      <pre class="code-box">${esc(JSON.stringify(s, null, 2))}</pre>`;
+    bentoWrap.style.display = "none";
+    byId("catalog-grid-title").textContent = matched.length ? "Matching styles" : "No matches";
   }
-}
 
-function openModal(id) {
-  const s = resolveAnyStyle(id);
-  if (!s) return;
-  state.modalStyleId = s.id;
-  state.modalBeatIdx = 0;
-  state.modalTab = "breakdown";
-  $("#dossier-modal").hidden = false;
-  history.replaceState(null, "", `#${s.id}`);
-  renderDossierModal();
-}
-
-function closeModal() {
-  $("#dossier-modal").hidden = true;
-  state.modalStyleId = null;
-  if (window.location.hash.startsWith("#V-") || window.location.hash.startsWith("#MY-")) {
-    history.replaceState(null, "", `#${state.activeView}`);
+  const grid = byId("styles-grid");
+  if (!matched.length) {
+    grid.innerHTML = `<div class="panel-box" style="grid-column:1/-1;text-align:center">
+      <h3 style="margin-bottom:8px">No styles match those filters</h3>
+      <p style="color:var(--muted);margin-bottom:16px">Clear one filter or reset everything to see all 28 creator formats.</p>
+      <button type="button" class="btn btn-primary" data-clear-chip="all">Reset filters</button>
+    </div>`;
+    return;
   }
+
+  grid.innerHTML = matched.map((styleItem) => buildStyleCardHtml(styleItem, false)).join("");
 }
 
-function renderPlanner() {
-  const style = resolveAnyStyle($("#plan-style").value) || state.styles[0];
-  if (!style) return;
-  const plan = buildScaledPlan(style, {
-    topic: $("#plan-topic").value.trim() || "My Vlog Episode",
-    target_duration_seconds: Number($("#plan-duration").value) || style.format.runtime_sec.ideal,
-    notes: $("#plan-notes").value.trim(),
-    tool_target: $("#plan-tool").value
+function renderCreatorsView() {
+  const filtered = filterCreatorsAndHistory({
+    focus: state.creatorCat,
+    era: "all",
+    query: state.query
   });
-  $("#plan-stats").innerHTML = `
-    <div><span class="muted">FRAME</span> <strong>${esc(style.format.aspect)}</strong></div>
-    <div><span class="muted">CUTS</span> <strong>~${plan.estimated_cuts}</strong></div>
-    <div><span class="muted">B-ROLL</span> <strong>~${plan.estimated_broll_clips}+</strong></div>
-    <div><span class="muted">LOUD</span> <strong>${style.audio_rules.target_lufs} LUFS</strong></div>`;
-  $("#plan-prompt-out").textContent = plan.ai_edit_prompt;
-  $("#plan-json-out").textContent = JSON.stringify(plan.scaled_spec_json, null, 2);
-  $("#plan-edl-out").textContent = plan.cmx_edl;
-  $("#plan-beats-visual").innerHTML = plan.beats
-    .map((b, i) => `<div class="plan-beat-card"><div class="plan-beat-top"><strong>${i + 1}. ${esc(b.label)}</strong><span class="timecode">${b.timecode}</span></div><p>${esc(b.goal)}</p><p class="muted-sm">Camera: ${esc(b.camera)}</p></div>`)
-    .join("");
-  renderPlanner._latest = plan;
+
+  byId("eras-grid").innerHTML = filtered.eras.map((era) => `<button type="button" class="era-card" data-jump-era="${escapeHtml(era.id)}">
+      <span class="era-years">${escapeHtml(era.years)}</span>
+      <h3>${escapeHtml(era.title)}</h3>
+      <p>${escapeHtml(era.vibe)}</p>
+      <span class="mono" style="font-size:12px;color:var(--accent);margin-top:auto">${era.mapped_style_ids.length} styles &rarr;</span>
+    </button>`).join("");
+
+  byId("creators-grid").innerHTML = filtered.creators.map((creator) => {
+    const vid = creator.featured_video || {};
+    const handles = [
+      creator.handles?.instagram ? `IG ${creator.handles.instagram}` : "",
+      creator.handles?.tiktok ? `TT ${creator.handles.tiktok}` : "",
+      creator.handles?.youtube ? `YT ${creator.handles.youtube}` : ""
+    ].filter(Boolean).join(" · ");
+
+    return `<article class="creator-card rise">
+      <div class="media-frame" style="border-radius:0;border:0;border-bottom:1px solid var(--line)" data-youtube-id="${escapeHtml(vid.youtube_id || "")}" data-thumb-url="${escapeHtml(vid.thumbnail_url || "")}" data-video-title="${escapeHtml(`${creator.name} ${vid.title || ""}`)}" data-start-sec="0">
+        ${vid.youtube_id ? renderThumbInner(vid.youtube_id, vid.thumbnail_url, `${creator.name} ${vid.title || ""}`, 0) : ""}
+      </div>
+      <div class="creator-body">
+        <div class="card-top-row">
+          <span class="entry-no">${escapeHtml(creator.category.toUpperCase())}</span>
+          <span class="card-spec">${escapeHtml(creator.style_id)}</span>
+        </div>
+        <h3>${escapeHtml(creator.name)}</h3>
+        <span class="creator-handles">${escapeHtml(handles)}</span>
+        <p style="font-size:14px;color:var(--muted)">${escapeHtml(creator.why_study)}</p>
+        <div class="card-actions" style="margin-top:auto;padding-top:8px">
+          <button type="button" class="card-btn" data-open-dossier="${escapeHtml(creator.style_id)}">Inspect ${escapeHtml(creator.style_id)}</button>
+          <button type="button" class="card-btn" data-remix-style="${escapeHtml(creator.style_id)}">Remix</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
 }
 
-function renderCompare() {
-  const a = resolveAnyStyle($("#compare-a").value) || state.styles[0];
-  const b = resolveAnyStyle($("#compare-b").value) || state.styles[1];
-  const cmp = compareStyles([a, b]);
-  $("#compare-diff-banner").textContent = cmp.key_differences.join("   ·   ");
-  $("#compare-grid").innerHTML = [a, b]
-    .map((s) => `
-    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
-      <div class="card-title-row"><span class="tape-chip">${esc(s.creators?.primary || "Custom")}</span><span class="card-spec-mini">${esc(s.id)}</span></div>
-      <h3>${esc(s.name)}</h3>
-      <div class="spec-box">
-        <div class="kv-row"><span>Frame / Runtime</span><strong>${s.format.aspect} · ${formatDuration(s.format.runtime_sec.ideal)}</strong></div>
-        <div class="kv-row"><span>ASL / Cuts/min</span><strong>${s.cut_rules.avg_shot_length_sec}s · ${s.cut_rules.cuts_per_min}</strong></div>
-        <div class="kv-row"><span>Silence Trim</span><strong>${s.cut_rules.silence_trim_ms}ms</strong></div>
-        <div class="kv-row"><span>Shot Mix</span><strong>${s.shot_recipe.a_roll_pct}/${s.shot_recipe.b_roll_pct}/${s.shot_recipe.screen_or_graphic_pct}%</strong></div>
-        <div class="kv-row"><span>Loudness</span><strong>${s.audio_rules.target_lufs} LUFS</strong></div>
-        <div class="kv-row"><span>Music Bed</span><strong>${s.audio_rules.music_bed_db_under_voice <= -90 ? "No Music" : `${s.audio_rules.music_bed_db_under_voice} dB`}</strong></div>
-        <div class="kv-row"><span>AI Score</span><strong>${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</strong></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn-paper act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy As-Is</button>
-        <button class="btn-quiet act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
-      </div>
-    </div>`)
+function populateSelects() {
+  const allItems = [...state.myCuts, ...STYLES];
+  const optionsHtml = allItems
+    .map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.id)} · ${escapeHtml(item.name)}</option>`)
     .join("");
+
+  const remixBase = byId("remix-base");
+  const prevBase = remixBase.value || "V-01";
+  remixBase.innerHTML = STYLES.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.id)} · ${escapeHtml(item.name)}</option>`).join("");
+  remixBase.value = STYLES.some((item) => item.id === prevBase) ? prevBase : "V-01";
+
+  const remixBlend = byId("remix-blend");
+  const prevBlend = remixBlend.value || "";
+  remixBlend.innerHTML = `<option value="">None (single style)</option>` +
+    STYLES.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.id)} · ${escapeHtml(item.name)}</option>`).join("");
+  remixBlend.value = prevBlend;
+
+  const planStyle = byId("plan-style");
+  const prevPlan = planStyle.value || "V-01";
+  planStyle.innerHTML = optionsHtml;
+  planStyle.value = resolveAnyStyle(prevPlan) ? prevPlan : "V-01";
+
+  const cmpSelectIds = ["cmp-select-1", "cmp-select-2", "cmp-select-3", "cmp-select-4"];
+  cmpSelectIds.forEach((selectId, idx) => {
+    const selectEl = byId(selectId);
+    const blankOpt = idx >= 2 ? `<option value="">None</option>` : "";
+    selectEl.innerHTML = blankOpt + optionsHtml;
+    const chosenId = state.compareIds[idx] || "";
+    selectEl.value = chosenId && resolveAnyStyle(chosenId) ? chosenId : (idx < 2 ? STYLES[idx].id : "");
+  });
 }
 
-const MCP_DEFAULT_ARGS = {
-  remix_vlog_style: { base_style_id: "V-01", blend_with_id: "V-25", custom_name: "Casey × Ryan Magin", music_mode: "beat-synced", output_format: "prompt" },
-  list_vlog_creators_and_history: { focus: "all" },
-  compare_vlog_styles: { style_ids: ["V-01", "V-20", "V-25"] },
-  list_vlog_styles: { creator: "Casey" },
-  get_vlog_style: { id: "V-25", format: "markdown" },
-  recommend_vlog_style: { goal: "Emma style comedy vlog", aspect: "16:9" },
-  generate_vlog_plan: { style_id: "V-04", topic: "Building Vlog Studio", target_duration_seconds: 420 },
-  get_ai_edit_template: { style_id: "V-20", topic: "Chaotic Errand Day", tool_target: "generic" },
-  get_executable_assets: { style_id: "V-14", asset: "ffmpeg-script" }
-};
+function readRemixConfig() {
+  return {
+    base_id: byId("remix-base").value || "V-01",
+    blend_with_id: byId("remix-blend").value || undefined,
+    blend_weight: Number(byId("remix-weight").value),
+    name: byId("remix-name").value.trim() || undefined,
+    aspect: byId("remix-aspect").value,
+    fps: Number(byId("remix-fps").value),
+    ideal_runtime: Number(byId("remix-runtime").value) || undefined,
+    avg_shot_length_sec: Number(byId("remix-asl").value),
+    silence_trim_ms: Number(byId("remix-silence").value),
+    target_lufs: Number(byId("remix-lufs").value),
+    music_mode: byId("remix-music").value,
+    caption_mode: byId("remix-captions").value,
+    creator_note: byId("remix-note").value.trim() || undefined
+  };
+}
 
-async function runLiveMcpPlayground() {
-  const tool = $("#mcp-play-tool").value;
-  let args;
-  try { args = JSON.parse($("#mcp-play-args").value || "{}"); } catch (err) { $("#mcp-play-out").textContent = `Invalid JSON: ${err.message}`; return; }
-  $("#mcp-play-status").textContent = "Calling POST /mcp...";
-  try {
-    const res = await fetch("/mcp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: tool, arguments: args } })
-    });
-    const data = await res.json();
-    $("#mcp-play-status").textContent = `HTTP ${res.status} · tool: ${tool}`;
-    $("#mcp-play-out").textContent = data?.result?.content?.[0]?.text || JSON.stringify(data, null, 2);
-  } catch (err) {
-    $("#mcp-play-status").textContent = "Error calling /mcp";
-    $("#mcp-play-out").textContent = err.message;
+function loadRemixDefaults(styleId) {
+  const existing = resolveAnyStyle(styleId) || STYLES[0];
+  if (existing.is_custom && existing.base_style_id) {
+    state.editingCustomId = existing.id;
+    byId("remix-base").value = existing.base_style_id;
+    byId("remix-blend").value = existing.remixed_from_blend?.id || "";
+    byId("remix-weight").value = existing.remixed_from_blend?.weight_pct ?? 50;
+    byId("remix-name").value = existing.name;
+    byId("remix-note").value = existing.custom_creator_note || "";
+  } else {
+    state.editingCustomId = null;
+    byId("remix-base").value = existing.id;
+    byId("remix-blend").value = "";
+    byId("remix-weight").value = 50;
+    byId("remix-name").value = "";
+    byId("remix-note").value = "";
+  }
+  byId("remix-aspect").value = existing.format.aspect;
+  byId("remix-fps").value = String(existing.format.fps || 30);
+  byId("remix-asl").value = String(existing.cut_rules.avg_shot_length_sec);
+  byId("remix-silence").value = String(existing.cut_rules.silence_trim_ms);
+  byId("remix-lufs").value = String(existing.audio_rules.target_lufs);
+  byId("remix-runtime").value = String(existing.format.runtime_sec.ideal);
+  byId("remix-music").value = "default";
+  byId("remix-captions").value = "default";
+  renderRemixPreview();
+}
+
+function renderRemixPreview() {
+  const cfg = readRemixConfig();
+  byId("remix-weight-label").textContent = `${cfg.blend_weight}%`;
+  byId("remix-asl-label").textContent = `${cfg.avg_shot_length_sec.toFixed(1)}s`;
+  byId("remix-silence-label").textContent = `${cfg.silence_trim_ms}ms`;
+  byId("remix-lufs-label").textContent = `${cfg.target_lufs.toFixed(1)} LUFS`;
+
+  const baseStyle = STYLES.find((item) => item.id === cfg.base_id) || STYLES[0];
+  const remixed = remixStyle(baseStyle, cfg);
+
+  byId("transform-before").innerHTML = `
+    <span class="transform-badge">ORIGINAL · ${escapeHtml(baseStyle.id)}</span>
+    <h3 style="font-size:20px">${escapeHtml(baseStyle.name)}</h3>
+    <div class="transform-stats">
+      <div class="t-stat"><span class="t-stat-k">Avg shot</span><strong class="t-stat-v">${baseStyle.cut_rules.avg_shot_length_sec}s</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Silence trim</span><strong class="t-stat-v">${baseStyle.cut_rules.silence_trim_ms}ms</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Loudness</span><strong class="t-stat-v">${baseStyle.audio_rules.target_lufs} LUFS</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Format</span><strong class="t-stat-v">${escapeHtml(baseStyle.format.aspect)} · ${baseStyle.format.fps}fps</strong></div>
+    </div>`;
+
+  byId("transform-after").innerHTML = `
+    <span class="transform-badge">YOUR REMIX</span>
+    <h3 style="font-size:20px">${escapeHtml(remixed.name)}</h3>
+    <div class="transform-stats">
+      <div class="t-stat"><span class="t-stat-k">Avg shot</span><strong class="t-stat-v">${remixed.cut_rules.avg_shot_length_sec}s</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Silence trim</span><strong class="t-stat-v">${remixed.cut_rules.silence_trim_ms}ms</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Loudness</span><strong class="t-stat-v">${remixed.audio_rules.target_lufs} LUFS</strong></div>
+      <div class="t-stat"><span class="t-stat-k">Format</span><strong class="t-stat-v">${escapeHtml(remixed.format.aspect)} · ${remixed.format.fps}fps</strong></div>
+    </div>`;
+
+  renderMyCutsShelf();
+}
+
+function renderMyCutsShelf() {
+  const shelf = byId("my-cuts-shelf");
+  if (!state.myCuts.length) {
+    shelf.innerHTML = `<p style="font-size:14px;color:var(--muted)">No saved cuts yet. Dial in your settings and press Save cut.</p>`;
+    return;
+  }
+  shelf.innerHTML = state.myCuts.map((cut) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)">
+    <div style="min-width:0">
+      <strong style="font-size:14px">${escapeHtml(cut.id)} · ${escapeHtml(cut.name)}</strong>
+      <div class="mono" style="font-size:12px;color:var(--muted)">${cut.cut_rules.avg_shot_length_sec}s ASL · ${escapeHtml(cut.format.aspect)} · ${cut.audio_rules.target_lufs} LUFS</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn btn-sm" data-edit-cut="${escapeHtml(cut.id)}">Edit</button>
+      <button type="button" class="btn btn-sm btn-danger" data-delete-cut="${escapeHtml(cut.id)}">Delete</button>
+    </div>
+  </div>`).join("");
+}
+
+function renderPlanView() {
+  const styleId = byId("plan-style").value || "V-01";
+  const selected = resolveAnyStyle(styleId) || STYLES[0];
+  const durationSec = Number(byId("plan-duration").value) || selected.format.runtime_sec.ideal;
+  const topic = byId("plan-topic").value.trim() || "Untitled Vlog";
+  const toolTarget = byId("plan-tool").value;
+  const transcriptText = byId("plan-notes").value;
+
+  const hasTranscript = transcriptText.trim().length > 0;
+  byId("jstep-2").classList.toggle("done", hasTranscript);
+  byId("jstep-3").classList.add("done");
+  byId("journey-progress-line").setAttribute("x2", hasTranscript ? "640" : "400");
+
+  const plan = buildScaledPlan(selected, {
+    topic,
+    target_duration_seconds: durationSec,
+    notes: transcriptText,
+    tool_target: toolTarget
+  });
+
+  if (hasTranscript) {
+    const cutlist = parseTranscriptToCutlist(selected, transcriptText, durationSec);
+    byId("plan-output").textContent = JSON.stringify(cutlist, null, 2);
+  } else {
+    byId("plan-output").textContent = plan.edit_template;
+  }
+
+  const dlWrap = byId("plan-downloads");
+  if (selected.is_custom) {
+    dlWrap.innerHTML = `
+      <button type="button" class="btn btn-sm" data-dl-custom="prompt">Download prompt .txt</button>
+      <button type="button" class="btn btn-sm" data-dl-custom="fcpxml">Download .fcpxml</button>
+      <button type="button" class="btn btn-sm" data-dl-custom="ass">Download .ass</button>
+      <button type="button" class="btn btn-sm" data-dl-custom="edl">Download .edl</button>
+      <button type="button" class="btn btn-sm" data-dl-custom="sh">Download .sh</button>`;
+  } else {
+    dlWrap.innerHTML = `
+      <a class="btn btn-sm" href="/fcpxml/${selected.id}.fcpxml?duration=${durationSec}" download="${selected.id}.fcpxml">FCPXML Markers</a>
+      <a class="btn btn-sm" href="/captions/${selected.id}.ass?duration=${durationSec}" download="${selected.id}.ass">.ASS Captions</a>
+      <a class="btn btn-sm" href="/edl/${selected.id}.edl?duration=${durationSec}" download="${selected.id}.edl">CMX 3600 EDL</a>
+      <a class="btn btn-sm" href="/scripts/${selected.id}.sh" download="${selected.id}.sh">FFmpeg .sh</a>
+      <a class="btn btn-sm" href="/skills/${selected.id}.md" download="${selected.id}-SKILL.md">SKILL.md</a>`;
   }
 }
 
-function populateStyleSelects() {
-  const optionsHtml = allStylesCombined()
-    .map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.name)} (${esc(s.creators?.primary || "Custom")})</option>`)
+function downloadLocalFile(filename, content, mimeType = "text/plain") {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderCompareView() {
+  const selectedIds = ["cmp-select-1", "cmp-select-2", "cmp-select-3", "cmp-select-4"]
+    .map((id) => byId(id).value)
+    .filter(Boolean);
+  const chosenStyles = selectedIds.map((itemId) => resolveAnyStyle(itemId)).filter(Boolean);
+  if (chosenStyles.length < 2) {
+    byId("compare-grid").innerHTML = `<p style="color:var(--muted)">Pick at least 2 styles above to compare.</p>`;
+    return;
+  }
+  const summary = compareStyles(chosenStyles);
+  byId("compare-grid").innerHTML = summary.styles.map((col) => {
+    const swatches = col.color_palette.map((sw) => `<span class="swatch-dot" style="background:${escapeHtml(sw.hex)}" title="${escapeHtml(sw.hex)}"></span>`).join("");
+    const isFastest = col.id === summary.fastest_cut;
+    const isBestAi = col.id === summary.easiest_ai;
+    return `<div class="compare-col">
+      <div>
+        <span class="entry-no">${escapeHtml(col.id)}${isFastest ? " · Fastest" : ""}${isBestAi ? " · Top AI" : ""}</span>
+        <h3 style="margin-top:4px">${escapeHtml(col.name)}</h3>
+        <p style="font-size:14px;color:var(--muted)">${escapeHtml(col.creator)}</p>
+      </div>
+      <div class="mix-bar" title="A-roll ${col.a_roll_pct}% / B-roll ${col.b_roll_pct}% / Graphics ${col.screen_or_graphic_pct}%">
+        <span class="mix-a" style="width:${col.a_roll_pct}%"></span>
+        <span class="mix-b" style="width:${col.b_roll_pct}%"></span>
+        <span class="mix-g" style="width:${col.screen_or_graphic_pct}%"></span>
+      </div>
+      <div class="cmp-row"><span>Aspect</span><strong>${escapeHtml(col.aspect)}</strong></div>
+      <div class="cmp-row"><span>Ideal length</span><strong>${escapeHtml(col.ideal_duration)}</strong></div>
+      <div class="cmp-row"><span>Avg shot</span><strong>${col.avg_shot_length_sec}s</strong></div>
+      <div class="cmp-row"><span>Cuts/min</span><strong>${col.cuts_per_min}</strong></div>
+      <div class="cmp-row"><span>Silence trim</span><strong>${col.silence_trim_ms}ms</strong></div>
+      <div class="cmp-row"><span>Loudness</span><strong>${col.target_lufs} LUFS</strong></div>
+      <div class="cmp-row"><span>AI score</span><strong>${col.ai_score}/10</strong></div>
+      <div class="swatch-dots" style="margin-top:4px">${swatches}</div>
+      <button type="button" class="btn btn-sm" style="margin-top:8px" data-open-dossier="${escapeHtml(col.id)}">Inspect</button>
+    </div>`;
+  }).join("");
+}
+
+function renderMcpView() {
+  const toolNames = [
+    ["list_vlog_styles", "Filter 28 styles by family, platform, pacing, creator, or keyword"],
+    ["get_vlog_style", "Fetch complete style spec, verified YouTube video, color hexes, and LUT"],
+    ["recommend_vlog_style", "Rank top 5 styles from goal, duration, aspect, and gear"],
+    ["get_edit_template", "Return copyable prompt tailored to CapCut, Palmier, Resolve, or FFmpeg"],
+    ["generate_vlog_plan", "Scale beats and shoot checklist to any target runtime"],
+    ["remix_vlog_style", "Blend two styles with custom weight (0 to 100%)"],
+    ["compare_vlog_styles", "Side-by-side metrics for 2 to 5 styles"],
+    ["list_creators_and_history", "Browse 6 eras and 28 verified YouTube and Reels creators"],
+    ["export_vlog_asset", "Export markdown, SKILL.md, FCPXML, .ass, EDL, or synced FFmpeg .sh"],
+    ["parse_transcript_to_cutlist", "Parse SRT, VTT, or plain lines into beat-mapped cut intervals"],
+    ["export_nle_package", "Generate ready-to-import NLE marker and caption packages"],
+    ["audit_edit_against_style", "QC-grade actual ASL, LUFS, duration, and captions against spec"]
+  ];
+  byId("mcp-tools-list").innerHTML = toolNames
+    .map(([toolName, desc]) => `<li><code style="color:var(--accent)">${toolName}</code>: ${desc}</li>`)
     .join("");
-  const builtInHtml = state.styles
-    .map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.name)} (${esc(s.creators?.primary || "")})</option>`)
+}
+
+function stopMetronome() {
+  if (state.metronomeTimer) {
+    clearInterval(state.metronomeTimer);
+    state.metronomeTimer = null;
+  }
+  const btn = byId("metronome-btn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = "Hear the pace";
+  }
+}
+
+function toggleMetronome(aslSec) {
+  if (state.metronomeTimer) {
+    stopMetronome();
+    return;
+  }
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    showToast("Web Audio unavailable in this browser");
+    return;
+  }
+  if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+  const intervalMs = Math.max(400, Math.round(aslSec * 1000));
+  const playTick = () => {
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.08, state.audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + 0.06);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start();
+    osc.stop(state.audioCtx.currentTime + 0.07);
+  };
+  playTick();
+  state.metronomeTimer = setInterval(playTick, intervalMs);
+  const btn = byId("metronome-btn");
+  btn.setAttribute("aria-pressed", "true");
+  btn.textContent = `Stop (${aslSec}s)`;
+}
+
+function animateCount(element, targetVal, decimals = 0, suffix = "") {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) {
+    element.textContent = `${targetVal.toFixed(decimals)}${suffix}`;
+    return;
+  }
+  const startMs = performance.now();
+  const durationMs = 650;
+  const tick = (now) => {
+    const progress = Math.min(1, (now - startMs) / durationMs);
+    const eased = 1 - Math.pow(2, -10 * progress);
+    element.textContent = `${(targetVal * eased).toFixed(decimals)}${suffix}`;
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function openDossier(styleId) {
+  const styleItem = resolveAnyStyle(styleId);
+  if (!styleItem) return;
+  state.activeStyleId = styleItem.id;
+  state.activeDtab = "beats";
+  state.useAltVideo = false;
+  state.lastFocusedBeforeModal = document.activeElement;
+
+  const dialog = byId("dossier-modal");
+  byId("dossier-id").textContent = styleItem.id.startsWith("MY-") ? `${styleItem.id} · Custom cut` : `No. ${styleItem.id.slice(2)} · ${getFamilyName(styleItem.family)}`;
+  byId("dossier-title").textContent = styleItem.name;
+
+  const refVideo = styleItem.reference_video || {};
+  const player = byId("theater-player");
+  player.classList.toggle("vertical-mode", styleItem.format.aspect === "9:16");
+  player.innerHTML = `<img id="theater-thumb" src="${escapeHtml(refVideo.thumbnail_url || "")}" alt="${escapeHtml(refVideo.title || styleItem.name)}" />
+    <div class="safe-zone-overlay" id="safe-zone-overlay" aria-hidden="true">
+      <div class="sz-top">TOP 12% UI ZONE</div>
+      <div class="sz-right"></div>
+      <div class="sz-bottom">BOTTOM 26% CAPTIONS / UI</div>
+    </div>`;
+
+  byId("safe-zone-btn").setAttribute("aria-pressed", "false");
+  byId("theater-yt-link").href = refVideo.url || styleItem.creators?.youtube_url || "#";
+  byId("theater-alt-btn").hidden = !styleItem.secondary_video;
+  byId("dossier-study-note").textContent = refVideo.study_note || styleItem.tagline;
+
+  byId("dossier-swatches").innerHTML = (styleItem.color_palette || [])
+    .map((sw) => `<button type="button" class="swatch-btn" data-copy-hex="${escapeHtml(sw.hex)}">
+      <span class="swatch-chip" style="background:${escapeHtml(sw.hex)}"></span>
+      <span><strong>${escapeHtml(sw.name)}</strong><br/><span class="mono" style="font-size:12px;color:var(--muted)">${escapeHtml(sw.hex)}</span></span>
+    </button>`)
     .join("");
 
-  for (const id of ["#plan-style", "#compare-a", "#compare-b"]) {
-    const prev = $(id).value;
-    $(id).innerHTML = optionsHtml;
-    if (prev && resolveAnyStyle(prev)) $(id).value = prev;
+  const reelList = styleItem.reel_creators || [];
+  byId("dossier-reels-wrap").innerHTML = reelList.length
+    ? `<span class="panel-label" style="margin-left:0">Real creators to study</span><div class="chip-row">${reelList.map((rc) => `<span class="chip">${escapeHtml(rc.name)} ${escapeHtml(rc.handle)}</span>`).join("")}</div>`
+    : "";
+
+  byId("dossier-metrics").innerHTML = `
+    <div class="metric-tile"><span>Avg shot</span><strong id="m-asl"></strong></div>
+    <div class="metric-tile"><span>Cuts/min</span><strong id="m-cpm"></strong></div>
+    <div class="metric-tile"><span>Loudness</span><strong id="m-lufs"></strong></div>
+    <div class="metric-tile"><span>AI score</span><strong id="m-ai"></strong></div>`;
+  animateCount(byId("m-asl"), styleItem.cut_rules.avg_shot_length_sec, 1, "s");
+  animateCount(byId("m-cpm"), styleItem.cut_rules.cuts_per_min, 0, "");
+  animateCount(byId("m-lufs"), styleItem.audio_rules.target_lufs, 1, "");
+  animateCount(byId("m-ai"), styleItem.ai_editability.score, 0, "/10");
+
+  renderDossierTab(styleItem);
+  document.documentElement.dataset.preview = "open";
+  dialog.showModal();
+  byId("modal-close-btn").focus();
+}
+
+function closeDossier() {
+  stopMetronome();
+  const dialog = byId("dossier-modal");
+  if (dialog.open) dialog.close();
+  delete document.documentElement.dataset.preview;
+  byId("theater-player").innerHTML = "";
+  if (state.lastFocusedBeforeModal && typeof state.lastFocusedBeforeModal.focus === "function") {
+    state.lastFocusedBeforeModal.focus();
   }
-  $("#remix-base").innerHTML = builtInHtml;
-  $("#remix-blend").innerHTML = `<option value="">None (Keep Pure)</option>${builtInHtml}`;
-  if (!$("#plan-style").value) $("#plan-style").value = "V-04";
-  if (!$("#compare-a").value) $("#compare-a").value = state.compareIds[0];
-  if (!$("#compare-b").value) $("#compare-b").value = state.compareIds[1];
+}
+
+function renderDossierTab(styleItem) {
+  const tabs = document.querySelectorAll(".dtab[data-dtab]");
+  for (const tabBtn of tabs) {
+    tabBtn.setAttribute("aria-selected", String(tabBtn.dataset.dtab === state.activeDtab));
+  }
+  const container = byId("dossier-tab-content");
+
+  if (state.activeDtab === "beats") {
+    container.innerHTML = `<ol style="margin:0;padding-left:20px;display:grid;gap:12px">${styleItem.beats.map((beat) => `<li>
+      <strong>${escapeHtml(beat.label)}</strong> <span class="mono" style="color:var(--accent);font-size:12px">${beat.pct_start}% to ${beat.pct_end}%</span>
+      <p style="font-size:14px;color:var(--muted);margin-top:4px">${escapeHtml(beat.goal)} Cut: ${escapeHtml(beat.cut_rule)}</p>
+    </li>`).join("")}</ol>`;
+  } else if (state.activeDtab === "recipe") {
+    const lut = styleItem.lut_recipe || {};
+    const searchQuery = encodeURIComponent((styleItem.music_brief?.search_keywords || [])[0] || "cinematic vlog");
+    container.innerHTML = `<div style="display:grid;gap:16px;font-size:14px">
+      <div class="panel-box" style="padding:16px">
+        <h4 style="margin-bottom:8px">Gear and camera</h4>
+        <p style="color:var(--muted)">Phone: ${escapeHtml(styleItem.gear_matrix.phone_setup)}</p>
+        <p style="color:var(--muted);margin-top:4px">Pro: ${escapeHtml(styleItem.gear_matrix.pro_setup)}</p>
+        <p style="color:var(--muted);margin-top:4px">Lens feel: ${escapeHtml(styleItem.shot_recipe.lens_feel || "Wide handheld")}</p>
+        <p style="color:var(--muted);margin-top:4px">Shutter: ${escapeHtml(styleItem.gear_matrix.shutter_rule || "180 degree rule")}</p>
+        <p style="color:var(--muted);margin-top:4px">Lighting: ${escapeHtml(styleItem.gear_matrix.lighting_rule || "Natural daylight")}</p>
+      </div>
+      <div class="panel-box" style="padding:16px">
+        <h4 style="margin-bottom:8px">Color LUT recipe</h4>
+        <p class="mono" style="color:var(--accent)">${escapeHtml(lut.reference_lut || "")}</p>
+        <p style="color:var(--muted);margin-top:4px">Profile ${escapeHtml(lut.camera_profile || "")} · Temp ${escapeHtml(lut.temp_shift || "0K")} · Contrast ${escapeHtml(lut.contrast || "0")} · Grain ${lut.grain_pct ?? 0}%</p>
+      </div>
+      <div class="panel-box" style="padding:16px">
+        <h4 style="margin-bottom:8px">Music and SFX</h4>
+        <p style="color:var(--muted)">BPM ${escapeHtml(styleItem.music_brief.bpm_range)} · ${escapeHtml((styleItem.music_brief.genres || []).join(", "))}</p>
+        <p style="color:var(--muted);margin-top:4px">${escapeHtml(styleItem.audio_rules.sound_notes)}</p>
+        <div class="chip-row" style="margin-top:12px">
+          <a class="btn btn-sm" href="https://www.epidemicsound.com/music/search/?term=${searchQuery}" target="_blank" rel="noopener">Epidemic Sound</a>
+          <a class="btn btn-sm" href="https://artlist.io/royalty-free-music/search?terms=${searchQuery}" target="_blank" rel="noopener">Artlist</a>
+        </div>
+      </div>
+      <div class="panel-box" style="padding:16px">
+        <h4 style="margin-bottom:8px">AI vs human edit split</h4>
+        <p style="color:var(--muted)">AI handles: ${escapeHtml((styleItem.ai_editability.ai_handles || []).join("; "))}</p>
+        <p style="color:var(--muted);margin-top:4px">Human handles: ${escapeHtml((styleItem.ai_editability.human_handles || []).join("; "))}</p>
+      </div>
+    </div>`;
+  } else if (state.activeDtab === "prompt") {
+    const promptText = renderEditTemplatePrompt(styleItem);
+    container.innerHTML = `<button type="button" class="btn btn-sm btn-primary" id="copy-modal-prompt-btn" style="margin-bottom:12px">Copy AI edit prompt</button>
+      <pre class="code-block">${escapeHtml(promptText)}</pre>`;
+    byId("copy-modal-prompt-btn").addEventListener("click", (evt) => copyText(promptText, "AI edit prompt", evt.currentTarget));
+  } else if (state.activeDtab === "exports") {
+    const localNote = styleItem.nle_workflow?.capcut || "";
+    const linksHtml = styleItem.is_custom
+      ? `<p style="font-size:14px;color:var(--muted);margin-bottom:12px">Custom cut generated locally in browser.</p>
+         <div class="chip-row">
+           <button type="button" class="btn btn-sm" data-modal-dl="fcpxml">FCPXML</button>
+           <button type="button" class="btn btn-sm" data-modal-dl="ass">.ASS Captions</button>
+           <button type="button" class="btn btn-sm" data-modal-dl="edl">EDL</button>
+           <button type="button" class="btn btn-sm" data-modal-dl="sh">FFmpeg .sh</button>
+         </div>`
+      : `<div class="chip-row" style="margin-bottom:16px">
+           <a class="btn btn-sm" href="/styles/${styleItem.id}">Web page</a>
+           <a class="btn btn-sm" href="/fcpxml/${styleItem.id}.fcpxml" download="${styleItem.id}.fcpxml">FCPXML</a>
+           <a class="btn btn-sm" href="/captions/${styleItem.id}.ass" download="${styleItem.id}.ass">.ASS Captions</a>
+           <a class="btn btn-sm" href="/edl/${styleItem.id}.edl" download="${styleItem.id}.edl">CMX EDL</a>
+           <a class="btn btn-sm" href="/scripts/${styleItem.id}.sh" download="${styleItem.id}.sh">FFmpeg .sh</a>
+           <a class="btn btn-sm" href="/skills/${styleItem.id}.md" download="${styleItem.id}-SKILL.md">SKILL.md</a>
+           <a class="btn btn-sm" href="/styles/${styleItem.id}.json" target="_blank" rel="noopener">Raw JSON</a>
+         </div>`;
+    container.innerHTML = `${linksHtml}<pre class="code-block">${escapeHtml(renderCapcutPalmierGuide(styleItem))}\n\nCapCut tip: ${escapeHtml(localNote)}</pre>`;
+  } else if (state.activeDtab === "shoot") {
+    container.innerHTML = `<h4 style="margin-bottom:8px">Pre-shoot checklist</h4>
+      <ul style="margin:0 0 16px;padding-left:20px;display:grid;gap:8px;font-size:14px">${styleItem.preshoot_checklist.map((item) => `<li><label style="display:flex;gap:8px;align-items:start"><input type="checkbox" style="margin-top:4px;accent-color:var(--accent)" /><span>${escapeHtml(item)}</span></label></li>`).join("")}</ul>
+      <h4 style="margin-bottom:8px">Avoid</h4>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--muted)">${styleItem.avoid.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+  }
 }
 
 function switchView(viewName) {
-  state.activeView = viewName;
-  $$(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.view === viewName));
-  $$(".view").forEach((v) => { v.hidden = v.id !== `view-${viewName}`; });
-  if (viewName === "library") renderGrid();
-  if (viewName === "creators") renderCreatorsAndHistory();
-  if (viewName === "remix") renderRemixStudio();
-  if (viewName === "planner") { populateStyleSelects(); renderPlanner(); }
-  if (viewName === "compare") { populateStyleSelects(); renderCompare(); }
+  state.view = viewName;
+  const shell = byId("app-shell");
+  const showPanel = viewName === "wall" || viewName === "creators";
+  shell.classList.toggle("panel-hidden", !showPanel);
+
+  for (const section of document.querySelectorAll(".view-section")) {
+    section.classList.toggle("active", section.id === `view-${viewName}`);
+  }
+  for (const railBtn of document.querySelectorAll(".rail-link[data-view]")) {
+    railBtn.setAttribute("aria-current", railBtn.dataset.view === viewName ? "page" : "false");
+  }
+
+  if (viewName === "wall") renderWall();
+  if (viewName === "creators") renderCreatorsView();
+  if (viewName === "remix") renderRemixPreview();
+  if (viewName === "plan") renderPlanView();
+  if (viewName === "compare") renderCompareView();
+  if (viewName === "mcp") renderMcpView();
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function initSelectsOnce() {
-  const famSel = $("#filter-family");
-  for (const f of state.families) {
-    const opt = document.createElement("option");
-    opt.value = f.id; opt.textContent = f.name; famSel.appendChild(opt);
+function clearFilter(chipKey) {
+  if (chipKey === "all") {
+    state.family = "all";
+    state.platform = "all";
+    state.aspect = "all";
+    state.pacing = "all";
+    state.era = "all";
+    state.favOnly = false;
+    state.myOnly = false;
+    state.query = "";
+    byId("search-input").value = "";
+    for (const aspectBtn of document.querySelectorAll("[data-aspect-btn]")) {
+      aspectBtn.setAttribute("aria-pressed", String(aspectBtn.dataset.aspectBtn === "all"));
+    }
+  } else if (chipKey === "favOnly") state.favOnly = false;
+  else if (chipKey === "myOnly") state.myOnly = false;
+  else if (chipKey === "query") {
+    state.query = "";
+    byId("search-input").value = "";
+  } else if (chipKey in state) {
+    state[chipKey] = "all";
   }
-  const eraSel = $("#filter-era");
-  for (const e of state.eras) {
-    const opt = document.createElement("option");
-    opt.value = e.id; opt.textContent = `${e.years} · ${e.title}`; eraSel.appendChild(opt);
-  }
-  populateStyleSelects();
-  $("#mcp-config-box").textContent = JSON.stringify({ mcpServers: { "vlog-library": { url: `${SITE_ORIGIN}/mcp` } } }, null, 2);
-  $("#mcp-play-args").value = JSON.stringify(MCP_DEFAULT_ARGS.remix_vlog_style, null, 2);
-  loadRemixDefaults("V-01");
+  renderWall();
 }
 
-function toggleWallPlayback() {
-  state.wallPlaying = !state.wallPlaying;
-  cinema.setPlaying(state.wallPlaying);
-  $("#wall-toggle-btn").textContent = state.wallPlaying ? "❚❚ Pause" : "▶ Play All";
-  $("#sim-toggle-btn").textContent = state.wallPlaying ? "❚❚ Pause" : "▶ Play";
-  if (state.activeView === "library") {
-    $("#results-label").textContent = `${getFilteredLibraryList().length} of ${state.styles.length + state.myStyles.length} reels · ${state.wallPlaying ? "screening live" : "paused"}`;
-  }
-}
+function initEventListeners() {
+  document.addEventListener("click", (evt) => {
+    const target = evt.target;
 
-function wireEvents() {
-  $$(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
-  $("#brand-home").addEventListener("click", (e) => { e.preventDefault(); switchView("library"); });
-  $("#open-remix-hero-btn").addEventListener("click", () => switchView("remix"));
-
-  $("#wall-toggle-btn").addEventListener("click", toggleWallPlayback);
-  $("#sim-toggle-btn").addEventListener("click", toggleWallPlayback);
-
-  const toggleSpeed = () => {
-    state.wallSpeed = state.wallSpeed === 1 ? 2 : 1;
-    cinema.setSpeed(state.wallSpeed);
-    $("#wall-speed-btn").textContent = `${state.wallSpeed}x`;
-    $("#sim-speed-btn").textContent = `${state.wallSpeed}x`;
-  };
-  $("#wall-speed-btn").addEventListener("click", toggleSpeed);
-  $("#sim-speed-btn").addEventListener("click", toggleSpeed);
-
-  $("#open-finder-btn").addEventListener("click", () => {
-    $("#finder-panel").hidden = !$("#finder-panel").hidden;
-    if (!$("#finder-panel").hidden) renderFinder();
-  });
-  $("#close-finder-btn").addEventListener("click", () => { $("#finder-panel").hidden = true; });
-  for (const id of ["#finder-gear", "#finder-aspect", "#finder-energy", "#finder-goal"]) {
-    $(id).addEventListener("input", renderFinder);
-    $(id).addEventListener("change", renderFinder);
-  }
-
-  $("#copy-mcp-url-btn").addEventListener("click", () => copyText(`${SITE_ORIGIN}/mcp`, "Copied MCP URL"));
-  $("#mcp-copy-endpoint").addEventListener("click", () => copyText(`${SITE_ORIGIN}/mcp`, "Copied MCP URL"));
-  $("#mcp-copy-cli").addEventListener("click", () => copyText($("#mcp-cli-cmd").textContent, "Copied Claude CLI"));
-  $("#mcp-copy-config").addEventListener("click", () => copyText($("#mcp-config-box").textContent, "Copied MCP Config"));
-  $("#mcp-play-tool").addEventListener("change", (e) => {
-    $("#mcp-play-args").value = JSON.stringify(MCP_DEFAULT_ARGS[e.target.value] || {}, null, 2);
-  });
-  $("#mcp-run-btn").addEventListener("click", runLiveMcpPlayground);
-
-  $("#search-input").addEventListener("input", (e) => { state.filters.query = e.target.value; renderGrid(); });
-  $("#filter-family").addEventListener("change", (e) => { state.filters.family = e.target.value; renderGrid(); });
-  $("#filter-era").addEventListener("change", (e) => { state.filters.era = e.target.value; renderGrid(); });
-  $("#filter-fav-btn").addEventListener("click", () => { state.filters.favOnly = !state.filters.favOnly; $("#filter-fav-btn").classList.toggle("is-active", state.filters.favOnly); renderGrid(); });
-  $("#filter-my-btn").addEventListener("click", () => { state.filters.myOnly = !state.filters.myOnly; $("#filter-my-btn").classList.toggle("is-active", state.filters.myOnly); renderGrid(); });
-  $$("[data-aspect]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-aspect]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.filters.aspect = btn.dataset.aspect; renderGrid(); }));
-  $$("[data-pacing]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-pacing]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.filters.pacing = btn.dataset.pacing; renderGrid(); }));
-
-  $("#era-reset-btn").addEventListener("click", () => { state.creatorFilter.era = "all"; renderCreatorsAndHistory(); });
-  $$("[data-cfocus]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-cfocus]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.creatorFilter.focus = btn.dataset.cfocus; renderCreatorsAndHistory(); }));
-
-  $("#remix-base").addEventListener("change", () => loadRemixDefaults($("#remix-base").value));
-  for (const id of ["#remix-blend", "#remix-name", "#remix-aspect", "#remix-asl", "#remix-sil", "#remix-aroll", "#remix-broll", "#remix-gfx", "#remix-music", "#remix-lufs", "#remix-caption", "#remix-notes"]) {
-    $(id).addEventListener("input", renderRemixStudio);
-    $(id).addEventListener("change", renderRemixStudio);
-  }
-  $("#remix-reset-btn").addEventListener("click", () => loadRemixDefaults($("#remix-base").value));
-  $("#remix-save-btn").addEventListener("click", () => {
-    const cur = renderRemixStudio._current;
-    if (!cur) return;
-    const savedObj = JSON.parse(JSON.stringify(cur.style));
-    savedObj.id = `MY-${String(state.myStyles.length + 1).padStart(2, "0")}`;
-    state.myStyles.unshift(savedObj);
-    saveJson(MY_STYLES_KEY, state.myStyles);
-    populateStyleSelects();
-    renderMyStylesShelf();
-    toast(`Saved ${savedObj.id} · ${savedObj.name}`);
-  });
-  $("#remix-copy-prompt").addEventListener("click", () => renderRemixStudio._current && copyText(renderRemixStudio._current.ai_edit_prompt, "Copied custom prompt"));
-  $("#remix-copy-skill").addEventListener("click", () => renderRemixStudio._current && copyText(renderRemixStudio._current.agent_skill_md, "Copied custom SKILL.md"));
-  $("#remix-dl-sh").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.sh`, renderRemixStudio._current.ffmpeg_script));
-  $("#remix-dl-edl").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.edl`, renderRemixStudio._current.cmx_edl));
-  $("#remix-dl-json").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.json`, JSON.stringify(renderRemixStudio._current.style, null, 2), "application/json"));
-
-  document.addEventListener("click", (e) => {
-    const eraCard = e.target.closest("[data-era-pick]");
-    if (eraCard) { state.creatorFilter.era = state.creatorFilter.era === eraCard.dataset.eraPick ? "all" : eraCard.dataset.eraPick; renderCreatorsAndHistory(); return; }
-    const favBtn = e.target.closest("[data-fav-id]");
-    if (favBtn) {
-      e.stopPropagation();
-      const id = favBtn.dataset.favId;
-      if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
-      saveJson(FAV_KEY, Array.from(state.favorites));
-      renderGrid();
+    const inlinePlay = target.closest("[data-inline-play]");
+    if (inlinePlay) {
+      const frame = inlinePlay.closest(".media-frame");
+      if (frame) playInsideFrame(frame, inlinePlay.dataset.inlinePlay, inlinePlay.dataset.startSec);
       return;
     }
-    const delCustom = e.target.closest(".act-del-custom");
-    if (delCustom) {
-      state.myStyles = state.myStyles.filter((s) => s.id !== delCustom.dataset.id);
-      saveJson(MY_STYLES_KEY, state.myStyles);
-      populateStyleSelects();
-      renderGrid();
-      renderMyStylesShelf();
-      toast(`Deleted ${delCustom.dataset.id}`);
+
+    const viewBtn = target.closest("[data-view]");
+    if (viewBtn) {
+      switchView(viewBtn.dataset.view);
       return;
     }
-    const copyTpl = e.target.closest(".act-copy-tpl");
-    if (copyTpl) { const s = resolveAnyStyle(copyTpl.dataset.id); if (s) copyText(renderEditTemplatePrompt(s), `Copied ${s.id} prompt`); return; }
-    const makeMine = e.target.closest(".act-make-mine");
-    if (makeMine) {
-      const target = resolveAnyStyle(makeMine.dataset.id);
-      closeModal();
+
+    const viewLink = target.closest("[data-view-link]");
+    if (viewLink) {
+      evt.preventDefault();
+      switchView(viewLink.dataset.viewLink);
+      return;
+    }
+
+    const aspectBtn = target.closest("[data-aspect-btn]");
+    if (aspectBtn) {
+      state.aspect = aspectBtn.dataset.aspectBtn;
+      for (const btn of document.querySelectorAll("[data-aspect-btn]")) {
+        btn.setAttribute("aria-pressed", String(btn === aspectBtn));
+      }
+      renderWall();
+      return;
+    }
+
+    const famBtn = target.closest("[data-family-filter]");
+    if (famBtn) {
+      state.family = famBtn.dataset.familyFilter;
+      state.myOnly = false;
+      state.favOnly = false;
+      if (state.view !== "wall") switchView("wall");
+      else renderWall();
+      return;
+    }
+
+    const platBtn = target.closest("[data-platform-filter]");
+    if (platBtn) {
+      state.platform = platBtn.dataset.platformFilter;
+      if (state.view !== "wall") switchView("wall");
+      else renderWall();
+      return;
+    }
+
+    const paceBtn = target.closest("[data-pacing-filter]");
+    if (paceBtn) {
+      state.pacing = paceBtn.dataset.pacingFilter;
+      if (state.view !== "wall") switchView("wall");
+      else renderWall();
+      return;
+    }
+
+    const chipClear = target.closest("[data-clear-chip]");
+    if (chipClear) {
+      clearFilter(chipClear.dataset.clearChip);
+      return;
+    }
+
+    const openBtn = target.closest("[data-open-dossier]");
+    if (openBtn) {
+      openDossier(openBtn.dataset.openDossier);
+      return;
+    }
+
+    const remixBtn = target.closest("[data-remix-style]");
+    if (remixBtn) {
+      loadRemixDefaults(remixBtn.dataset.remixStyle);
       switchView("remix");
-      if (target) loadRemixDefaults((target.remixed_from?.[0] || target.id).startsWith("MY-") ? "V-01" : (target.remixed_from?.[0] || target.id));
       return;
     }
-    const inspectBtn = e.target.closest(".act-inspect");
-    if (inspectBtn) { openModal(inspectBtn.dataset.id); return; }
-    const beatSeg = e.target.closest("[data-beat-idx]");
-    if (beatSeg) { state.modalBeatIdx = Number(beatSeg.dataset.beatIdx) || 0; const s = resolveAnyStyle(state.modalStyleId); if (s) updateBeatStageOnly(s); return; }
-    const dtab = e.target.closest(".dtab");
-    if (dtab) { state.modalTab = dtab.dataset.dtab; renderDossierModal(); return; }
 
-    const s = resolveAnyStyle(state.modalStyleId);
-    if (s) {
-      if (e.target.id === "modal-copy-prompt-inner") copyText(renderEditTemplatePrompt(s, { tool_target: state.modalToolTarget }), `Copied ${s.id} prompt`);
-      if (e.target.id === "exp-copy-sh") copyText(renderFfmpegScript(s), `Copied ${s.id}.sh`);
-      if (e.target.id === "exp-dl-sh") downloadText(`${s.id.toLowerCase()}.sh`, renderFfmpegScript(s));
-      if (e.target.id === "exp-copy-skill") copyText(renderAgentSkillMarkdown(s), `Copied ${s.id} SKILL.md`);
-      if (e.target.id === "exp-dl-skill") downloadText(`${s.id.toLowerCase()}-skill.md`, renderAgentSkillMarkdown(s), "text/markdown");
-      if (e.target.id === "exp-copy-edl") copyText(renderCmxEdl(s), `Copied ${s.id}.edl`);
-      if (e.target.id === "exp-dl-edl") downloadText(`${s.id.toLowerCase()}.edl`, renderCmxEdl(s));
+    const favBtn = target.closest("[data-fav-toggle]");
+    if (favBtn) {
+      const styleId = favBtn.dataset.favToggle;
+      if (state.favs.includes(styleId)) {
+        state.favs = state.favs.filter((item) => item !== styleId);
+      } else {
+        state.favs.push(styleId);
+      }
+      saveJson(STORAGE_FAVS, state.favs);
+      renderWall();
+      return;
+    }
+
+    const eraCard = target.closest("[data-jump-era]");
+    if (eraCard) {
+      state.era = eraCard.dataset.jumpEra;
+      switchView("wall");
+      return;
+    }
+
+    const catTab = target.closest("[data-creator-cat]");
+    if (catTab) {
+      state.creatorCat = catTab.dataset.creatorCat;
+      for (const tabBtn of document.querySelectorAll("[data-creator-cat]")) {
+        tabBtn.setAttribute("aria-selected", String(tabBtn === catTab));
+      }
+      renderCreatorsView();
+      return;
+    }
+
+    const dtabBtn = target.closest(".dtab[data-dtab]");
+    if (dtabBtn && state.activeStyleId) {
+      state.activeDtab = dtabBtn.dataset.dtab;
+      const active = resolveAnyStyle(state.activeStyleId);
+      if (active) renderDossierTab(active);
+      return;
+    }
+
+    const hexBtn = target.closest("[data-copy-hex]");
+    if (hexBtn) {
+      copyText(hexBtn.dataset.copyHex, hexBtn.dataset.copyHex, hexBtn);
+      return;
+    }
+
+    const editCutBtn = target.closest("[data-edit-cut]");
+    if (editCutBtn) {
+      loadRemixDefaults(editCutBtn.dataset.editCut);
+      showToast(`Editing ${editCutBtn.dataset.editCut}`);
+      return;
+    }
+
+    const delCutBtn = target.closest("[data-delete-cut]");
+    if (delCutBtn) {
+      const cutId = delCutBtn.dataset.deleteCut;
+      state.myCuts = state.myCuts.filter((cut) => cut.id !== cutId);
+      state.favs = state.favs.filter((item) => item !== cutId);
+      state.compareIds = state.compareIds.filter((item) => item !== cutId);
+      saveJson(STORAGE_MY_CUTS, state.myCuts);
+      saveJson(STORAGE_FAVS, state.favs);
+      populateSelects();
+      renderRemixPreview();
+      renderFilterSidebar();
+      showToast(`Deleted ${cutId}`);
+      return;
+    }
+
+    const customDlBtn = target.closest("[data-dl-custom], [data-modal-dl]");
+    if (customDlBtn) {
+      const format = customDlBtn.dataset.dlCustom || customDlBtn.dataset.modalDl;
+      const selected = customDlBtn.dataset.modalDl
+        ? resolveAnyStyle(state.activeStyleId)
+        : resolveAnyStyle(byId("plan-style").value);
+      if (!selected) return;
+      if (format === "prompt") downloadLocalFile(`${selected.id}-prompt.txt`, renderEditTemplatePrompt(selected));
+      if (format === "fcpxml") downloadLocalFile(`${selected.id}.fcpxml`, renderFcpxml(selected), "application/xml");
+      if (format === "ass") downloadLocalFile(`${selected.id}.ass`, renderAssCaptions(selected));
+      if (format === "edl") downloadLocalFile(`${selected.id}.edl`, renderCmxEdl(selected));
+      if (format === "sh") downloadLocalFile(`${selected.id}.sh`, renderFfmpegScript(selected));
+      showToast(`Downloaded ${selected.id} ${format}`);
     }
   });
 
-  document.addEventListener("change", (e) => {
-    if (e.target.classList.contains("act-cmp")) {
-      const id = e.target.dataset.id;
-      if (e.target.checked && !state.compareIds.includes(id)) state.compareIds = [state.compareIds[1] || id, id];
-      else if (!e.target.checked) state.compareIds = state.compareIds.filter((x) => x !== id);
-      populateStyleSelects();
-      return;
-    }
-    if (e.target.id === "modal-tool-select") { state.modalToolTarget = e.target.value; renderDossierModal(); return; }
-    if (e.target.classList.contains("chk-item")) {
-      e.target.closest("li")?.classList.toggle("is-checked", e.target.checked);
-      const stId = e.target.dataset.chkStyle; const idx = e.target.dataset.chkIdx;
-      if (stId && idx !== undefined) { state.checks[stId] = state.checks[stId] || {}; state.checks[stId][idx] = e.target.checked; saveJson(CHK_KEY, state.checks); }
+  document.addEventListener("change", (evt) => {
+    const cmpBox = evt.target.closest("[data-cmp-toggle]");
+    if (cmpBox) {
+      const styleId = cmpBox.dataset.cmpToggle;
+      if (cmpBox.checked) {
+        if (!state.compareIds.includes(styleId)) {
+          if (state.compareIds.length >= 4) state.compareIds.shift();
+          state.compareIds.push(styleId);
+        }
+      } else {
+        state.compareIds = state.compareIds.filter((item) => item !== styleId);
+      }
+      populateSelects();
+      if (state.view === "compare") renderCompareView();
+      showToast(`Compare queue: ${state.compareIds.join(", ") || "empty"}`);
     }
   });
 
-  $("#close-modal-btn").addEventListener("click", closeModal);
-  $("#dossier-modal").addEventListener("click", (e) => { if (e.target.id === "dossier-modal") closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#dossier-modal").hidden) closeModal(); });
-  $("#modal-copy-prompt").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(renderEditTemplatePrompt(s), `Copied ${s.id} prompt`); });
-  $("#modal-make-mine").addEventListener("click", () => { const id = state.modalStyleId; closeModal(); switchView("remix"); if (id && !id.startsWith("MY-")) loadRemixDefaults(id); });
-  $("#modal-copy-skill").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(renderAgentSkillMarkdown(s), `Copied SKILL.md`); });
-  $("#modal-copy-shoot").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(`# ${s.id} Shoot List\n` + s.preshoot_checklist.map((c) => `- [ ] ${c}`).join("\n"), `Copied shoot list`); });
-  $("#modal-watch-yt").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s?.creators?.youtube_url) window.open(s.creators.youtube_url, "_blank", "noopener"); });
-  $("#modal-open-planner").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) { populateStyleSelects(); $("#plan-style").value = s.id; $("#plan-duration").value = s.format.runtime_sec.ideal; closeModal(); switchView("planner"); } });
+  byId("search-input").addEventListener("input", (evt) => {
+    state.query = evt.target.value;
+    if (state.view === "creators") renderCreatorsView();
+    else renderWall();
+  });
 
-  $("#plan-style").addEventListener("change", () => { const s = resolveAnyStyle($("#plan-style").value); if (s) $("#plan-duration").value = s.format.runtime_sec.ideal; renderPlanner(); });
-  for (const id of ["#plan-topic", "#plan-duration", "#plan-tool", "#plan-notes"]) { $(id).addEventListener("input", renderPlanner); $(id).addEventListener("change", renderPlanner); }
-  $$("[data-dur]").forEach((btn) => btn.addEventListener("click", () => { $("#plan-duration").value = btn.dataset.dur; renderPlanner(); }));
-  $("#copy-plan-prompt-btn").addEventListener("click", () => renderPlanner._latest && copyText(renderPlanner._latest.ai_edit_prompt, "Copied prompt"));
-  $("#copy-plan-beats-btn").addEventListener("click", () => renderPlanner._latest && copyText(renderPlanner._latest.beat_sheet_markdown, "Copied beat sheet"));
-  $("#copy-plan-json-btn").addEventListener("click", () => renderPlanner._latest && copyText(JSON.stringify(renderPlanner._latest.scaled_spec_json, null, 2), "Copied JSON"));
-  $("#download-plan-json-btn").addEventListener("click", () => renderPlanner._latest && downloadText(`${renderPlanner._latest.style_id.toLowerCase()}-plan.json`, JSON.stringify(renderPlanner._latest.scaled_spec_json, null, 2), "application/json"));
-  $("#copy-plan-edl-btn").addEventListener("click", () => renderPlanner._latest && copyText(renderPlanner._latest.cmx_edl, "Copied .edl"));
-  $("#download-plan-edl-btn").addEventListener("click", () => renderPlanner._latest && downloadText(`${renderPlanner._latest.style_id.toLowerCase()}-plan.edl`, renderPlanner._latest.cmx_edl));
-  $("#download-plan-sh-btn").addEventListener("click", () => renderPlanner._latest && downloadText(`${renderPlanner._latest.style_id.toLowerCase()}.sh`, renderPlanner._latest.ffmpeg_script));
+  byId("stop-videos-btn").addEventListener("click", stopInlineVideos);
+  byId("header-remix-btn").addEventListener("click", () => {
+    loadRemixDefaults(state.activeStyleId || "V-01");
+    switchView("remix");
+  });
+  byId("hero-browse-btn").addEventListener("click", () => byId("catalog-grid-title").scrollIntoView({ behavior: "smooth" }));
+  byId("hero-reels-btn").addEventListener("click", () => {
+    state.platform = "Reels";
+    renderWall();
+    byId("catalog-grid-title").scrollIntoView({ behavior: "smooth" });
+  });
 
-  $("#compare-a").addEventListener("change", renderCompare);
-  $("#compare-b").addEventListener("change", renderCompare);
+  byId("fav-filter-btn").addEventListener("click", () => {
+    state.favOnly = !state.favOnly;
+    if (state.view !== "wall") switchView("wall");
+    else renderWall();
+  });
+
+  byId("my-cuts-filter-btn").addEventListener("click", () => {
+    state.myOnly = !state.myOnly;
+    if (state.view !== "wall") switchView("wall");
+    else renderWall();
+  });
+
+  // Modal controls
+  byId("modal-close-btn").addEventListener("click", closeDossier);
+  byId("dossier-modal").addEventListener("click", (evt) => {
+    if (evt.target === byId("dossier-modal")) closeDossier();
+  });
+  byId("dossier-modal").addEventListener("cancel", () => {
+    stopMetronome();
+    delete document.documentElement.dataset.preview;
+  });
+  byId("modal-remix-btn").addEventListener("click", () => {
+    const chosenId = state.activeStyleId;
+    closeDossier();
+    loadRemixDefaults(chosenId || "V-01");
+    switchView("remix");
+  });
+  byId("theater-play-btn").addEventListener("click", () => {
+    const active = resolveAnyStyle(state.activeStyleId);
+    if (!active) return;
+    const vid = state.useAltVideo && active.secondary_video ? active.secondary_video : active.reference_video;
+    if (vid?.youtube_id) {
+      playInsideFrame(byId("theater-player"), vid.youtube_id, vid.highlight_start_sec || 0);
+    }
+  });
+  byId("theater-alt-btn").addEventListener("click", () => {
+    const active = resolveAnyStyle(state.activeStyleId);
+    if (!active?.secondary_video) return;
+    state.useAltVideo = !state.useAltVideo;
+    const vid = state.useAltVideo ? active.secondary_video : active.reference_video;
+    byId("theater-alt-btn").textContent = state.useAltVideo ? "Primary video" : "Alt video";
+    byId("theater-yt-link").href = vid.url || "#";
+    playInsideFrame(byId("theater-player"), vid.youtube_id, vid.highlight_start_sec || 0);
+  });
+  byId("safe-zone-btn").addEventListener("click", (evt) => {
+    const overlay = byId("safe-zone-overlay");
+    if (!overlay) {
+      showToast("Pause or re-open style to view safe zones over the frame");
+      return;
+    }
+    const isNowOn = overlay.classList.toggle("visible");
+    evt.currentTarget.setAttribute("aria-pressed", String(isNowOn));
+  });
+  byId("metronome-btn").addEventListener("click", () => {
+    const active = resolveAnyStyle(state.activeStyleId);
+    if (active) toggleMetronome(active.cut_rules.avg_shot_length_sec);
+  });
+
+  // Remix listeners
+  const remixForm = byId("remix-form");
+  remixForm.addEventListener("input", renderRemixPreview);
+  remixForm.addEventListener("change", renderRemixPreview);
+
+  byId("transform-range").addEventListener("input", (evt) => {
+    byId("transform-stage").style.setProperty("--pos", `${evt.target.value}%`);
+  });
+
+  byId("save-remix-btn").addEventListener("click", (evt) => {
+    const cfg = readRemixConfig();
+    const baseStyle = STYLES.find((item) => item.id === cfg.base_id) || STYLES[0];
+    const cutId = state.editingCustomId || nextCustomCutId();
+    const saved = remixStyle(baseStyle, { ...cfg, id: cutId, name: cfg.name || `${baseStyle.name} Cut` });
+    const existingIdx = state.myCuts.findIndex((item) => item.id === cutId);
+    if (existingIdx >= 0) state.myCuts[existingIdx] = saved;
+    else state.myCuts.unshift(saved);
+    state.editingCustomId = cutId;
+    saveJson(STORAGE_MY_CUTS, state.myCuts);
+    populateSelects();
+    renderFilterSidebar();
+    renderRemixPreview();
+    showToast(`Saved ${cutId}`, evt.currentTarget);
+  });
+
+  byId("copy-remix-url-btn").addEventListener("click", (evt) => {
+    const queryStr = encodeRemixParams(readRemixConfig());
+    copyText(`${SITE_URL}/?${queryStr}#remix`, "share link", evt.currentTarget);
+  });
+
+  byId("copy-remix-prompt-btn").addEventListener("click", (evt) => {
+    const cfg = readRemixConfig();
+    const baseStyle = STYLES.find((item) => item.id === cfg.base_id) || STYLES[0];
+    const remixed = remixStyle(baseStyle, cfg);
+    copyText(renderEditTemplatePrompt(remixed), "remix edit prompt", evt.currentTarget);
+  });
+
+  byId("export-my-cuts-btn").addEventListener("click", () => {
+    downloadLocalFile("vlog-studio-my-cuts.json", JSON.stringify(state.myCuts, null, 2), "application/json");
+    showToast("Exported custom cuts JSON");
+  });
+
+  byId("import-my-cuts-input").addEventListener("change", async (evt) => {
+    const file = evt.target.files?.[0];
+    if (!file) return;
+    try {
+      const imported = JSON.parse(await file.text());
+      if (!Array.isArray(imported)) throw new Error("Expected array");
+      for (const cut of imported) {
+        if (cut && cut.name && cut.cut_rules) {
+          const cleanId = nextCustomCutId();
+          state.myCuts.push({ ...cut, id: cleanId, is_custom: true });
+        }
+      }
+      saveJson(STORAGE_MY_CUTS, state.myCuts);
+      populateSelects();
+      renderRemixPreview();
+      renderFilterSidebar();
+      showToast("Imported custom cuts");
+    } catch {
+      showToast("Could not read JSON file");
+    }
+    evt.target.value = "";
+  });
+
+  // Plan & Audit listeners
+  ["plan-style", "plan-duration", "plan-topic", "plan-tool", "plan-notes"].forEach((elementId) => {
+    byId(elementId).addEventListener("input", renderPlanView);
+    byId(elementId).addEventListener("change", renderPlanView);
+  });
+  byId("build-plan-btn").addEventListener("click", (evt) => {
+    renderPlanView();
+    showToast("Cutlist updated", evt.currentTarget);
+  });
+  byId("copy-plan-prompt-btn").addEventListener("click", (evt) => {
+    const selected = resolveAnyStyle(byId("plan-style").value) || STYLES[0];
+    copyText(renderEditTemplatePrompt(selected, {
+      topic: byId("plan-topic").value,
+      target_duration_seconds: Number(byId("plan-duration").value) || undefined,
+      notes: byId("plan-notes").value,
+      tool_target: byId("plan-tool").value
+    }), "edit prompt", evt.currentTarget);
+  });
+  byId("run-audit-btn").addEventListener("click", (evt) => {
+    const selected = resolveAnyStyle(byId("plan-style").value) || STYLES[0];
+    const report = auditEditAgainstStyle(selected, {
+      asl_sec: Number(byId("audit-asl").value),
+      lufs: Number(byId("audit-lufs").value),
+      duration_sec: Number(byId("plan-duration").value) || undefined
+    });
+    const outBox = byId("audit-output");
+    outBox.style.display = "block";
+    outBox.textContent = JSON.stringify(report, null, 2);
+    showToast(`Audit: ${report.verdict} (${report.score}%)`, evt.currentTarget);
+  });
+
+  // Compare listeners
+  ["cmp-select-1", "cmp-select-2", "cmp-select-3", "cmp-select-4"].forEach((selectId) => {
+    byId(selectId).addEventListener("change", () => {
+      state.compareIds = ["cmp-select-1", "cmp-select-2", "cmp-select-3", "cmp-select-4"]
+        .map((id) => byId(id).value)
+        .filter(Boolean);
+      renderCompareView();
+      renderWall();
+    });
+  });
+  byId("blend-compared-btn").addEventListener("click", () => {
+    const firstId = byId("cmp-select-1").value || "V-01";
+    const secondId = byId("cmp-select-2").value || "V-20";
+    loadRemixDefaults(firstId);
+    byId("remix-blend").value = secondId;
+    renderRemixPreview();
+    switchView("remix");
+  });
+
+  // MCP listeners
+  byId("copy-mcp-endpoint-btn").addEventListener("click", (evt) => copyText(`${SITE_URL}/mcp`, "MCP URL", evt.currentTarget));
+  byId("copy-claude-cfg-btn").addEventListener("click", (evt) => {
+    copyText(JSON.stringify({ mcpServers: { "vlog-studio": { type: "http", url: `${SITE_URL}/mcp` } } }, null, 2), "Claude config", evt.currentTarget);
+  });
+  byId("copy-codex-cfg-btn").addEventListener("click", (evt) => {
+    copyText(`[mcp_servers.vlog-studio]\nurl = "${SITE_URL}/mcp"\n`, "Codex config", evt.currentTarget);
+  });
+  byId("run-mcp-test-btn").addEventListener("click", async (evt) => {
+    const chosenTool = byId("mcp-tool-select").value;
+    const argsMap = {
+      list_vlog_styles: { platform: "Reels" },
+      get_vlog_style: { id: "V-14" },
+      recommend_vlog_style: { aspect: "9:16", goal: "reels day in my life", duration_seconds: 35 },
+      list_creators_and_history: { focus: "reels" },
+      audit_edit_against_style: { style_id: "V-14", asl_sec: 9.2, lufs: -14.6, duration_sec: 28, aspect: "9:16", has_music: false }
+    };
+    const outBox = byId("mcp-test-output");
+    outBox.textContent = "Querying /mcp...";
+    try {
+      const mcpResponse = await fetch("/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name: chosenTool, arguments: argsMap[chosenTool] || {} }
+        })
+      });
+      const mcpPayload = await mcpResponse.json();
+      const textOut = mcpPayload.result?.content?.[0]?.text || JSON.stringify(mcpPayload, null, 2);
+      outBox.textContent = textOut.slice(0, 2600);
+      showToast("MCP query succeeded", evt.currentTarget);
+    } catch (err) {
+      outBox.textContent = `Request failed: ${err.message}`;
+    }
+  });
 }
 
 function init() {
-  initSelectsOnce();
-  wireEvents();
-  renderGrid();
+  populateSelects();
+  initEventListeners();
 
-  const hash = window.location.hash.replace("#", "").trim();
-  if (hash) {
-    const target = resolveAnyStyle(hash);
-    if (target) openModal(target.id);
-    else if (["library", "creators", "remix", "planner", "compare", "mcp"].includes(hash)) switchView(hash);
+  // Collapse mobile filter drawer cleanly by default on phones
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    byId("filter-disclosure").open = false;
+  }
+
+  // Hydrate shareable remix URL if present
+  const remixFromUrl = decodeRemixParams(window.location.search);
+  if (remixFromUrl) {
+    loadRemixDefaults(remixFromUrl.base_id);
+    if (remixFromUrl.blend_with_id) byId("remix-blend").value = remixFromUrl.blend_with_id;
+    if (remixFromUrl.blend_weight != null) byId("remix-weight").value = String(remixFromUrl.blend_weight);
+    if (remixFromUrl.name) byId("remix-name").value = remixFromUrl.name;
+    if (remixFromUrl.aspect) byId("remix-aspect").value = remixFromUrl.aspect;
+    if (remixFromUrl.fps) byId("remix-fps").value = String(remixFromUrl.fps);
+    if (remixFromUrl.ideal_runtime) byId("remix-runtime").value = String(remixFromUrl.ideal_runtime);
+    if (remixFromUrl.avg_shot_length_sec != null) byId("remix-asl").value = String(remixFromUrl.avg_shot_length_sec);
+    if (remixFromUrl.silence_trim_ms != null) byId("remix-silence").value = String(remixFromUrl.silence_trim_ms);
+    if (remixFromUrl.target_lufs != null) byId("remix-lufs").value = String(remixFromUrl.target_lufs);
+    if (remixFromUrl.music_mode) byId("remix-music").value = remixFromUrl.music_mode;
+    if (remixFromUrl.caption_mode) byId("remix-captions").value = remixFromUrl.caption_mode;
+    if (remixFromUrl.creator_note) byId("remix-note").value = remixFromUrl.creator_note;
+    switchView("remix");
+    return;
+  }
+
+  const hashVal = window.location.hash.replace(/^#/, "");
+  if (["wall", "creators", "remix", "plan", "compare", "mcp"].includes(hashVal)) {
+    switchView(hashVal);
+  } else {
+    renderWall();
+    if (/^V-\d{2}$/i.test(hashVal)) {
+      openDossier(hashVal.toUpperCase());
+    }
   }
 }
 

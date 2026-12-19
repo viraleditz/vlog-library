@@ -1,5 +1,6 @@
-// Single source of truth for Vlog Studio (vlog.dreytools.com) — Viral Editz.
-// 6 style families, 28 deeply analyzed creator-backed vlog styles (V-01 through V-28).
+// Single source of truth for Vlog Studio (vlog.dreytools.com) by Viral Editz.
+// 6 style families, 28 creator-backed vlog styles (V-01 through V-28).
+// Verified YouTube video IDs and thumbnails checked HTTP 200 via oEmbed & i.ytimg.com.
 
 export const FAMILIES = [
   {
@@ -46,7 +47,7 @@ export const STYLES = [
       "Turning an ordinary errand day into high-energy momentum",
       "Creators who shoot wide establishing frames and crisp sound bites"
     ],
-    "reference_feel": "Classic New York kinetic filmmaker style — propulsive acoustic/lo-fi percussion, wide handheld movement, and sharp narrative voiceover.",
+    "reference_feel": "Classic New York kinetic filmmaker style: propulsive acoustic/lo-fi percussion, wide handheld movement, and sharp narrative voiceover.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -101,8 +102,7 @@ export const STYLES = [
       "caption_style": "Minimalist white sans-serif location stamps only (no full-video burned captions)",
       "caption_placement": "Lower-left safe margin for time/place stamps",
       "max_words_per_line": 4,
-      "chapter_cards": "Full-bleed 1.5s visual title cards or marker-pen overlay notes",
-      "graphic_density": "Low-medium — location/time stamps and occasional scribbled map/checklist callout"
+      "chapter_cards": "Full-bleed 1.5s visual title cards or marker-pen overlay notes"
     },
     "beats": [
       {
@@ -258,7 +258,7 @@ export const STYLES = [
       },
       {
         "visual": "Low-angle boots hitting concrete -> abrupt stop at locked studio door",
-        "spoken": "This was supposed to be an easy morning — until I got here."
+        "spoken": "This was supposed to be an easy morning: until I got here."
       },
       {
         "visual": "Overhead coffee pour -> rapid 3-cut street transit -> eye-contact",
@@ -313,23 +313,74 @@ export const STYLES = [
         "Street-ambience boom-bap beds"
       ]
     },
-    "visual_scene": {
-      "badge_label": "CASEY NYC",
-      "palette": [
-        "#0E1628",
-        "#223456",
-        "#F59E0B"
-      ],
-      "archetype": "skyline-whip",
-      "motion_fx": "whip-pan",
-      "demo_caption": "NYC · 08:14 AM",
-      "demo_hud": "2.6s ASL · 24FPS",
-      "shots": [
-        "WIDE · BOOSTED BOARD TRACK",
-        "WHIP · SUBWAY TRANSIT",
-        "DETAIL · STUDIO COFFEE",
-        "A-ROLL · SUNGLASSES THESIS"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Casey Neistat",
+        "handle": "@caseyneistat",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Dan Mace",
+        "handle": "@danmace",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "WxfZkMm3wcg",
+      "title": "Make It Count",
+      "channel": "CaseyNeistat",
+      "url": "https://www.youtube.com/watch?v=WxfZkMm3wcg",
+      "thumbnail_url": "https://i.ytimg.com/vi/WxfZkMm3wcg/maxresdefault.jpg",
+      "highlight_start_sec": 12,
+      "study_note": "Kinetic match-cuts, marker-pen titles, and propulsive transit pacing."
+    },
+    "color_palette": [
+      {
+        "name": "Concrete Shadow",
+        "role": "shadows",
+        "hex": "#141416"
+      },
+      {
+        "name": "Warm Asphalt",
+        "role": "midtones",
+        "hex": "#5C5852"
+      },
+      {
+        "name": "Daylight Film",
+        "role": "highlights",
+        "hex": "#EFECE6"
+      },
+      {
+        "name": "Marker Red",
+        "role": "accent",
+        "hex": "#E5483B"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 / S-Log3",
+      "temp_shift": "+200K",
+      "contrast": "+18",
+      "saturation": "+6",
+      "grain_pct": 8,
+      "reference_lut": "Kodak 2383 Warm Print"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#F3F3F1",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 4 words/line. Trim silences over 250ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.6s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-01.fcpxml for beat markers. Apply Kodak 2383 Warm Print (+200K, contrast +18).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -343,7 +394,7 @@ export const STYLES = [
       "Creators who prefer not to talk on camera in public",
       "High watch-time comfort viewing and weekend slow-living audiences"
     ],
-    "reference_feel": "Quiet cinema diary — unhurried locked-off compositions, tactile Foley sounds, soft poetic subtitles, and breathing room.",
+    "reference_feel": "Quiet cinema diary: unhurried locked-off compositions, tactile Foley sounds, soft poetic subtitles, and breathing room.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -368,7 +419,7 @@ export const STYLES = [
       "filler_word_removal": "keep",
       "j_l_cut_offset_ms": 900,
       "primary_transition": "straight cut or 0.5s gentle audio overlap",
-      "rhythm_note": "Never rush a physical action to completion — let the pour finish, the lid click, or the steam rise before cutting."
+      "rhythm_note": "Never rush a physical action to completion: let the pour finish, the lid click, or the steam rise before cutting."
     },
     "shot_recipe": {
       "a_roll_pct": 15,
@@ -398,8 +449,7 @@ export const STYLES = [
       "caption_style": "Light serif or clean thin sans-serif reflective diary subtitles",
       "caption_placement": "Lower center, subtle shadow, small-medium scale",
       "max_words_per_line": 9,
-      "chapter_cards": "Quiet minimalist timestamp or chapter title on clean frame",
-      "graphic_density": "Minimal — gentle reflective captions only"
+      "chapter_cards": "Quiet minimalist timestamp or chapter title on clean frame"
     },
     "beats": [
       {
@@ -436,7 +486,7 @@ export const STYLES = [
         "camera": "Over-the-shoulder desk angles, window reflections, walking POV",
         "cut_rule": "Alternate 7s static shots with 4s detail cutaways; 900ms audio pre-lap",
         "audio_cue": "Drop music out for mid-video voiceover or ambient breather",
-        "ai_instruction": "Insert 900ms audio pre-laps before scene location changes so transitions feel seamless."
+        "ai_instruction": "Insert 900ms audio pre-laps before scene location changes so transitions feel clean."
       },
       {
         "id": "quiet-turn",
@@ -523,14 +573,14 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Bring a mini tripod — shoot 90% of clips completely still for at least 10 seconds each",
+      "Bring a mini tripod: shoot 90% of clips completely still for at least 10 seconds each",
       "Wait 2 full seconds before and after starting/ending every action (pouring, typing, opening doors)",
       "Keep phone/mic close to sound sources (coffee, frying pan, pages) for crisp natural Foley",
       "Shoot at least 4 distinct angles per routine (wide room, side profile, hands close-up, reaction/detail)",
       "Jot 5–8 short honest journal thoughts in Notes right after filming"
     ],
     "avoid": [
-      "Fast 1-second jump cuts or hype whoosh SFX — destroys the calm immediately",
+      "Fast 1-second jump cuts or hype whoosh SFX: destroys the calm immediately",
       "Aggressive silence trimming (<400ms) that makes breathing feel robotic",
       "Wall-to-wall music with zero silent Foley moments",
       "Loud neon YouTube captions in the middle of the frame"
@@ -538,11 +588,11 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Locked window light over empty desk -> kettle steam rising silently for 4s",
-        "spoken": "(No spoken hook — soft diary subtitle: '6:14 AM. Trying to start slower this week.')"
+        "spoken": "(No spoken hook: soft diary subtitle: '6:14 AM. Trying to start slower this week.')"
       },
       {
         "visual": "Close-up of rain on glass -> hand turning on warm lamp",
-        "spoken": "(Soft room tone + subtle piano note — zero talking for first 12s)"
+        "spoken": "(Soft room tone + subtle piano note: zero talking for first 12s)"
       },
       {
         "visual": "Overhead table pour -> notebook opening cleanly",
@@ -562,7 +612,7 @@ export const STYLES = [
         "soft tape ambient"
       ],
       "sfx_kit": [
-        "None — use 100% real room Foley (kettle, ceramic, rain, pen on paper)"
+        "None: use 100% real room Foley (kettle, ceramic, rain, pen on paper)"
       ]
     },
     "gear_matrix": {
@@ -594,23 +644,75 @@ export const STYLES = [
         "Poetic lower-center subtitles"
       ]
     },
-    "visual_scene": {
-      "badge_label": "SLOW CINEMA",
-      "palette": [
-        "#1B1A16",
-        "#312C23",
-        "#EAB308"
-      ],
-      "archetype": "window-steam",
-      "motion_fx": "slow-drift",
-      "demo_caption": "6:14 am. starting slower today.",
-      "demo_hud": "7.5s ASL · -16 LUFS",
-      "shots": [
-        "TRIPOD · WINDOW SUNBEAM",
-        "MACRO · KETTLE STEAM",
-        "WIDE · QUIET DESK",
-        "DETAIL · RAIN ON GLASS"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Life of Riza",
+        "handle": "@lifeofriza",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Nami's Life",
+        "handle": "@namis.life",
+        "platform": "YouTube"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "m0FYJ3s67hg",
+      "title": "Days Of Summer",
+      "channel": "Life Of Riza",
+      "url": "https://www.youtube.com/watch?v=m0FYJ3s67hg",
+      "thumbnail_url": "https://i.ytimg.com/vi/m0FYJ3s67hg/maxresdefault.jpg",
+      "highlight_start_sec": 8,
+      "study_note": "Locked natural sidelight, long breathing holds, and quiet Foley."
+    },
+    "color_palette": [
+      {
+        "name": "Espresso Wood",
+        "role": "shadows",
+        "hex": "#211C18"
+      },
+      {
+        "name": "Linen Mist",
+        "role": "midtones",
+        "hex": "#9E9589"
+      },
+      {
+        "name": "Window Morning",
+        "role": "highlights",
+        "hex": "#F5F0E6"
+      },
+      {
+        "name": "Matcha Leaf",
+        "role": "accent",
+        "hex": "#7A8F6B"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 / Fuji Eterna",
+      "temp_shift": "+350K",
+      "contrast": "+4",
+      "saturation": "-10",
+      "grain_pct": 12,
+      "reference_lut": "Soft Fuji Eterna 250D"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 400,
+      "text_color": "#F3F3F1",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 9 words/line. Trim silences over 1400ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 7.5s and -16 LUFS.",
+      "resolve": "Import /fcpxml/V-02.fcpxml for beat markers. Apply Soft Fuji Eterna 250D (+350K, contrast +4).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -16"
     }
   },
   {
@@ -624,7 +726,7 @@ export const STYLES = [
       "Turning a real-life experience into a high-value evergreen YouTube video",
       "Storytellers blending sit-down clarity with field footage"
     ],
-    "reference_feel": "Short documentary style — structured chapters, clean voiceover narration, archival/screen proof, and emotional music swells.",
+    "reference_feel": "Short documentary style: structured chapters, clean voiceover narration, archival/screen proof, and emotional music swells.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -679,8 +781,7 @@ export const STYLES = [
       "caption_style": "Clean lower-third name/role titles and animated highlight quotes",
       "caption_placement": "Lower-left third for titles; centered dark card for documentary quotes",
       "max_words_per_line": 7,
-      "chapter_cards": "Yes — bold serif/mono numbered chapter slates (01 / 02 / 03)",
-      "graphic_density": "Medium-high — highlighted articles, receipts, timelines, maps"
+      "chapter_cards": "Yes: bold serif/mono numbered chapter slates (01 / 02 / 03)"
     },
     "beats": [
       {
@@ -819,7 +920,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Archival receipt/stat flash -> field shot of empty location",
-        "spoken": "On paper this shouldn't work at all — so I spent two weeks tracking why it does."
+        "spoken": "On paper this shouldn't work at all: so I spent two weeks tracking why it does."
       },
       {
         "visual": "Close-up subject working -> abrupt cut to map/timeline overlay",
@@ -878,23 +979,74 @@ export const STYLES = [
         "Highlighted document proof"
       ]
     },
-    "visual_scene": {
-      "badge_label": "MINI-DOC",
-      "palette": [
-        "#0D1720",
-        "#192F42",
-        "#22D3EE"
-      ],
-      "archetype": "map-doc",
-      "motion_fx": "split-morph",
-      "demo_caption": "CH 01 · THE HIDDEN COST",
-      "demo_hud": "4.1s ASL · 3 STEMS",
-      "shots": [
-        "MAP · ROUTE HIGHLIGHT",
-        "A-ROLL · KEY-LIT THESIS",
-        "DOC · RECEIPT ZOOM",
-        "FIELD · OBSERVATIONAL"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Johnny Harris",
+        "handle": "@johnnyharris",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Cleo Abram",
+        "handle": "@cleoabram",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "20CgG5pUv9Q",
+      "title": "How One River Built Egypt",
+      "channel": "Johnny Harris",
+      "url": "https://www.youtube.com/watch?v=20CgG5pUv9Q",
+      "thumbnail_url": "https://i.ytimg.com/vi/20CgG5pUv9Q/maxresdefault.jpg",
+      "highlight_start_sec": 15,
+      "study_note": "Field documentary energy bridged with animated map chapters."
+    },
+    "color_palette": [
+      {
+        "name": "Archive Charcoal",
+        "role": "shadows",
+        "hex": "#131518"
+      },
+      {
+        "name": "Map Slate",
+        "role": "midtones",
+        "hex": "#4D5A66"
+      },
+      {
+        "name": "Newsprint",
+        "role": "highlights",
+        "hex": "#ECE8DF"
+      },
+      {
+        "name": "Highlight Yellow",
+        "role": "accent",
+        "hex": "#F2C94C"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "C-Log2 / S-Log3",
+      "temp_shift": "-100K",
+      "contrast": "+20",
+      "saturation": "-4",
+      "grain_pct": 6,
+      "reference_lut": "Documentary Crisp Neutral"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#F3F3F1",
+      "bg_color": "#111317",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-third",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 7 words/line. Trim silences over 350ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 4.1s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-03.fcpxml for beat markers. Apply Documentary Crisp Neutral (-100K, contrast +20).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -908,7 +1060,7 @@ export const STYLES = [
       "Turning weekly product shipping into trust, signups, and distribution",
       "Documenting real revenue, user feedback, and live launches"
     ],
-    "reference_feel": "High-trust operator vlog — mix of over-the-shoulder coding/design, real desk talking, crisp screen callouts, and zero fake hype.",
+    "reference_feel": "High-trust operator vlog: mix of over-the-shoulder coding/design, real desk talking, crisp screen callouts, and zero fake hype.",
     "format": {
       "aspect": "16:9",
       "resolution": "1920x1080",
@@ -959,13 +1111,12 @@ export const STYLES = [
       "sound_notes": "Crystal-clear voice first; light lo-fi/synth pulse under build montages, subtle UI click/pop only on key metric cards."
     },
     "visual_rules": {
-      "color_grade": "Clean natural daylight/desk tone — readable UI screens without blown-out whites",
+      "color_grade": "Clean natural daylight/desk tone: readable UI screens without blown-out whites",
       "caption_enabled": false,
       "caption_style": "Bold metric/feature callout pills and clean screen zoom highlights",
       "caption_placement": "Top-left / center-card overlays for key numbers ($MRR, users, latency)",
       "max_words_per_line": 6,
-      "chapter_cards": "Minimal clean corner chapter label or animated stat pill",
-      "graphic_density": "Medium-high — UI zooms, terminal snippets, Stripe/analytics callouts"
+      "chapter_cards": "Minimal clean corner chapter label or animated stat pill"
     },
     "beats": [
       {
@@ -1105,7 +1256,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Tight monitor error/deploy log -> snap to founder face at desk",
-        "spoken": "We ship this in six hours or the whole launch slips — and half of it just broke."
+        "spoken": "We ship this in six hours or the whole launch slips: and half of it just broke."
       },
       {
         "visual": "Stripe/analytics metric card over live product demo",
@@ -1113,7 +1264,7 @@ export const STYLES = [
       },
       {
         "visual": "Walking with coffee -> quick cut to clean UI prototype",
-        "spoken": "I'm building a real AI tool from zero to live URL today — no mockups."
+        "spoken": "I'm building a real AI tool from zero to live URL today: no mockups."
       }
     ],
     "music_brief": {
@@ -1137,7 +1288,7 @@ export const STYLES = [
     "gear_matrix": {
       "phone_setup": "Phone on MagSafe desk arm + 1080p/4K separate screen capture (OBS/QuickTime) + USB/lav mic",
       "pro_setup": "Mirrorless webcam/desk cam + separate Lossless screen recording + dynamic broadcast mic",
-      "mic_rule": "Never record webcam + screen baked into one file — keep A-roll and screen separate",
+      "mic_rule": "Never record webcam + screen baked into one file: keep A-roll and screen separate",
       "lighting_rule": "Clean daylight window or 1 key light + subtle warm desk lamp behind monitor",
       "shutter_rule": "1/60s at 30fps so screen refresh rates never flicker"
     },
@@ -1163,23 +1314,75 @@ export const STYLES = [
         "Clean metric pills"
       ]
     },
-    "visual_scene": {
-      "badge_label": "BUILD LOG",
-      "palette": [
-        "#0C1322",
-        "#17253B",
-        "#22D3EE"
-      ],
-      "archetype": "desk-screen",
-      "motion_fx": "split-morph",
-      "demo_caption": "DEPLOY: v2.0 LIVE",
-      "demo_hud": "3.4s ASL · 30% GFX",
-      "shots": [
-        "A-ROLL · DESK STAKE",
-        "SCREEN · 140% UI ZOOM",
-        "IRL · COFFEE WALK",
-        "PAYOFF · LIVE METRIC"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Marc Lou",
+        "handle": "@marclou",
+        "platform": "X"
+      },
+      {
+        "name": "Drey Thomas",
+        "handle": "@itisdrey",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "GxW4EShS8qM",
+      "title": "I made my SaaS ready for AI agents (in San Francisco)",
+      "channel": "Marc Lou",
+      "url": "https://www.youtube.com/watch?v=GxW4EShS8qM",
+      "thumbnail_url": "https://i.ytimg.com/vi/GxW4EShS8qM/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Fast code-and-screen receipts cut against real founder life."
+    },
+    "color_palette": [
+      {
+        "name": "Editor Dark",
+        "role": "shadows",
+        "hex": "#0E1014"
+      },
+      {
+        "name": "Desk Neutral",
+        "role": "midtones",
+        "hex": "#3B404A"
+      },
+      {
+        "name": "Screen White",
+        "role": "highlights",
+        "hex": "#F4F6F9"
+      },
+      {
+        "name": "Ship Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Natural",
+      "temp_shift": "0K",
+      "contrast": "+10",
+      "saturation": "+4",
+      "grain_pct": 0,
+      "reference_lut": "Clean Digital Daylight"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#0B0B0C",
+      "bg_color": "#C8F169",
+      "safe_zone_bottom_pct": 14,
+      "position": "bottom-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 6 words/line. Trim silences over 300ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 3.4s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-04.fcpxml for beat markers. Apply Clean Digital Daylight (0K, contrast +10).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -1193,7 +1396,7 @@ export const STYLES = [
       "High-urgency personal challenges where the clock creates natural drama",
       "Viewers who love countdown tension and late-night grit"
     ],
-    "reference_feel": "Countdown challenge vlog — bold monospace clock overlays, rapid progress bursts, late-night energy shifts, and sprint finish.",
+    "reference_feel": "Countdown challenge vlog: bold monospace clock overlays, rapid progress bursts, late-night energy shifts, and sprint finish.",
     "format": {
       "aspect": "16:9",
       "resolution": "1920x1080",
@@ -1248,8 +1451,7 @@ export const STYLES = [
       "caption_style": "Monospace countdown stamps (HOUR 04 / 19:42 LEFT) + progress checklist ticks",
       "caption_placement": "Top-right corner persistent or full-screen 0.8s beat card",
       "max_words_per_line": 5,
-      "chapter_cards": "Yes — timestamp + remaining-hours cards at every checkpoint",
-      "graphic_density": "High — progress bar, checklist ticks, clock countdown"
+      "chapter_cards": "Yes: timestamp + remaining-hours cards at every checkpoint"
     },
     "beats": [
       {
@@ -1373,7 +1575,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Keep camera clock synced accurately — AI uses EXIF timestamps for your countdown overlays",
+      "Keep camera clock synced accurately: AI uses EXIF timestamps for your countdown overlays",
       "Film a clean 30s 'rules + timer start' clip before doing any real work",
       "Set a phone/camera in a corner on timelapse or video during 20–30 min work blocks",
       "Film a tired check-in right when things go wrong (do not wait until you fix it)",
@@ -1392,7 +1594,7 @@ export const STYLES = [
       },
       {
         "visual": "Empty whiteboard/desk -> slam-cut to messy desk at 2 AM",
-        "spoken": "Hour zero starts right now — if it's not live by tomorrow morning, we scrap it."
+        "spoken": "Hour zero starts right now: if it's not live by tomorrow morning, we scrap it."
       },
       {
         "visual": "Phone alarm buzzing -> running out door",
@@ -1447,23 +1649,74 @@ export const STYLES = [
         "Final buzzer reveal"
       ]
     },
-    "visual_scene": {
-      "badge_label": "24H SPRINT",
-      "palette": [
-        "#1B1012",
-        "#341B21",
-        "#FB7185"
-      ],
-      "archetype": "countdown-sprint",
-      "motion_fx": "smash-cut",
-      "demo_caption": "HOUR 19 · 05:12 LEFT",
-      "demo_hud": "2.5s ASL · TIMER ON",
-      "shots": [
-        "HOOK · STOPWATCH START",
-        "TIMELAPSE · 12X DESK",
-        "2AM · TIRED CHECK-IN",
-        "PAYOFF · 00:00 BUZZER"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Airrack",
+        "handle": "@airrack",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Ryan Trahan",
+        "handle": "@ryantrahan",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "QQGm9DLdgVo",
+      "title": "Youtubers Control My Life for 24 Hours!",
+      "channel": "Airrack",
+      "url": "https://www.youtube.com/watch?v=QQGm9DLdgVo",
+      "thumbnail_url": "https://i.ytimg.com/vi/QQGm9DLdgVo/maxresdefault.jpg",
+      "highlight_start_sec": 5,
+      "study_note": "Persistent ticking-clock stakes pushing every scene toward the deadline."
+    },
+    "color_palette": [
+      {
+        "name": "Studio Ink",
+        "role": "shadows",
+        "hex": "#111216"
+      },
+      {
+        "name": "Sky Mid",
+        "role": "midtones",
+        "hex": "#426699"
+      },
+      {
+        "name": "Clean Pop",
+        "role": "highlights",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Timer Amber",
+        "role": "accent",
+        "hex": "#F59E0B"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Punch",
+      "temp_shift": "+100K",
+      "contrast": "+16",
+      "saturation": "+14",
+      "grain_pct": 0,
+      "reference_lut": "Bright Entertainment Pop"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 14,
+      "position": "top-right-hud",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 5 words/line. Trim silences over 220ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-05.fcpxml for beat markers. Apply Bright Entertainment Pop (+100K, contrast +16).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -1477,7 +1730,7 @@ export const STYLES = [
       "Building consistent weekly vlog habits without needing a huge stunt",
       "Sponsor-friendly lifestyle + productivity storytelling"
     ],
-    "reference_feel": "Clean aspirational-but-real daily rhythm — crisp chapter transitions, relatable habits, and one clear theme tying the day together.",
+    "reference_feel": "Clean aspirational-but-real daily rhythm: crisp chapter transitions, relatable habits, and one clear theme tying the day together.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -1532,8 +1785,7 @@ export const STYLES = [
       "caption_style": "Clean time-of-day lower-third pills (07:30 AM · STUDIO)",
       "caption_placement": "Lower-left or top-left safe zone",
       "max_words_per_line": 5,
-      "chapter_cards": "Subtle time-of-day & activity markers",
-      "graphic_density": "Low — clean time stamps and optional daily checklist overlay"
+      "chapter_cards": "Subtle time-of-day & activity markers"
     },
     "beats": [
       {
@@ -1709,7 +1961,7 @@ export const STYLES = [
       ],
       "role": "Routine & Habit Filmmaker",
       "youtube_url": "https://www.youtube.com/@mattdavella",
-      "why_famous": "Elevated realistic day-in-the-life routines with clean minimalist cinematography and one cohesive theme.",
+      "why_famous": "sharpened realistic day-in-the-life routines with clean minimalist cinematography and one cohesive theme.",
       "signature_moves": [
         "3-shot B-roll triplets",
         "Daylight skin tones",
@@ -1717,23 +1969,74 @@ export const STYLES = [
         "Dry understated wit"
       ]
     },
-    "visual_scene": {
-      "badge_label": "ROUTINE",
-      "palette": [
-        "#121821",
-        "#202A36",
-        "#34D399"
-      ],
-      "archetype": "routine-grid",
-      "motion_fx": "slow-drift",
-      "demo_caption": "07:30 AM · DEEP WORK",
-      "demo_hud": "3.8s ASL · 3-SHOTS",
-      "shots": [
-        "WIDE · STUDIO MORNING",
-        "DETAIL · ESPRESSO PRESS",
-        "OVER-SHDR · PLANNING",
-        "OUTDOOR · MIDDAY RESET"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Matt D'Avella",
+        "handle": "@mattdavella",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Ali Abdaal",
+        "handle": "@aliabdaal",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "tG2GJZcBKOE",
+      "title": "A Day in the Life of a Minimalist",
+      "channel": "Matt D'Avella",
+      "url": "https://www.youtube.com/watch?v=tG2GJZcBKOE",
+      "thumbnail_url": "https://i.ytimg.com/vi/tG2GJZcBKOE/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Balanced daylight skin tones, 3-shot B-roll triplets, and dry pacing."
+    },
+    "color_palette": [
+      {
+        "name": "Graphite",
+        "role": "shadows",
+        "hex": "#181818"
+      },
+      {
+        "name": "Stone Wall",
+        "role": "midtones",
+        "hex": "#8B8A86"
+      },
+      {
+        "name": "Clean White",
+        "role": "highlights",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Muted Sage",
+        "role": "accent",
+        "hex": "#6F8B74"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Natural",
+      "temp_shift": "+50K",
+      "contrast": "+8",
+      "saturation": "-2",
+      "grain_pct": 3,
+      "reference_lut": "Minimal Daylight Clean"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#F3F3F1",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 5 words/line. Trim silences over 380ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 3.8s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-06.fcpxml for beat markers. Apply Minimal Daylight Clean (+50K, contrast +8).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -1747,7 +2050,7 @@ export const STYLES = [
       "Channels optimizing for 60%+ average view duration on 12–20 min videos",
       "Turning a multi-day journey into a gripping narrative episode"
     ],
-    "reference_feel": "Modern story-driven YouTube quest — cold open at the turning point, crisp visual stakes trackers, and emotional momentum.",
+    "reference_feel": "Modern story-driven YouTube quest: cold open at the turning point, crisp visual stakes trackers, and emotional momentum.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -1802,8 +2105,7 @@ export const STYLES = [
       "caption_style": "Kinetic emphasis captions on key punchlines + live quest HUD/map trackers",
       "caption_placement": "Center-lower for punchlines; top-left for quest score/budget HUD",
       "max_words_per_line": 4,
-      "chapter_cards": "Animated map / milestone progress overlays",
-      "graphic_density": "High — progress maps, budget/mile counters, rule reminders"
+      "chapter_cards": "Animated map / milestone progress overlays"
     },
     "beats": [
       {
@@ -1931,7 +2233,7 @@ export const STYLES = [
       "Define crystal-clear win/lose stakes BEFORE turning on the camera",
       "Narrate what you're trying to do BEFORE every attempt (creates natural open loops)",
       "Film reaction shots of strangers, teammates, and obstacles immediately",
-      "Never turn the camera off during the awkward/failing moments — that's Act II gold",
+      "Never turn the camera off during the awkward/failing moments: that's Act II gold",
       "Record clean post-quest voiceover notes in a quiet car or room"
     ],
     "avoid": [
@@ -2002,23 +2304,69 @@ export const STYLES = [
         "Silence drop on twists"
       ]
     },
-    "visual_scene": {
-      "badge_label": "QUEST ARC",
-      "palette": [
-        "#141914",
-        "#233223",
-        "#F59E0B"
-      ],
-      "archetype": "quest-hud",
-      "motion_fx": "smash-cut",
-      "demo_caption": "BUDGET LEFT: $0.01",
-      "demo_hud": "2.7s ASL · OPEN LOOP",
-      "shots": [
-        "HOOK · CRISIS TEASE",
-        "HUD · QUEST RULES",
-        "FIELD · STRANGER ASK",
-        "PAYOFF · FINISH LINE"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Ryan Trahan",
+        "handle": "@ryantrahan",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "Py_tOOG99Hw",
+      "title": "I crossed America with $0.01",
+      "channel": "Ryan Trahan",
+      "url": "https://www.youtube.com/watch?v=Py_tOOG99Hw",
+      "thumbnail_url": "https://i.ytimg.com/vi/Py_tOOG99Hw/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Simple absurd rule, live quest counter, and open loops every 90s."
+    },
+    "color_palette": [
+      {
+        "name": "Night Road",
+        "role": "shadows",
+        "hex": "#15171A"
+      },
+      {
+        "name": "Denim Slate",
+        "role": "midtones",
+        "hex": "#50647A"
+      },
+      {
+        "name": "Paper Card",
+        "role": "highlights",
+        "hex": "#F7F5EF"
+      },
+      {
+        "name": "Penny Green",
+        "role": "accent",
+        "hex": "#4ADE80"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Warm",
+      "temp_shift": "+150K",
+      "contrast": "+12",
+      "saturation": "+8",
+      "grain_pct": 2,
+      "reference_lut": "Clean Storyteller Warm"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#111214",
+      "safe_zone_bottom_pct": 14,
+      "position": "upper-corner-hud",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 4 words/line. Trim silences over 200ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.7s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-07.fcpxml for beat markers. Apply Clean Storyteller Warm (+150K, contrast +12).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -2032,7 +2380,7 @@ export const STYLES = [
       "Creators whose main strength is chemistry, banter, and spontaneous laughs",
       "High-replayability personality channels"
     ],
-    "reference_feel": "High-chemistry crew vlog — lightning-fast L-cut banter, deadpan zoom-ins on reactions, and merciless cutting of dead air.",
+    "reference_feel": "High-chemistry crew vlog: lightning-fast L-cut banter, deadpan zoom-ins on reactions, and merciless cutting of dead air.",
     "format": {
       "aspect": "16:9",
       "resolution": "1920x1080",
@@ -2057,7 +2405,7 @@ export const STYLES = [
       "filler_word_removal": "keep",
       "j_l_cut_offset_ms": 250,
       "primary_transition": "smash cut on reaction / 115% deadpan punch-in",
-      "rhythm_note": "Cut RIGHT on the peak laugh or awkward silence beat — never let a joke breathe past its peak."
+      "rhythm_note": "Cut RIGHT on the peak laugh or awkward silence beat: never let a joke breathe past its peak."
     },
     "shot_recipe": {
       "a_roll_pct": 65,
@@ -2082,13 +2430,12 @@ export const STYLES = [
       "sound_notes": "Prioritize multi-mic voice clarity and laughter leveling (prevent clipping screams with limiter); drop music completely for awkward deadpan pauses."
     },
     "visual_rules": {
-      "color_grade": "Bright, punchy, natural colors — zero muddy shadows",
+      "color_grade": "Bright, punchy, natural colors: zero muddy shadows",
       "caption_enabled": true,
       "caption_style": "Color-coded speaker captions ONLY during overlapping banter or punchlines",
       "caption_placement": "Lower third, distinct color per speaker during chaos",
       "max_words_per_line": 4,
-      "chapter_cards": "Optional short skit/location title cards",
-      "graphic_density": "Medium — speaker callout captions, quick freeze-frame zoom text"
+      "chapter_cards": "Optional short skit/location title cards"
     },
     "beats": [
       {
@@ -2216,7 +2563,7 @@ export const STYLES = [
       "Wear wireless mics on the 2 loudest/main speakers so overlapping jokes stay intelligible",
       "Set a clear group bet or goal at the start so the chaos has a spine",
       "Hold the camera on people's reactions for 2 full seconds AFTER someone says something wild",
-      "Avoid shooting 100% cramped close-ups — shoot wide enough to see group body language"
+      "Avoid shooting 100% cramped close-ups: shoot wide enough to see group body language"
     ],
     "avoid": [
       "Inside jokes with zero context that alienate new viewers",
@@ -2227,7 +2574,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Wide living room -> friend drops something -> deadpan zoom on another face",
-        "spoken": "(No scripted hook — raw chaotic 6-second laugh clip -> smash cut to premise)"
+        "spoken": "(No scripted hook: raw chaotic 6-second laugh clip -> smash cut to premise)"
       },
       {
         "visual": "Four friends squeezed in car -> everyone arguing at once",
@@ -2235,7 +2582,7 @@ export const STYLES = [
       },
       {
         "visual": "Holding weird object in store aisle -> sudden whip-pan to friend",
-        "spoken": "Worst idea we've had all year — and we haven't even left the parking lot."
+        "spoken": "Worst idea we've had all year: and we haven't even left the parking lot."
       }
     ],
     "music_brief": {
@@ -2285,23 +2632,75 @@ export const STYLES = [
         "Hard limiter audio"
       ]
     },
-    "visual_scene": {
-      "badge_label": "CREW CHAOS",
-      "palette": [
-        "#1A1226",
-        "#2E1E45",
-        "#A78BFA"
-      ],
-      "archetype": "squad-chaos",
-      "motion_fx": "smash-cut",
-      "demo_caption": "BRO SAID WHAT?!",
-      "demo_hud": "2.3s ASL · MULTICAM",
-      "shots": [
-        "WIDE · ROOM CHAOS",
-        "PUNCH-IN · REACTION",
-        "CAR · GROUP BANTER",
-        "OUTTAKE · POST-CREDIT"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Beta Squad",
+        "handle": "@betasquad",
+        "platform": "TikTok"
+      },
+      {
+        "name": "KallMeKris",
+        "handle": "@kallmekris",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "V9lb4uBkWNk",
+      "title": "Beta Squad Make Big Mac's Without A Recipe",
+      "channel": "Beta Squad",
+      "url": "https://www.youtube.com/watch?v=V9lb4uBkWNk",
+      "thumbnail_url": "https://i.ytimg.com/vi/V9lb4uBkWNk/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Multi-mic banter, reaction smash cuts, and deadpan zoom timing."
+    },
+    "color_palette": [
+      {
+        "name": "Deep Studio",
+        "role": "shadows",
+        "hex": "#121114"
+      },
+      {
+        "name": "Skin Warm",
+        "role": "midtones",
+        "hex": "#9E7358"
+      },
+      {
+        "name": "Key Highlight",
+        "role": "highlights",
+        "hex": "#F8F6F2"
+      },
+      {
+        "name": "Banter Yellow",
+        "role": "accent",
+        "hex": "#FACC15"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Broadcast",
+      "temp_shift": "+100K",
+      "contrast": "+14",
+      "saturation": "+12",
+      "grain_pct": 0,
+      "reference_lut": "Clean Group Comedy"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FACC15",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 4 words/line. Trim silences over 180ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.3s and -13.5 LUFS.",
+      "resolve": "Import /fcpxml/V-08.fcpxml for beat markers. Apply Clean Group Comedy (+100K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -13.5"
     }
   },
   {
@@ -2315,7 +2714,7 @@ export const STYLES = [
       "Viewers searching specific places or wanting immersive vicarious travel",
       "Balancing practical info (names, prices, locations) with sensory B-roll"
     ],
-    "reference_feel": "Appetizing & grounded travel guide — crisp bite/texture audio, clean location cards, real local interactions, and zero tourist-brochure clichés.",
+    "reference_feel": "Appetizing & grounded travel guide: crisp bite/texture audio, clean location cards, real local interactions, and zero tourist-brochure clichés.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -2370,8 +2769,7 @@ export const STYLES = [
       "caption_style": "Clean place-name + price + neighborhood lower-thirds",
       "caption_placement": "Lower-left clean pill + optional mini route map",
       "max_words_per_line": 6,
-      "chapter_cards": "Yes — Stop # / Place Name / Price tag slate",
-      "graphic_density": "Medium — stop badges, simple map pins, price/rating tags"
+      "chapter_cards": "Yes: Stop # / Place Name / Price tag slate"
     },
     "beats": [
       {
@@ -2510,7 +2908,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "4K macro cheese pull / wok flames -> cut to bustling alley",
-        "spoken": "Everyone lines up two hours at the tourist spot — the real best bite is around this corner."
+        "spoken": "Everyone lines up two hours at the tourist spot: the real best bite is around this corner."
       },
       {
         "visual": "3 rapid 1.2s street food close-ups -> holding cash in hand",
@@ -2567,23 +2965,69 @@ export const STYLES = [
         "Top-3 flashback finale"
       ]
     },
-    "visual_scene": {
-      "badge_label": "FOOD TOUR",
-      "palette": [
-        "#23160E",
-        "#3D2616",
-        "#F97316"
-      ],
-      "archetype": "food-macro",
-      "motion_fx": "handheld-drift",
-      "demo_caption": "STOP 02 · $4.50 RAMEN",
-      "demo_hud": "3.3s ASL · SIZZLE +3dB",
-      "shots": [
-        "EXT · STOREFRONT SIGN",
-        "PREP · WOK FLAME",
-        "MACRO · STEAMING BITE",
-        "VERDICT · HONEST SCORE"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Mark Wiens",
+        "handle": "@migrationology",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "0W9V5TTplDw",
+      "title": "Best STREET FOOD in Mauritius!",
+      "channel": "Mark Wiens",
+      "url": "https://www.youtube.com/watch?v=0W9V5TTplDw",
+      "thumbnail_url": "https://i.ytimg.com/vi/0W9V5TTplDw/maxresdefault.jpg",
+      "highlight_start_sec": 10,
+      "study_note": "Storefront, prep, macro sizzle, and honest first-bite loop."
+    },
+    "color_palette": [
+      {
+        "name": "Char Grill",
+        "role": "shadows",
+        "hex": "#1A1410"
+      },
+      {
+        "name": "Spice Warm",
+        "role": "midtones",
+        "hex": "#A66334"
+      },
+      {
+        "name": "Steam White",
+        "role": "highlights",
+        "hex": "#F9F4EA"
+      },
+      {
+        "name": "Chili Red",
+        "role": "accent",
+        "hex": "#EF4444"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Vivid Food",
+      "temp_shift": "+250K",
+      "contrast": "+14",
+      "saturation": "+18",
+      "grain_pct": 0,
+      "reference_lut": "Warm Culinary Crisp"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#14100C",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 6 words/line. Trim silences over 320ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 3.3s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-09.fcpxml for beat markers. Apply Warm Culinary Crisp (+250K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -2597,7 +3041,7 @@ export const STYLES = [
       "Unfiltered mindset shifts, founder lessons, and timely reactions",
       "Building deep parasocial trust through raw conversational cadence"
     ],
-    "reference_feel": "Intimate phone-in-hand monologue — moving background keeps the eye engaged while tight silence cuts make speech effortless.",
+    "reference_feel": "Intimate phone-in-hand monologue: moving background keeps the eye engaged while tight silence cuts make speech effortless.",
     "format": {
       "aspect": "both",
       "resolution": "1920x1080",
@@ -2646,7 +3090,7 @@ export const STYLES = [
       "sfx_density": "none",
       "room_tone_keep": true,
       "beat_sync": false,
-      "sound_notes": "Voice clarity is everything — run wind/road-noise isolation without turning voice robotic; keep music barely audible or zero."
+      "sound_notes": "Voice clarity is everything: run wind/road-noise isolation without turning voice robotic; keep music barely audible or zero."
     },
     "visual_rules": {
       "color_grade": "Natural auto-balanced skin; slight contrast boost so flat phone log/SDR pops",
@@ -2654,8 +3098,7 @@ export const STYLES = [
       "caption_style": "Clean 1-line minimalist subtitle or subtle key-phrase emphasis only",
       "caption_placement": "Lower center safe zone",
       "max_words_per_line": 7,
-      "chapter_cards": "Optional single thesis title in first 5s",
-      "graphic_density": "Minimal — occasional 2-word key-point pop"
+      "chapter_cards": "Optional single thesis title in first 5s"
     },
     "beats": [
       {
@@ -2767,10 +3210,10 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Clip a $20 wireless lav mic to your collar — turns windy walks into studio audio",
+      "Clip a $20 wireless lav mic to your collar: turns windy walks into studio audio",
       "Walk facing soft shade or indirect light (never harsh sun squinting or backlit silhouette)",
       "Flip the camera for 5 seconds twice during the walk to give AI easy visual relief clips",
-      "Start speaking with conviction immediately — skip 'so yeah, today I wanted to talk about'",
+      "Start speaking with conviction immediately: skip 'so yeah, today I wanted to talk about'",
       "Stop talking 2 seconds before hitting stop recording"
     ],
     "avoid": [
@@ -2782,7 +3225,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Walking briskly outdoors, eye-line locked on lens",
-        "spoken": "Most people quit right before the boring part starts working — here is why."
+        "spoken": "Most people quit right before the boring part starts working: here is why."
       },
       {
         "visual": "Car dash parked or slow cruise, direct serious look",
@@ -2804,7 +3247,7 @@ export const STYLES = [
         "minimalist chill drone"
       ],
       "sfx_kit": [
-        "None — zero SFX"
+        "None: zero SFX"
       ]
     },
     "gear_matrix": {
@@ -2835,23 +3278,76 @@ export const STYLES = [
         "Sharp single takeaway"
       ]
     },
-    "visual_scene": {
-      "badge_label": "WALK & TALK",
-      "palette": [
-        "#11161E",
-        "#1D2633",
-        "#22D3EE"
-      ],
-      "archetype": "walk-street",
-      "motion_fx": "handheld-drift",
-      "demo_caption": "stop chasing shiny things.",
-      "demo_hud": "4.5s ASL · 100/107%",
-      "shots": [
-        "A-ROLL · WALK EYE-LINE",
-        "FLIP · STREET POV",
-        "A-ROLL · 107% PUNCH",
-        "CLOSE · STOP & LAND"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels",
+      "TikTok"
+    ],
+    "reel_creators": [
+      {
+        "name": "Alex Hormozi",
+        "handle": "@hormozi",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Caleb Ralston",
+        "handle": "@calebralston",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "OHu1FY1R-x0",
+      "title": "It took me 37 years to realize what I'll tell you in 18 minutes.",
+      "channel": "Alex Hormozi",
+      "url": "https://www.youtube.com/watch?v=OHu1FY1R-x0",
+      "thumbnail_url": "https://i.ytimg.com/vi/OHu1FY1R-x0/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Direct eye contact, strict silence cuts, and crisp vocal isolation."
+    },
+    "color_palette": [
+      {
+        "name": "Matte Black",
+        "role": "shadows",
+        "hex": "#0C0C0E"
+      },
+      {
+        "name": "Neutral Grey",
+        "role": "midtones",
+        "hex": "#5A5A60"
+      },
+      {
+        "name": "Crisp White",
+        "role": "highlights",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Punch Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 High Contrast",
+      "temp_shift": "0K",
+      "contrast": "+15",
+      "saturation": "+2",
+      "grain_pct": 0,
+      "reference_lut": "Direct Authority Clean"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#000000",
+      "safe_zone_bottom_pct": 24,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set both 30fps. Auto-captions 7 words/line. Trim silences over 280ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 4.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-10.fcpxml for beat markers. Apply Direct Authority Clean (0K, contrast +15).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -2865,7 +3361,7 @@ export const STYLES = [
       "Creators who film 10–15 minutes at home and patch in phone B-roll",
       "Building loyal long-form community connection"
     ],
-    "reference_feel": "Trusted late-night studio chat — clean warm key light, calm conversational rhythm, and phone-roll cutaways illustrating every story.",
+    "reference_feel": "Trusted late-night studio chat: clean warm key light, calm conversational rhythm, and phone-roll cutaways illustrating every story.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -2920,8 +3416,7 @@ export const STYLES = [
       "caption_style": "Chapter title cards + occasional clean tweet/text/photo overlays",
       "caption_placement": "Center/side clean card overlays for receipts & photos",
       "max_words_per_line": 6,
-      "chapter_cards": "Yes — soft serif topic headings at major shifts",
-      "graphic_density": "Low-medium — personal photos, text screenshots, journal snippets"
+      "chapter_cards": "Yes: soft serif topic headings at major shifts"
     },
     "beats": [
       {
@@ -3025,7 +3520,7 @@ export const STYLES = [
       "Shoot in 4K so AI can punch in 115% cleanly with zero pixelation",
       "Drop 10–15 relevant photos, screenshots, and short clips into one folder for AI cutaways",
       "Turn off fans/AC and put mic 6–10 inches from mouth",
-      "Pause 1 second between distinct stories so AI splits chapters effortlessly"
+      "Pause 1 second between distinct stories so AI splits chapters naturally"
     ],
     "avoid": [
       "45 seconds straight of un-cut static desk talking without a single visual cutaway or zoom",
@@ -3058,7 +3553,7 @@ export const STYLES = [
         "minimal warm piano pad"
       ],
       "sfx_kit": [
-        "None — soft natural breath only"
+        "None: soft natural breath only"
       ]
     },
     "gear_matrix": {
@@ -3071,7 +3566,7 @@ export const STYLES = [
     "packaging": {
       "title_formula": "An Honest Update: [Real Turning Point / What Changed]",
       "thumbnail_formula": "Calm warm eye-contact portrait + 2–3 word honest understated phrase",
-      "first_5s_match": "Start directly on the honest turning point — zero warm-up rambling."
+      "first_5s_match": "Start directly on the honest turning point: zero warm-up rambling."
     },
     "era": "2005-2012-bedroom",
     "creators": {
@@ -3089,23 +3584,69 @@ export const STYLES = [
         "Chaptered heart-to-heart"
       ]
     },
-    "visual_scene": {
-      "badge_label": "STUDIO DIARY",
-      "palette": [
-        "#1A1512",
-        "#2C221B",
-        "#F59E0B"
-      ],
-      "archetype": "studio-diary",
-      "motion_fx": "static-calm",
-      "demo_caption": "CHAPTER 02 · WHAT CHANGED",
-      "demo_hud": "4.8s ASL · WARM KEY",
-      "shots": [
-        "MEDIUM · WARM DESK",
-        "INSERT · PHOTO RECEIPT",
-        "PUNCH · 115% TIGHT",
-        "CLOSE · QUIET LESSON"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Nathaniel Drew",
+        "handle": "@nathanieldrew_",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "bkABj1AwxrI",
+      "title": "Why You're Not Thinking Clearly",
+      "channel": "Nathaniel Drew",
+      "url": "https://www.youtube.com/watch?v=bkABj1AwxrI",
+      "thumbnail_url": "https://i.ytimg.com/vi/bkABj1AwxrI/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Thoughtful sit-down diary cut against textured everyday B-roll."
+    },
+    "color_palette": [
+      {
+        "name": "Warm Ink",
+        "role": "shadows",
+        "hex": "#1B1917"
+      },
+      {
+        "name": "Clay Slate",
+        "role": "midtones",
+        "hex": "#766F66"
+      },
+      {
+        "name": "Window Soft",
+        "role": "highlights",
+        "hex": "#F2EFE8"
+      },
+      {
+        "name": "Cobalt Note",
+        "role": "accent",
+        "hex": "#60A5FA"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Soft Film",
+      "temp_shift": "+200K",
+      "contrast": "+10",
+      "saturation": "-6",
+      "grain_pct": 9,
+      "reference_lut": "Warm Essayist Film"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 500,
+      "text_color": "#F3F3F1",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 6 words/line. Trim silences over 400ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 4.8s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-11.fcpxml for beat markers. Apply Warm Essayist Film (+200K, contrast +10).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -3119,7 +3660,7 @@ export const STYLES = [
       "Brands/creators leaning into anti-polished Gen-Z / archival authenticity",
       "Capturing pure vibe where over-editing would kill the charm"
     ],
-    "reference_feel": "MiniDV / early-2000s camcorder tape — optical zoom snaps, wind-in-the-mic honesty, imperfect framing, and zero background music.",
+    "reference_feel": "MiniDV / early-2000s camcorder tape: optical zoom snaps, wind-in-the-mic honesty, imperfect framing, and zero background music.",
     "format": {
       "aspect": "both",
       "resolution": "1440x1080",
@@ -3176,8 +3717,7 @@ export const STYLES = [
       "caption_style": "Monospace camcorder REC / date-stamp in corner only",
       "caption_placement": "Lower-right or top-left corner VCR stamp",
       "max_words_per_line": 3,
-      "chapter_cards": "Simple black slate with date or tape number",
-      "graphic_density": "Minimal — date stamp only"
+      "chapter_cards": "Simple black slate with date or tape number"
     },
     "beats": [
       {
@@ -3277,11 +3817,11 @@ export const STYLES = [
     "preshoot_checklist": [
       "Let the camera roll 5 seconds longer than feels comfortable on good moments",
       "Use real optical zoom or physical movement instead of fake digital zoom in post",
-      "Don't talk 'like a YouTuber' — talk to the people with you",
+      "Don't talk 'like a YouTuber': talk to the people with you",
       "Keep camera level on actual human moments rather than endless shoe shots"
     ],
     "avoid": [
-      "Chopping every 1.5s like a MrBeast short — kills the lo-fi authenticity",
+      "Chopping every 1.5s like a MrBeast short: kills the lo-fi authenticity",
       "Adding stock 'VHS glitch' transitions on every single cut",
       "Slapping upbeat corporate royalty-free ukulele music over raw room footage"
     ],
@@ -3292,7 +3832,7 @@ export const STYLES = [
       },
       {
         "visual": "4:3 night streetlamp grain -> quick pan to car interior",
-        "spoken": "Wait — are you actually filming right now?"
+        "spoken": "Wait: are you actually filming right now?"
       },
       {
         "visual": "Handheld shoe-to-face tilt inside messy studio",
@@ -3306,16 +3846,16 @@ export const STYLES = [
         "Zero score"
       ],
       "search_keywords": [
-        "no background music — raw room tone"
+        "no background music: raw room tone"
       ],
       "sfx_kit": [
-        "None — natural camera zoom/handling sounds only"
+        "None: natural camera zoom/handling sounds only"
       ]
     },
     "gear_matrix": {
       "phone_setup": "Phone set to 4:3 or cropped 4:3 in post + subtle film grain + EXIF date stamp",
       "pro_setup": "2000s Sony MiniDV/CCD digicam or 24-70mm handheld with built-in stereo mic",
-      "mic_rule": "Built-in camera stereo mic IS the aesthetic — never over-process into sterile podcast voice",
+      "mic_rule": "Built-in camera stereo mic IS the aesthetic: never over-process into sterile podcast voice",
       "lighting_rule": "Embrace harsh flash, neon street light, and dim tungsten authenticity",
       "shutter_rule": "1/60s at 30fps"
     },
@@ -3326,38 +3866,86 @@ export const STYLES = [
     },
     "era": "2005-2012-bedroom",
     "creators": {
-      "primary": "MiniDV / Tour Tape Archival",
+      "primary": "Andrew Ahi",
       "also_like": [
-        "Skate Crew Tapes",
-        "Retro Digicam"
+        "MiniDV Tour Tapes",
+        "Sony Handycam Creators"
       ],
-      "role": "Archival Lo-Fi Format",
-      "youtube_url": "https://www.youtube.com/results?search_query=minidv+camcorder+vlog+aesthetic",
-      "why_famous": "Anti-corporate nostalgia — optical snap-zooms, 4:3 crop, EXIF date stamps, and pure unedited room audio.",
+      "role": "Lo-Fi Camcorder Vlogger",
+      "youtube_url": "https://www.youtube.com/watch?v=nuUFbhMIy5s",
+      "why_famous": "Captures nostalgic summer energy with raw camcorder optics, imperfect zooms, and candid room audio.",
       "signature_moves": [
-        "4:3 tape framing",
-        "Optical zoom snaps",
-        "EXIF corner date stamp",
-        "Zero score under talk"
+        "Real optical zoom wobble",
+        "Zero LUT polish",
+        "Candid overlapping talk",
+        "Authentic tape timestamps"
       ]
     },
-    "visual_scene": {
-      "badge_label": "MINIDV TAPE",
-      "palette": [
-        "#16181A",
-        "#25292E",
-        "#94A3B8"
-      ],
-      "archetype": "minidv-tape",
-      "motion_fx": "handheld-drift",
-      "demo_caption": "REC ● DEC 19 2026",
-      "demo_hud": "8.5s ASL · 4:3 RAW",
-      "shots": [
-        "TAPE · PARKING LOT ZOOM",
-        "CAR · NIGHT STEREO",
-        "KITCHEN · LATE HANG",
-        "RAW · POWER-OFF CUT"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels",
+      "TikTok"
+    ],
+    "reel_creators": [
+      {
+        "name": "Andrew Ahi",
+        "handle": "@andrewahi",
+        "platform": "YouTube"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "nuUFbhMIy5s",
+      "title": "I Filmed my ENTIRE SUMMER on a CAMCORDER",
+      "channel": "Andrew Ahi",
+      "url": "https://www.youtube.com/watch?v=nuUFbhMIy5s",
+      "thumbnail_url": "https://i.ytimg.com/vi/nuUFbhMIy5s/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Honest MiniDV texture, imperfect exposure, and real tour-tape energy."
+    },
+    "color_palette": [
+      {
+        "name": "Tape Black",
+        "role": "shadows",
+        "hex": "#181715"
+      },
+      {
+        "name": "CCD Greenish",
+        "role": "midtones",
+        "hex": "#5C6862"
+      },
+      {
+        "name": "Blown Highlight",
+        "role": "highlights",
+        "hex": "#EDEBE3"
+      },
+      {
+        "name": "Rec Red",
+        "role": "accent",
+        "hex": "#E05246"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "MiniDV / CCD Emulation",
+      "temp_shift": "-150K",
+      "contrast": "+6",
+      "saturation": "+8",
+      "grain_pct": 18,
+      "reference_lut": "Sony Handycam 2002"
+    },
+    "caption_spec": {
+      "font_family": "ui-monospace",
+      "weight": 600,
+      "text_color": "#F3F3F1",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 10,
+      "position": "bottom-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set both 30fps. Auto-captions 3 words/line. Trim silences over 2500ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 8.5s and -15 LUFS.",
+      "resolve": "Import /fcpxml/V-12.fcpxml for beat markers. Apply Sony Handycam 2002 (-150K, contrast +6).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -15"
     }
   },
   {
@@ -3371,7 +3959,7 @@ export const STYLES = [
       "Turning 10 random phone clips from your day into a polished story",
       "Creators maximizing completion rate (>90%) on vertical feeds"
     ],
-    "reference_feel": "Snappy vertical mini-story — crisp narrative VO over bright moving lifestyle B-roll, clean centered captions, and a seamless ending.",
+    "reference_feel": "Snappy vertical mini-story: crisp narrative VO over bright moving lifestyle B-roll, clean centered captions, and a clean ending.",
     "format": {
       "aspect": "9:16",
       "resolution": "1080x1920",
@@ -3428,8 +4016,7 @@ export const STYLES = [
       "caption_style": "Clean 2–4 word white sans-serif with subtle dark pill or crisp outline",
       "caption_placement": "Center-lower safe zone (above Reels UI bottom 25%)",
       "max_words_per_line": 4,
-      "chapter_cards": "None — 1 hook headline in first 3 seconds only",
-      "graphic_density": "Low-medium — hook headline + crisp VO captions"
+      "chapter_cards": "None: 1 hook headline in first 3 seconds only"
     },
     "beats": [
       {
@@ -3527,7 +4114,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Shoot everything vertically (9:16) — hold each shot steady for 3–4 seconds so AI can pick the cleanest 1.6s",
+      "Shoot everything vertically (9:16): hold each shot steady for 3–4 seconds so AI can pick the cleanest 1.6s",
       "Capture 12–18 varied clips across the day (hands, screen, walking, wide room, reaction)",
       "Frame subjects slightly centered away from top/bottom platform icons",
       "Record your 40s voiceover afterward in a quiet spot with real conversational warmth"
@@ -3581,37 +4168,96 @@ export const STYLES = [
     },
     "era": "2024-2026-vertical-ai-native",
     "creators": {
-      "primary": "Daily 9:16 VO Micro-Vloggers",
+      "primary": "Devin Jatho",
       "also_like": [
-        "Modern Reels Storytellers"
+        "Lexi Hidalgo",
+        "KallMeKris"
       ],
-      "role": "Vertical VO Montage",
-      "youtube_url": "https://www.youtube.com/results?search_query=day+in+my+life+voiceover+micro+vlog",
-      "why_famous": "Let creators post daily high-completion (90%+) mini-stories without ever talking on camera in public.",
+      "role": "Short-Form Reel Architect",
+      "youtube_url": "https://www.youtube.com/@devinjatho",
+      "why_famous": "Popularized high-retention Instagram Reels hooks, tactile sound design, and tight vertical editing.",
       "signature_moves": [
-        "1.6s B-roll phrase cuts",
-        "140ms crisp VO trim",
-        "Safe-zone 3-word caps",
-        "Instant loop ending"
+        "Frame-1 visual hook",
+        "6s hook caption discipline",
+        "Sound-snapped transitions",
+        "9:16 safe-zone framing"
       ]
     },
-    "visual_scene": {
-      "badge_label": "9:16 VO REEL",
-      "palette": [
-        "#111927",
-        "#1F2E47",
-        "#34D399"
-      ],
-      "archetype": "reels-vo",
-      "motion_fx": "word-pop",
-      "demo_caption": "before 9am today",
-      "demo_hud": "1.6s ASL · 9:16 LOOP",
-      "shots": [
-        "HOOK · FAST MOTION",
-        "POV · COFFEE POUR",
-        "DESK · TYPING BURST",
-        "LOOP · RESULT CLOSE"
-      ]
+    "platform_tags": [
+      "Reels",
+      "TikTok",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Devin Jatho",
+        "handle": "@devinjatho",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Lexi Hidalgo",
+        "handle": "@lexihidalgo",
+        "platform": "TikTok"
+      },
+      {
+        "name": "KallMeKris",
+        "handle": "@kallmekris",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "zBRbnwXk19M",
+      "title": "The NEW Strategy to Get Millions of Views on Instagram",
+      "channel": "Devin Jatho",
+      "url": "https://www.youtube.com/watch?v=zBRbnwXk19M",
+      "thumbnail_url": "https://i.ytimg.com/vi/zBRbnwXk19M/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Fast vertical storytelling with crisp sound design and tight hook pacing."
+    },
+    "color_palette": [
+      {
+        "name": "Obsidian",
+        "role": "shadows",
+        "hex": "#0D0E10"
+      },
+      {
+        "name": "Slate Mid",
+        "role": "midtones",
+        "hex": "#494D57"
+      },
+      {
+        "name": "Clean Cream",
+        "role": "highlights",
+        "hex": "#F5F5F0"
+      },
+      {
+        "name": "Hook Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Apple Log / Rec.709",
+      "temp_shift": "+80K",
+      "contrast": "+16",
+      "saturation": "+6",
+      "grain_pct": 4,
+      "reference_lut": "Crisp Vertical Reel Grade"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 24,
+      "position": "center-lower",
+      "hook_only_sec": 6
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. Auto-captions first 6s only. Trim silences over 140ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.6s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-13.fcpxml for beat markers. Apply Crisp Vertical Reel Grade (+80K, contrast +16).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -3625,7 +4271,7 @@ export const STYLES = [
       "Zero-music, high-trust candid reels that don't feel 'over-edited'",
       "30-second capture-and-post moments straight from the room"
     ],
-    "reference_feel": "Measured from Drey's top-performing real-life reel (DcoqdqiEjIF: 3,619 views, 18.5s avg watch of 28s) — raw presence, single locked caption line, pure room audio.",
+    "reference_feel": "Measured from Drey's top-performing real-life reel (DcoqdqiEjIF: 3,619 views, 18.5s avg watch of 28s): raw presence, single locked caption line, pure room audio.",
     "format": {
       "aspect": "9:16",
       "resolution": "1080x1920",
@@ -3682,8 +4328,7 @@ export const STYLES = [
       "caption_style": "One single title line in quotes inside a solid black box, held on screen the entire time",
       "caption_placement": "Dead center vertical/horizontal",
       "max_words_per_line": 8,
-      "chapter_cards": "None — the single centered quote box IS the entire hook & frame",
-      "graphic_density": "Minimal — 1 persistent black-box quote line only; no karaoke captions"
+      "chapter_cards": "None: the single centered quote box IS the entire hook & frame"
     },
     "beats": [
       {
@@ -3781,22 +4426,22 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Keep the phone moving smoothly — start close on the physical object causing the moment",
+      "Keep the phone moving smoothly: start close on the physical object causing the moment",
       "Pan or shoot a clean 10s angle of the people reacting in the room",
       "Grab an 8–10s closing close-up back on the object",
       "Keep background speakers/music off in the room if possible so voices carry clearly",
       "Leave dead-center space in framing for the single black-box caption"
     ],
     "avoid": [
-      "Adding background music or whoosh SFX — ruins the measured raw room realism",
-      "Chopping into 15 fast cuts — this style relies on ~1 cut per 10 seconds",
+      "Adding background music or whoosh SFX: ruins the measured raw room realism",
+      "Chopping into 15 fast cuts: this style relies on ~1 cut per 10 seconds",
       "Word-by-word karaoke captions instead of the single persistent centered quote box",
       "Ending on a talking face instead of returning to the object close-up"
     ],
     "hooks": [
       {
         "visual": "Moving phone camera tight on physical object (pizza box, sneaker, receipt) + centered black-box quote",
-        "spoken": "(Natural room voices debating the object — zero scripted opener)"
+        "spoken": "(Natural room voices debating the object: zero scripted opener)"
       },
       {
         "visual": "Close-up of broken/weird item on table -> pan up toward room",
@@ -3808,22 +4453,22 @@ export const STYLES = [
       }
     ],
     "music_brief": {
-      "bpm_range": "0 BPM — NO MUSIC",
+      "bpm_range": "0 BPM: NO MUSIC",
       "genres": [
-        "None — measured spec uses 100% pure natural room sound"
+        "None: measured spec uses 100% pure natural room sound"
       ],
       "search_keywords": [
         "no music",
         "pure room ambience -14.6 LUFS"
       ],
       "sfx_kit": [
-        "None — zero SFX"
+        "None: zero SFX"
       ]
     },
     "gear_matrix": {
-      "phone_setup": "Vertical 9:16 1x handheld phone moving smoothly — zero gimbal needed, natural hand drift",
+      "phone_setup": "Vertical 9:16 1x handheld phone moving smoothly: zero gimbal needed, natural hand drift",
       "pro_setup": "Any vertical phone (do NOT over-produce with cinema rig; phone intimacy is the secret)",
-      "mic_rule": "Phone mic in room normalized cleanly to -14.6 LUFS — keep real room resonance",
+      "mic_rule": "Phone mic in room normalized cleanly to -14.6 LUFS: keep real room resonance",
       "lighting_rule": "Real room lighting as-is (balanced exposure only)",
       "shutter_rule": "Default 30fps mobile shutter"
     },
@@ -3836,34 +4481,89 @@ export const STYLES = [
     "creators": {
       "primary": "Drey Thomas",
       "also_like": [
-        "Viral Editz Candid Spec"
+        "Brandon Li",
+        "Raw Phone Micro-Vloggers"
       ],
-      "role": "Measured Real-Life Candid",
-      "youtube_url": "https://vlog.dreytools.com/v/V-14",
-      "why_famous": "Measured top-performing candid format: 28s moving phone shot, 1 cut per 10s, pure -14.6 LUFS room sound.",
+      "role": "Measured Candid Micro-Vlog",
+      "youtube_url": "https://www.instagram.com/itisdrey",
+      "why_famous": "Measured ~28s spec (~1 cut per 10s): moving phone object to reaction to object, single black-box quote, and -14.6 LUFS room sound.",
       "signature_moves": [
-        "Object -> Reaction -> Object",
-        "1 cut every 10 seconds",
-        "Locked center black-box quote",
-        "Zero music / zero SFX"
+        "Object -> reaction -> object",
+        "Single centered black-box quote",
+        "-14.6 LUFS raw room audio",
+        "12% top / 26% bottom safe zone"
       ]
     },
-    "visual_scene": {
-      "badge_label": "DREY MEASURED",
-      "palette": [
-        "#141418",
-        "#24242C",
-        "#FFFFFF"
-      ],
-      "archetype": "drey-quote-box",
-      "motion_fx": "handheld-drift",
-      "demo_caption": "\"Who actually ordered this?\"",
-      "demo_hud": "9.3s ASL · -14.6 LUFS",
-      "shots": [
-        "OBJ · CLOSE PIZZA BOX",
-        "REACT · ROOM DEBATE",
-        "OBJ · CLOSE BOOKEND"
-      ]
+    "platform_tags": [
+      "Reels",
+      "TikTok",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Drey Thomas",
+        "handle": "@itisdrey",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Brandon Li",
+        "handle": "@brandonli_film",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "dKkq6GeBWxs",
+      "title": "How to Film Your Day Cinematically with Osmo Pocket 4P",
+      "channel": "Brandon Li",
+      "url": "https://www.youtube.com/watch?v=dKkq6GeBWxs",
+      "thumbnail_url": "https://i.ytimg.com/vi/dKkq6GeBWxs/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Measured 28s handheld phone spec by Drey Thomas paired with Brandon Li handheld framing."
+    },
+    "color_palette": [
+      {
+        "name": "Room Shadow",
+        "role": "shadows",
+        "hex": "#141416"
+      },
+      {
+        "name": "Neutral Phone",
+        "role": "midtones",
+        "hex": "#6E6D6B"
+      },
+      {
+        "name": "Daylight Top",
+        "role": "highlights",
+        "hex": "#F2F2EF"
+      },
+      {
+        "name": "Quote Box Black",
+        "role": "accent",
+        "hex": "#0B0B0C"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Native Phone Rec.709",
+      "temp_shift": "0K",
+      "contrast": "+4",
+      "saturation": "0",
+      "grain_pct": 0,
+      "reference_lut": "Zero LUT (Raw Realism)"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#FFFFFF",
+      "bg_color": "#000000",
+      "safe_zone_bottom_pct": 26,
+      "position": "center-locked",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. Auto-captions 8 words/line. Trim silences over 900ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 9.3s and -14.6 LUFS.",
+      "resolve": "Import /fcpxml/V-14.fcpxml for beat markers. Apply Zero LUT (Raw Realism) (0K, contrast +4).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -14.6"
     }
   },
   {
@@ -3877,7 +4577,7 @@ export const STYLES = [
       "High-energy creators speaking directly to camera between outfit/setup cuts",
       "TikTok & IG Reels discovery reach"
     ],
-    "reference_feel": "Magnetic vertical diary — immediate first-frame movement + direct eye contact, quick tactile cuts, and brisk upbeat energy.",
+    "reference_feel": "Magnetic vertical diary: immediate first-frame movement + direct eye contact, quick tactile cuts, and brisk upbeat energy.",
     "format": {
       "aspect": "9:16",
       "resolution": "1080x1920",
@@ -3934,8 +4634,7 @@ export const STYLES = [
       "caption_style": "Punchy 2–3 word bold captions with key-word highlight",
       "caption_placement": "Lower-middle safe zone",
       "max_words_per_line": 3,
-      "chapter_cards": "3s opening bold hook sticker only",
-      "graphic_density": "Medium — crisp word captions + opening hook badge"
+      "chapter_cards": "3s opening bold hook sticker only"
     },
     "beats": [
       {
@@ -4034,7 +4733,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Start moving BEFORE you finish your first sentence — never sit still waiting to hit record",
+      "Start moving BEFORE you finish your first sentence: never sit still waiting to hit record",
       "Film actions in tight 3s bursts (grabbing gear, opening door, walking past mirror)",
       "Speak 15% more energetically than normal room volume",
       "Leave clean headroom/chin space for vertical captions"
@@ -4089,37 +4788,96 @@ export const STYLES = [
     },
     "era": "2024-2026-vertical-ai-native",
     "creators": {
-      "primary": "Fast GRWM / Come-With-Me",
+      "primary": "Alix Earle",
       "also_like": [
-        "TikTok Daily Creators"
+        "Monet McMichael",
+        "Lexi Hidalgo"
       ],
-      "role": "High-Energy Vertical Diary",
-      "youtube_url": "https://www.youtube.com/results?search_query=come+with+me+fast+cut+grwm+vlog",
-      "why_famous": "Built for instant scroll-stopping movement in 1.8s with action-matched prep cuts at 60fps.",
+      "role": "GRWM & Come-With-Me Icon",
+      "youtube_url": "https://www.youtube.com/@alixearle",
+      "why_famous": "Defined unfiltered vertical GRWM vlogging where raw conversation happens while getting ready.",
       "signature_moves": [
-        "1.8s frame-1 grab hook",
-        "60fps action match cuts",
-        "110ms tight silence trim",
-        "Punchy 3-word captions"
+        "Continuous task action",
+        "Confessional direct eye contact",
+        "6s hook text opener",
+        "Snappy breath-only jump cuts"
       ]
     },
-    "visual_scene": {
-      "badge_label": "GRWM 60FPS",
-      "palette": [
-        "#1D1221",
-        "#35203C",
-        "#F472B6"
-      ],
-      "archetype": "grwm-snap",
-      "motion_fx": "speed-ramp",
-      "demo_caption": "COME WITH ME!",
-      "demo_hud": "1.4s ASL · 60FPS",
-      "shots": [
-        "SNAP · GRAB KEYS",
-        "COUNTER · 1.1s PREP",
-        "CAR · DOOR SLAM",
-        "ARRIVE · REVEAL"
-      ]
+    "platform_tags": [
+      "TikTok",
+      "Reels",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Alix Earle",
+        "handle": "@alixearle",
+        "platform": "TikTok"
+      },
+      {
+        "name": "Monet McMichael",
+        "handle": "@monetmcmichael",
+        "platform": "TikTok"
+      },
+      {
+        "name": "Lexi Hidalgo",
+        "handle": "@lexihidalgo",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "Xo1cz2kJ9MY",
+      "title": "Get Reale With Me",
+      "channel": "Alix Earle",
+      "url": "https://www.youtube.com/watch?v=Xo1cz2kJ9MY",
+      "thumbnail_url": "https://i.ytimg.com/vi/Xo1cz2kJ9MY/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Unfiltered GRWM pacing combining real-time task action and confessional chat."
+    },
+    "color_palette": [
+      {
+        "name": "Mirror Shadow",
+        "role": "shadows",
+        "hex": "#231F1E"
+      },
+      {
+        "name": "Warm Skin",
+        "role": "midtones",
+        "hex": "#BA937E"
+      },
+      {
+        "name": "Ring Daylight",
+        "role": "highlights",
+        "hex": "#FAF7F3"
+      },
+      {
+        "name": "Rose Pop",
+        "role": "accent",
+        "hex": "#E8799B"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "iPhone Native / Warm",
+      "temp_shift": "+150K",
+      "contrast": "+6",
+      "saturation": "+4",
+      "grain_pct": 0,
+      "reference_lut": "Bright Vanity Daylight"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 26,
+      "position": "lower-middle",
+      "hook_only_sec": 6
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 60fps. Auto-captions first 6s only. Trim silences over 110ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.4s and -13.5 LUFS.",
+      "resolve": "Import /fcpxml/V-15.fcpxml for beat markers. Apply Bright Vanity Daylight (+150K, contrast +6).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -13.5"
     }
   },
   {
@@ -4133,7 +4891,7 @@ export const STYLES = [
       "Showing simultaneously WHAT you clicked/built and HOW it behaved in real life",
       "Creators who want high information density without boring screen shares"
     ],
-    "reference_feel": "Hyper-clear visual engineering vlog — crisp PiP/split layouts, smooth cursor zooms, and live real-world tests proving the build.",
+    "reference_feel": "Hyper-clear visual engineering vlog: crisp PiP/split layouts, smooth cursor zooms, and live real-world tests proving the build.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -4189,8 +4947,7 @@ export const STYLES = [
       "caption_style": "Terminal/architecture callout labels + key metric badges",
       "caption_placement": "Top bar or clean floating callout cards",
       "max_words_per_line": 6,
-      "chapter_cards": "Minimal dark/cyan pipeline step badges (STEP 1 -> RESULT)",
-      "graphic_density": "High — split screens, PiP rounded cards, highlighted UI regions"
+      "chapter_cards": "Minimal dark/cyan pipeline step badges (STEP 1 -> RESULT)"
     },
     "beats": [
       {
@@ -4313,7 +5070,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Record screen and face cam as TWO separate files (never bake tiny webcam inside OBS — gives AI full layout control)",
+      "Record screen and face cam as TWO separate files (never bake tiny webcam inside OBS: gives AI full layout control)",
       "Zoom browser/editor to 125%–150% before recording so text stays legible on phones",
       "Film a 15s vertical/horizontal phone clip of the tool working in real life for the 50/50 opener",
       "Keep clean separate mic track"
@@ -4330,7 +5087,7 @@ export const STYLES = [
       },
       {
         "visual": "Full screen live URL working -> zoom out to PiP founder at desk",
-        "spoken": "I built this entire workflow in one afternoon — let me show you every moving piece."
+        "spoken": "I built this entire workflow in one afternoon: let me show you every moving piece."
       },
       {
         "visual": "Clean phone clip of IRL problem -> cut to 150% zoomed UI fixing it",
@@ -4384,23 +5141,70 @@ export const STYLES = [
         "Rounded PiP face cam"
       ]
     },
-    "visual_scene": {
-      "badge_label": "SPLIT + IRL",
-      "palette": [
-        "#09181D",
-        "#122F3A",
-        "#22D3EE"
-      ],
-      "archetype": "split-5050",
-      "motion_fx": "split-morph",
-      "demo_caption": "50/50 CODE + IRL TEST",
-      "demo_hud": "3.1s ASL · 45% GFX",
-      "shots": [
-        "SPLIT · TERM + REALITY",
-        "PIP · UI ZOOM 150%",
-        "TURN · BUG TO FIX",
-        "LIVE · URL DEPLOY"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Fireship",
+        "handle": "@fireship_dev",
+        "platform": "YouTube"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "PeMlggyqz0Y",
+      "title": "Machine Learning Explained in 100 Seconds",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=PeMlggyqz0Y",
+      "thumbnail_url": "https://i.ytimg.com/vi/PeMlggyqz0Y/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Ultra-tight screen-and-code narration with rapid visual receipt swaps."
+    },
+    "color_palette": [
+      {
+        "name": "Code Void",
+        "role": "shadows",
+        "hex": "#0B0D12"
+      },
+      {
+        "name": "Terminal Grey",
+        "role": "midtones",
+        "hex": "#3A4252"
+      },
+      {
+        "name": "Syntax White",
+        "role": "highlights",
+        "hex": "#F1F5F9"
+      },
+      {
+        "name": "Signal Cyan",
+        "role": "accent",
+        "hex": "#38BDF8"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Screen Capture sRGB",
+      "temp_shift": "0K",
+      "contrast": "+12",
+      "saturation": "+6",
+      "grain_pct": 0,
+      "reference_lut": "Crisp Screen Native"
+    },
+    "caption_spec": {
+      "font_family": "ui-monospace",
+      "weight": 700,
+      "text_color": "#F1F5F9",
+      "bg_color": "#0B0D12",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 6 words/line. Trim silences over 260ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 3.1s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-16.fcpxml for beat markers. Apply Crisp Screen Native (0K, contrast +12).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -4414,7 +5218,7 @@ export const STYLES = [
       "Creators pairing HyperFrames/Motion Studio graphics with handheld footage",
       "Turning casual footage into a polished high-authority episode"
     ],
-    "reference_feel": "Editorial motion-upgraded vlog — crisp serif/sans chapter dividers, floating timeline/stat overlays, and purposeful rhythm.",
+    "reference_feel": "Editorial motion-upgraded vlog: crisp serif/sans chapter dividers, floating timeline/stat overlays, and purposeful rhythm.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -4469,8 +5273,7 @@ export const STYLES = [
       "caption_style": "Kinetic callout cards, animated counters, and serif chapter dividers",
       "caption_placement": "Side-split negative space or full-screen 1.6s slate",
       "max_words_per_line": 5,
-      "chapter_cards": "Yes — signature 1.6s Motion Studio-style chapter slates",
-      "graphic_density": "High — animated cards, numbers, timelines, checklists"
+      "chapter_cards": "Yes: signature 1.6s Motion Studio-style chapter slates"
     },
     "beats": [
       {
@@ -4586,7 +5389,7 @@ export const STYLES = [
       "Leave 1s pauses before big topic pivots for clean chapter slate insertion"
     ],
     "avoid": [
-      "Animating EVERY single sentence — reserve motion cards for the 10–15% hero moments",
+      "Animating EVERY single sentence: reserve motion cards for the 10–15% hero moments",
       "Clashing neon comic templates over calm realistic footage",
       "Covering your eyes or mouth with floating stat cards"
     ],
@@ -4648,23 +5451,70 @@ export const STYLES = [
         "Mechanical -18 dB clicks"
       ]
     },
-    "visual_scene": {
-      "badge_label": "MOTION VLOG",
-      "palette": [
-        "#0E111E",
-        "#191F38",
-        "#60A5FA"
-      ],
-      "archetype": "motion-cards",
-      "motion_fx": "split-morph",
-      "demo_caption": "STAT: +214% RETENTION",
-      "demo_hud": "3.5s ASL · CARDS ON",
-      "shots": [
-        "SLATE · CHAPTER 01",
-        "A-ROLL · CARD BESIDE",
-        "TIMELINE · PROGRESS BAR",
-        "CLOSE · 3-BULLET CARD"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Cleo Abram",
+        "handle": "@cleoabram",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "IiccMHqXxVo",
+      "title": "So You Just Cut A Deep Sea Internet Cable",
+      "channel": "Cleo Abram",
+      "url": "https://www.youtube.com/watch?v=IiccMHqXxVo",
+      "thumbnail_url": "https://i.ytimg.com/vi/IiccMHqXxVo/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Clean chapter cards, optimistic curiosity pacing, and crisp visual explainers."
+    },
+    "color_palette": [
+      {
+        "name": "Deep Slate",
+        "role": "shadows",
+        "hex": "#10141B"
+      },
+      {
+        "name": "Cool Studio",
+        "role": "midtones",
+        "hex": "#4D5D75"
+      },
+      {
+        "name": "Crisp Paper",
+        "role": "highlights",
+        "hex": "#F4F6FA"
+      },
+      {
+        "name": "Signal Lime",
+        "role": "accent",
+        "hex": "#A3E635"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Broadcast",
+      "temp_shift": "-50K",
+      "contrast": "+14",
+      "saturation": "+8",
+      "grain_pct": 0,
+      "reference_lut": "Modern Explainer Crisp"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#0B0B0C",
+      "bg_color": "#F4F6FA",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-third",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 5 words/line. Trim silences over 320ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 3.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-17.fcpxml for beat markers. Apply Modern Explainer Crisp (-50K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -4678,7 +5528,7 @@ export const STYLES = [
       "Consistent Sunday recap series across YouTube or X",
       "Maximum output-to-effort ratio when pairing AI curation with 15-min VO"
     ],
-    "reference_feel": "Tight weekly chronicle — clean Mon–Sun day tags, rapid best-of-day highlights, and one overarching narrative voiceover.",
+    "reference_feel": "Tight weekly chronicle: clean Mon–Sun day tags, rapid best-of-day highlights, and one overarching narrative voiceover.",
     "format": {
       "aspect": "16:9",
       "resolution": "1920x1080",
@@ -4734,8 +5584,7 @@ export const STYLES = [
       "caption_style": "Minimalist Mon–Sun corner pill + key event label",
       "caption_placement": "Top-left day pill (MON · 01)",
       "max_words_per_line": 4,
-      "chapter_cards": "Yes — crisp 0.6s Mon–Sun day divider badges",
-      "graphic_density": "Medium — day pills, progress counter, rare screenshot"
+      "chapter_cards": "Yes: crisp 0.6s Mon–Sun day divider badges"
     },
     "beats": [
       {
@@ -4847,7 +5696,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Dump every clip from the week into ONE folder (`week-XX-raw`) — AI handles the sorting",
+      "Dump every clip from the week into ONE folder (`week-XX-raw`): AI handles the sorting",
       "Film horizontal (16:9) all week if publishing on YouTube",
       "Whenever something funny or intense happens, capture 10s with audio so AI can drop it in live",
       "Jot 1 sentence each night in Notes on what actually mattered that day"
@@ -4901,37 +5750,89 @@ export const STYLES = [
     },
     "era": "2013-2016-daily",
     "creators": {
-      "primary": "Weekly Chronicle Founders",
+      "primary": "Ali Abdaal",
       "also_like": [
-        "Sunday Recap Vloggers"
+        "Lexi Hidalgo",
+        "Monet McMichael"
       ],
-      "role": "High-Compression Weekly Log",
-      "youtube_url": "https://www.youtube.com/results?search_query=week+in+my+life+5+minute+recap+vlog",
-      "why_famous": "Compresses 7 messy days of phone clips into a cohesive 5-minute Mon–Sun story with minimal editing time.",
+      "role": "Weekly Digest & Productivity Vlogger",
+      "youtube_url": "https://www.youtube.com/@aliabdaal",
+      "why_famous": "Turns dense weeks of work, learning, and travel into calm structured recaps.",
       "signature_moves": [
-        "EXIF weekday sorting",
-        "MON–SUN corner badges",
-        "Live Thu/Fri soundbites",
-        "Sunday 4-min VO glue"
+        "MON-SUN corner labels",
+        "Clean Sunday VO glue",
+        "Key takeaway chapter cards",
+        "Balanced desk/life B-roll"
       ]
     },
-    "visual_scene": {
-      "badge_label": "WEEK RECAP",
-      "palette": [
-        "#121826",
-        "#202A42",
-        "#34D399"
-      ],
-      "archetype": "week-pills",
-      "motion_fx": "whip-pan",
-      "demo_caption": "WED · 03 · SHIP DAY",
-      "demo_hud": "2.4s ASL · MON-SUN",
-      "shots": [
-        "MON · KICKOFF CLIP",
-        "WED · BUILD SPRINT",
-        "FRI · LIVE SOUNDBITE",
-        "SUN · QUIET WRAP"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Ali Abdaal",
+        "handle": "@aliabdaal",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Monet McMichael",
+        "handle": "@monetmcmichael",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "nR80VkXyjYE",
+      "title": "The Only Time Management Video You'll Ever Need",
+      "channel": "Ali Abdaal",
+      "url": "https://www.youtube.com/watch?v=nR80VkXyjYE",
+      "thumbnail_url": "https://i.ytimg.com/vi/nR80VkXyjYE/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Structured weekday digest with clean corner day labels and calm voiceover."
+    },
+    "color_palette": [
+      {
+        "name": "Desk Dark",
+        "role": "shadows",
+        "hex": "#16181D"
+      },
+      {
+        "name": "Warm Studio",
+        "role": "midtones",
+        "hex": "#686B70"
+      },
+      {
+        "name": "Clean Soft",
+        "role": "highlights",
+        "hex": "#F7F7F5"
+      },
+      {
+        "name": "Calendar Teal",
+        "role": "accent",
+        "hex": "#2DD4BF"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Daylight",
+      "temp_shift": "+120K",
+      "contrast": "+8",
+      "saturation": "+2",
+      "grain_pct": 0,
+      "reference_lut": "Clean Creator Studio"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#F3F3F1",
+      "bg_color": "#141416",
+      "safe_zone_bottom_pct": 12,
+      "position": "top-left-badge",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 4 words/line. Trim silences over 240ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.4s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-18.fcpxml for beat markers. Apply Clean Creator Studio (+120K, contrast +8).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -4939,13 +5840,13 @@ export const STYLES = [
     "slug": "raw-gym-monologue",
     "name": "Raw Gym / Car Uncut Monologue",
     "family": "raw-conversational",
-    "tagline": "Long-form unvarnished post-workout or parked-car truth — slow cuts, zero music, raw breath & grit.",
+    "tagline": "Long-form unvarnished post-workout or parked-car truth: slow cuts, zero music, raw breath & grit.",
     "best_for": [
       "Deep unfiltered philosophical/founder thoughts after training or heavy work",
       "Creators building hardcore loyal audiences who hate flashy edits",
       "Zero-prep 15–25 minute uploads recorded in one take on a phone"
     ],
-    "reference_feel": "Unpolished direct-to-lens confession — zero background music, steady eye contact, raw room/gym echo, and minimal cuts.",
+    "reference_feel": "Unpolished direct-to-lens confession: zero background music, steady eye contact, raw room/gym echo, and minimal cuts.",
     "format": {
       "aspect": "16:9",
       "resolution": "1920x1080",
@@ -4970,7 +5871,7 @@ export const STYLES = [
       "filler_word_removal": "keep",
       "j_l_cut_offset_ms": 0,
       "primary_transition": "straight unmasked jump cut only on major thought pauses",
-      "rhythm_note": "Do NOT chop every pause — let the speaker think out loud, catch a breath, and land the thought organically."
+      "rhythm_note": "Do NOT chop every pause: let the speaker think out loud, catch a breath, and land the thought organically."
     },
     "shot_recipe": {
       "a_roll_pct": 92,
@@ -4995,13 +5896,12 @@ export const STYLES = [
       "sound_notes": "Zero music, zero SFX. Apply gentle wind/AC de-noise only if distracting; preserve natural vocal grit and room acoustics."
     },
     "visual_rules": {
-      "color_grade": "Raw natural SDR contrast — no teal-and-orange LUT",
+      "color_grade": "Raw natural SDR contrast: no teal-and-orange LUT",
       "caption_enabled": false,
       "caption_style": "None (optional single 4-second topic title at 0:00 only)",
       "caption_placement": "Lower-left subtle text if used",
       "max_words_per_line": 6,
-      "chapter_cards": "None — YouTube description timestamps only",
-      "graphic_density": "None — 100% pure human presence"
+      "chapter_cards": "None: YouTube description timestamps only"
     },
     "beats": [
       {
@@ -5099,10 +5999,10 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Prop the phone steady on steering wheel/gym bag at eye level — not pointing up from your lap",
+      "Prop the phone steady on steering wheel/gym bag at eye level: not pointing up from your lap",
       "Turn car AC fan down to 1 or off while parked so mic stays clean",
       "Talk directly like you're leaving a voice memo for one smart friend",
-      "Skip 'hey guys welcome back' — start straight with what's on your mind"
+      "Skip 'hey guys welcome back': start straight with what's on your mind"
     ],
     "avoid": [
       "Chopping every 300ms pause into robotic hyper-edited jump cuts",
@@ -5124,9 +6024,9 @@ export const STYLES = [
       }
     ],
     "music_brief": {
-      "bpm_range": "0 BPM — NO MUSIC",
+      "bpm_range": "0 BPM: NO MUSIC",
       "genres": [
-        "None — pure raw voice & natural room tone"
+        "None: pure raw voice & natural room tone"
       ],
       "search_keywords": [
         "no music"
@@ -5137,9 +6037,9 @@ export const STYLES = [
     },
     "gear_matrix": {
       "phone_setup": "16:9 horizontal rear or front phone propped steady + wireless clip mic (or quiet car)",
-      "pro_setup": "Not needed — phone simplicity IS the credibility of this format",
+      "pro_setup": "Not needed: phone simplicity IS the credibility of this format",
       "mic_rule": "Car parked with AC off sounds surprisingly studio-clean; outdoors use clip lav",
-      "lighting_rule": "Natural windshield daylight or gym ambient — zero ring lights",
+      "lighting_rule": "Natural windshield daylight or gym ambient: zero ring lights",
       "shutter_rule": "Default 30fps"
     },
     "packaging": {
@@ -5163,23 +6063,69 @@ export const STYLES = [
         "Real breathing kept"
       ]
     },
-    "visual_scene": {
-      "badge_label": "SAM SULEK",
-      "palette": [
-        "#131316",
-        "#242429",
-        "#A1A1AA"
-      ],
-      "archetype": "gym-monologue",
-      "motion_fx": "static-calm",
-      "demo_caption": "(raw audio · zero music)",
-      "demo_hud": "11.5s ASL · NO BED",
-      "shots": [
-        "CAR · STEERING WHEEL PROP",
-        "GYM · BENCH BREATH",
-        "CAR · DEEP UNPACK",
-        "CLOSE · HONEST LAND"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Sam Sulek",
+        "handle": "@sam_sulek",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "I3wI-DWb0Vg",
+      "title": "Light Shoulder Pump",
+      "channel": "Sam Sulek",
+      "url": "https://www.youtube.com/watch?v=I3wI-DWb0Vg",
+      "thumbnail_url": "https://i.ytimg.com/vi/I3wI-DWb0Vg/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Raw parked-car and gym holds with zero background music."
+    },
+    "color_palette": [
+      {
+        "name": "Gym Shadow",
+        "role": "shadows",
+        "hex": "#141414"
+      },
+      {
+        "name": "Car Interior",
+        "role": "midtones",
+        "hex": "#504E4B"
+      },
+      {
+        "name": "Overhead Bulb",
+        "role": "highlights",
+        "hex": "#E5E2DC"
+      },
+      {
+        "name": "Raw Chalk",
+        "role": "accent",
+        "hex": "#D4D4D8"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Unedited Natural",
+      "temp_shift": "0K",
+      "contrast": "+2",
+      "saturation": "0",
+      "grain_pct": 0,
+      "reference_lut": "No LUT (Raw Camera)"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 400,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 10,
+      "position": "none",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 6 words/line. Trim silences over 1200ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 11.5s and -14.5 LUFS.",
+      "resolve": "Import /fcpxml/V-19.fcpxml for beat markers. Apply No LUT (Raw Camera) (0K, contrast +2).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14.5"
     }
   },
   {
@@ -5193,7 +6139,7 @@ export const STYLES = [
       "Personality channels thriving on sarcastic inner-monologue editing",
       "Solo filming without needing a crew or crazy budget"
     ],
-    "reference_feel": "Dry self-aware YouTube comedy diary — rapid 130% crop zooms on awkward silences, centered sarcastic editor notes, and snappy pacing.",
+    "reference_feel": "Dry self-aware YouTube comedy diary: rapid 130% crop zooms on awkward silences, centered sarcastic editor notes, and snappy pacing.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -5248,8 +6194,7 @@ export const STYLES = [
       "caption_style": "Short sarcastic white-on-black or clean bold center editor-note popups",
       "caption_placement": "Center or upper-center for 1.2s editor roast tags",
       "max_words_per_line": 5,
-      "chapter_cards": "Ironic lowercase title cards",
-      "graphic_density": "Medium — punch-in zooms + sarcastic text notes"
+      "chapter_cards": "Ironic lowercase title cards"
     },
     "beats": [
       {
@@ -5363,7 +6308,7 @@ export const STYLES = [
       "Shoot in 4K so 135% comedy punch-in zooms stay razor sharp",
       "Hold an awkward straight face at the lens for 1.5s whenever something goes slightly wrong",
       "Put the camera inside funny mundane spots (fridge shelf, microwave, car floor)",
-      "Keep dry observations concise — one punchy sentence beats three"
+      "Keep dry observations concise: one punchy sentence beats three"
     ],
     "avoid": [
       "Overusing loud cartoon boing/vine-boom SFX on every single zoom",
@@ -5373,7 +6318,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Camera sitting inside fridge looking out at tired creator",
-        "spoken": "I have $14, half an onion, and zero self-control — let's make dinner."
+        "spoken": "I have $14, half an onion, and zero self-control: let's make dinner."
       },
       {
         "visual": "130% zoom onto crooked shelf/spill",
@@ -5406,7 +6351,7 @@ export const STYLES = [
       "phone_setup": "4K30 phone + MagSafe mount (fridge/mirror/car) + small lav mic",
       "pro_setup": "24mm f/2.8 4K30 on tiny tabletop tripod + mini shotgun",
       "mic_rule": "Clean close mic so whispered sarcastic side-comments read clearly",
-      "lighting_rule": "Bright everyday room lighting — comedy needs clear facial expressions",
+      "lighting_rule": "Bright everyday room lighting: comedy needs clear facial expressions",
       "shutter_rule": "1/60s at 30fps"
     },
     "packaging": {
@@ -5430,23 +6375,75 @@ export const STYLES = [
         "Abrupt music mutes"
       ]
     },
-    "visual_scene": {
-      "badge_label": "EMMA STYLE",
-      "palette": [
-        "#1C1518",
-        "#35262C",
-        "#F472B6"
-      ],
-      "archetype": "emma-zoom-roast",
-      "motion_fx": "zoom-135",
-      "demo_caption": "*me pretending it's fine*",
-      "demo_hud": "2.4s ASL · 130% ZOOM",
-      "shots": [
-        "FRIDGE · OPEN ANGLE",
-        "ZOOM · 135% DEADPAN",
-        "CAR · ICED COFFEE RANT",
-        "ANTI-CLIMAX · CUT"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Emma Chamberlain",
+        "handle": "@emmachamberlain",
+        "platform": "Instagram"
+      },
+      {
+        "name": "KallMeKris",
+        "handle": "@kallmekris",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "IrKUfT6Br0A",
+      "title": "AN ACCURATE COACHELLA VLOG",
+      "channel": "emma chamberlain",
+      "url": "https://www.youtube.com/watch?v=IrKUfT6Br0A",
+      "thumbnail_url": "https://i.ytimg.com/vi/IrKUfT6Br0A/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Deadpan 130% crop zooms, dry center text roasts, and abrupt audio mutes."
+    },
+    "color_palette": [
+      {
+        "name": "Lo-Fi Black",
+        "role": "shadows",
+        "hex": "#181615"
+      },
+      {
+        "name": "Coffee Warm",
+        "role": "midtones",
+        "hex": "#8F7762"
+      },
+      {
+        "name": "Flash White",
+        "role": "highlights",
+        "hex": "#F6F3EC"
+      },
+      {
+        "name": "Roast Acid",
+        "role": "accent",
+        "hex": "#EAB308"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Casual Warm",
+      "temp_shift": "+180K",
+      "contrast": "+10",
+      "saturation": "-2",
+      "grain_pct": 7,
+      "reference_lut": "Candid Film Snapshot"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 16,
+      "position": "center-roast",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 5 words/line. Trim silences over 190ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.4s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-20.fcpxml for beat markers. Apply Candid Film Snapshot (+180K, contrast +10).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -5457,10 +6454,10 @@ export const STYLES = [
     "tagline": "Crisp 60fps->24fps speed-ramped tactile B-roll sequences paired with enthusiastic studio A-roll.",
     "best_for": [
       "Camera/tech creators, studio setups, coffee craft, and automotive/gear channels",
-      "Showcasing physical products or craft with hypnotic motion energy",
+      "Showcasing physical products or craft with compelling motion energy",
       "Sponsor-ready high production value without a big crew"
     ],
-    "reference_feel": "Precision filmmaker B-roll showcase — sweeping 120fps/60fps macro push-ins snapped into 24fps speed ramps synced to bass hits.",
+    "reference_feel": "Precision filmmaker B-roll showcase: sweeping 120fps/60fps macro push-ins snapped into 24fps speed ramps synced to bass hits.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -5497,7 +6494,7 @@ export const STYLES = [
       ],
       "lens_feel": "24mm–50mm fast prime (f/1.4–f/2.0) for creamy background separation",
       "camera_movement": "Gimbal/handheld orbital push-ins, whip tilts, clean slider glides",
-      "framing_notes": "Start/end every B-roll move with a deliberate whip or foreground object wipe so speed-ramps connect seamlessly."
+      "framing_notes": "Start/end every B-roll move with a deliberate whip or foreground object wipe so speed-ramps connect cleanly."
     },
     "audio_rules": {
       "target_lufs": -14,
@@ -5515,8 +6512,7 @@ export const STYLES = [
       "caption_style": "Sleek minimalist gear/spec callout lines with thin hairline pointers",
       "caption_placement": "Clean lower-left or floating near product edge",
       "max_words_per_line": 5,
-      "chapter_cards": "Sleek dark animated spec dividers",
-      "graphic_density": "Medium — hairline spec callouts"
+      "chapter_cards": "Sleek dark animated spec dividers"
     },
     "beats": [
       {
@@ -5653,7 +6649,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "4 rapid 60fps macro shots of coffee/gear snapping to bass hits",
-        "spoken": "I rebuilt my entire workflow around three tiny changes — and cut setup time in half."
+        "spoken": "I rebuilt my entire workflow around three tiny changes: and cut setup time in half."
       },
       {
         "visual": "Orbital camera sweep around clean desk turning on practical lights",
@@ -5690,7 +6686,7 @@ export const STYLES = [
       "shutter_rule": "1/50s for 24fps A-roll; 1/125s for 60fps speed-ramp B-roll"
     },
     "packaging": {
-      "title_formula": "My [Year] Minimalist [Craft/Desk/Camera] Setup — What Actually Changed",
+      "title_formula": "My [Year] Minimalist [Craft/Desk/Camera] Setup: What Actually Changed",
       "thumbnail_formula": "Moody rim-lit hero shot of the gear/desk + crisp 2-word label",
       "first_5s_match": "Open on the exact rim-lit hero shot via a clean 3-clip speed-ramp burst."
     },
@@ -5711,23 +6707,75 @@ export const STYLES = [
         "24fps A-roll / 60fps B-roll"
       ]
     },
-    "visual_scene": {
-      "badge_label": "MCKINNON",
-      "palette": [
-        "#17130F",
-        "#30241A",
-        "#F59E0B"
-      ],
-      "archetype": "speed-ramp-macro",
-      "motion_fx": "speed-ramp",
-      "demo_caption": "SPEED RAMP 400% → 40%",
-      "demo_hud": "2.9s ASL · 60->24FPS",
-      "shots": [
-        "MACRO · ESPRESSO POUR",
-        "RAMP · CAMERA RIG SNAP",
-        "A-ROLL · STUDIO DESK",
-        "WIDE · RIM-LIT REVEAL"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Peter McKinnon",
+        "handle": "@petermckinnon",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Sam Kolder",
+        "handle": "@samkolder",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "5PXCa6RCG28",
+      "title": "8 Camera HACKS in 90 SECONDS!",
+      "channel": "Peter McKinnon",
+      "url": "https://www.youtube.com/watch?v=5PXCa6RCG28",
+      "thumbnail_url": "https://i.ytimg.com/vi/5PXCa6RCG28/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "60fps to 24fps speed ramps, crisp Foley snaps, and moody rim light."
+    },
+    "color_palette": [
+      {
+        "name": "Moody Espresso",
+        "role": "shadows",
+        "hex": "#12100E"
+      },
+      {
+        "name": "Steel Teal",
+        "role": "midtones",
+        "hex": "#38525C"
+      },
+      {
+        "name": "Rim Gold",
+        "role": "highlights",
+        "hex": "#F2E7D3"
+      },
+      {
+        "name": "Amber Key",
+        "role": "accent",
+        "hex": "#D97706"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "C-Log2 / S-Log3",
+      "temp_shift": "+150K",
+      "contrast": "+22",
+      "saturation": "+6",
+      "grain_pct": 6,
+      "reference_lut": "Moody Teal & Amber Print"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#F3F3F1",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-third",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 5 words/line. Trim silences over 260ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.9s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-21.fcpxml for beat markers. Apply Moody Teal & Amber Print (+150K, contrast +22).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -5741,7 +6789,7 @@ export const STYLES = [
       "Creators great at talking to strangers and turning awkwardness into warmth",
       "High shareability and emotional payoff episodes"
     ],
-    "reference_feel": "Human-connection adventure — clear personal stakes, crisp dual-mic street dialogue, authentic rejections, and surprising wins.",
+    "reference_feel": "Human-connection adventure: clear personal stakes, crisp dual-mic street dialogue, authentic rejections, and surprising wins.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -5788,7 +6836,7 @@ export const STYLES = [
       "sfx_density": "moderate",
       "room_tone_keep": true,
       "beat_sync": false,
-      "sound_notes": "Clean street dialogue is paramount — match lav + handheld mic levels cleanly; drop music during tense/kind stranger dialogue."
+      "sound_notes": "Clean street dialogue is paramount: match lav + handheld mic levels cleanly; drop music during tense/kind stranger dialogue."
     },
     "visual_rules": {
       "color_grade": "Warm inviting daylight look; friendly natural skin tones",
@@ -5796,8 +6844,7 @@ export const STYLES = [
       "caption_style": "Clean subtitles whenever strangers speak softly or in noisy streets",
       "caption_placement": "Lower-center clean white text with soft drop shadow",
       "max_words_per_line": 7,
-      "chapter_cards": "Attempt / Milestone counter badges (ATTEMPT 04 · ACCEPTED)",
-      "graphic_density": "Medium — attempt counters, clear subtitles for strangers"
+      "chapter_cards": "Attempt / Milestone counter badges (ATTEMPT 04 · ACCEPTED)"
     },
     "beats": [
       {
@@ -5934,7 +6981,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Quick flash of stranger laughing -> handing something unexpected",
-        "spoken": "I asked 100 strangers in this city one awkward question — here is what actually happened."
+        "spoken": "I asked 100 strangers in this city one awkward question: here is what actually happened."
       },
       {
         "visual": "Holding simple prop on busy sidewalk",
@@ -5970,7 +7017,7 @@ export const STYLES = [
       "shutter_rule": "1/50s at 24fps"
     },
     "packaging": {
-      "title_formula": "I Asked [Number] Strangers [Intriguing Goal] — Here's What Happened",
+      "title_formula": "I Asked [Number] Strangers [Intriguing Goal]: Here's What Happened",
       "thumbnail_formula": "Warm genuine 2-person reaction frame + 2–3 word curiosity label",
       "first_5s_match": "Show real human connection/surprise within 4 seconds."
     },
@@ -5991,23 +7038,69 @@ export const STYLES = [
         "Smiling closing montage"
       ]
     },
-    "visual_scene": {
-      "badge_label": "YES THEORY",
-      "palette": [
-        "#101822",
-        "#1C3246",
-        "#38BDF8"
-      ],
-      "archetype": "stranger-mic",
-      "motion_fx": "handheld-drift",
-      "demo_caption": "ATTEMPT 04 · ACCEPTED",
-      "demo_hud": "2.8s ASL · DUAL MIC",
-      "shots": [
-        "STREET · COLD APPROACH",
-        "CUT · REAL REJECTION",
-        "TALK · BREAKTHROUGH",
-        "FINALE · SMILES MONTAGE"
-      ]
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Yes Theory",
+        "handle": "@yestheory",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "00fGpWJ1r0g",
+      "title": "Convincing Strangers at Airport to Fly Somewhere Else with us...",
+      "channel": "Yes Theory",
+      "url": "https://www.youtube.com/watch?v=00fGpWJ1r0g",
+      "thumbnail_url": "https://i.ytimg.com/vi/00fGpWJ1r0g/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Honest early rejections leading into warm dual-mic stranger moments."
+    },
+    "color_palette": [
+      {
+        "name": "Terminal Ink",
+        "role": "shadows",
+        "hex": "#12161E"
+      },
+      {
+        "name": "Horizon Blue",
+        "role": "midtones",
+        "hex": "#446D94"
+      },
+      {
+        "name": "Sunlight Warm",
+        "role": "highlights",
+        "hex": "#F8F3E8"
+      },
+      {
+        "name": "Seek Blue",
+        "role": "accent",
+        "hex": "#3B82F6"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Adventure",
+      "temp_shift": "+200K",
+      "contrast": "+14",
+      "saturation": "+8",
+      "grain_pct": 4,
+      "reference_lut": "Warm Travel Doc"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 7 words/line. Trim silences over 210ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.8s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-22.fcpxml for beat markers. Apply Warm Travel Doc (+200K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -6021,7 +7114,7 @@ export const STYLES = [
       "Founders & creators turning a busy weekend trip into a high-trust highlight asset",
       "Capturing speakers, attendees, and personal behind-the-scenes tension"
     ],
-    "reference_feel": "VIP backstage pass — kinetic crowd walk-ins, sharp 10-second attendee/speaker insights, clean lower-third name tags, and zero shaky filler.",
+    "reference_feel": "VIP backstage pass: kinetic crowd walk-ins, sharp 10-second attendee/speaker insights, clean lower-third name tags, and zero shaky filler.",
     "format": {
       "aspect": "16:9",
       "resolution": "3840x2160",
@@ -6048,7 +7141,7 @@ export const STYLES = [
       "filler_word_removal": "strict",
       "j_l_cut_offset_ms": 400,
       "primary_transition": "L-cut from speaker/attendee voice over crowd B-roll",
-      "rhythm_note": "Never linger on 45-second conference stage slides — pull one killer 10s quote and cover half of it with crowd/backstage B-roll."
+      "rhythm_note": "Never linger on 45-second conference stage slides: pull one killer 10s quote and cover half of it with crowd/backstage B-roll."
     },
     "shot_recipe": {
       "a_roll_pct": 44,
@@ -6070,16 +7163,15 @@ export const STYLES = [
       "sfx_density": "moderate",
       "room_tone_keep": true,
       "beat_sync": true,
-      "sound_notes": "Loud conference halls ruin built-in mics — isolate hallway voices cleanly, layer subtle crowd murmur + applause swells under B-roll."
+      "sound_notes": "Loud conference halls ruin built-in mics: isolate hallway voices cleanly, layer subtle crowd murmur + applause swells under B-roll."
     },
     "visual_rules": {
-      "color_grade": "Clean balanced event tones — correct fluorescent/stage magenta casts on faces",
+      "color_grade": "Clean balanced event tones: correct fluorescent/stage magenta casts on faces",
       "caption_enabled": false,
       "caption_style": "Crisp speaker/attendee Name + Role lower-third badges + Day 1/2/3 corner pills",
       "caption_placement": "Lower-left clean pill for names; top-left for Day 1 / Venue",
       "max_words_per_line": 5,
-      "chapter_cards": "Day 1 / Day 2 / Stage / Afterparty clean slates",
-      "graphic_density": "Medium — speaker lower-thirds, day badges"
+      "chapter_cards": "Day 1 / Day 2 / Stage / Afterparty clean slates"
     },
     "beats": [
       {
@@ -6212,7 +7304,7 @@ export const STYLES = [
       },
       {
         "visual": "Airport sprint -> badge pickup -> packed hallway",
-        "spoken": "Come behind the scenes of [Event Name] — not the polished highlight reel, the real rooms."
+        "spoken": "Come behind the scenes of [Event Name]: not the polished highlight reel, the real rooms."
       }
     ],
     "music_brief": {
@@ -6261,23 +7353,71 @@ export const STYLES = [
         "Day 1/2/3 pills"
       ]
     },
-    "visual_scene": {
-      "badge_label": "BACKSTAGE",
-      "palette": [
-        "#181421",
-        "#2D2340",
-        "#A78BFA"
-      ],
-      "archetype": "event-stage",
-      "motion_fx": "whip-pan",
-      "demo_caption": "DAY 02 · BACKSTAGE",
-      "demo_hud": "2.5s ASL · HALLWAY MIC",
-      "shots": [
-        "DOORS · PACKED VENUE",
-        "HALL · 10s INTERVIEW",
-        "STAGE · WALK-ON",
-        "NIGHT · DEBRIEF WRAP"
-      ]
+    "platform_tags": [
+      "YouTube",
+      "Reels",
+      "TikTok"
+    ],
+    "reel_creators": [
+      {
+        "name": "GaryVee",
+        "handle": "@garyvee",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "5wSad35z6A0",
+      "title": "Behind the Scenes of a Global CEO's Day in Singapore | DailyVee 557",
+      "channel": "GaryVee",
+      "url": "https://www.youtube.com/watch?v=5wSad35z6A0",
+      "thumbnail_url": "https://i.ytimg.com/vi/5wSad35z6A0/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Run-and-gun backstage hallway soundbites with stage-to-crowd L-cuts."
+    },
+    "color_palette": [
+      {
+        "name": "Backstage Black",
+        "role": "shadows",
+        "hex": "#0F0F12"
+      },
+      {
+        "name": "Venue Concrete",
+        "role": "midtones",
+        "hex": "#595962"
+      },
+      {
+        "name": "Stage Spot",
+        "role": "highlights",
+        "hex": "#F5F5F7"
+      },
+      {
+        "name": "Pass Tag Red",
+        "role": "accent",
+        "hex": "#EF4444"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Event",
+      "temp_shift": "-50K",
+      "contrast": "+16",
+      "saturation": "+4",
+      "grain_pct": 3,
+      "reference_lut": "Crisp Venue Documentary"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 18,
+      "position": "lower-third",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 5 words/line. Trim silences over 220ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-23.fcpxml for beat markers. Apply Crisp Venue Documentary (-50K, contrast +16).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -6291,7 +7431,7 @@ export const STYLES = [
       "Turning real client shoots, studio wins, or daily ops into trust-building 45s content",
       "High-volume daily vertical posting handled 95% by AI"
     ],
-    "reference_feel": "High-trust Viral Editz vertical — immediate real-world hook, smooth proof cutaways, bold readable safe-zone captions, and natural soft close.",
+    "reference_feel": "High-trust Viral Editz vertical: immediate real-world hook, smooth proof cutaways, bold readable safe-zone captions, and natural soft close.",
     "format": {
       "aspect": "9:16",
       "resolution": "1080x1920",
@@ -6349,8 +7489,7 @@ export const STYLES = [
       "caption_style": "Clean 3-word bold sans-serif captions (white with key phrase accent color)",
       "caption_placement": "Lower-middle safe zone (clear of top/bottom/right platform UI)",
       "max_words_per_line": 3,
-      "chapter_cards": "3s opening bold topic pill (top-center safe zone)",
-      "graphic_density": "Medium — opening topic pill + 1–2 proof cards + crisp captions"
+      "chapter_cards": "3s opening bold topic pill (top-center safe zone)"
     },
     "beats": [
       {
@@ -6449,7 +7588,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Film A-roll while moving or standing in a real workspace — avoid blank bedroom walls",
+      "Film A-roll while moving or standing in a real workspace: avoid blank bedroom walls",
       "Capture 6–8 quick 3s vertical B-roll clips of your actual screen, team, camera gear, or client work",
       "Use a wireless mic clipped neatly so vocal authority sounds crisp",
       "Frame high enough that bottom 25% of screen stays clean for captions"
@@ -6462,7 +7601,7 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Stepping into studio with camera -> clean BTS timeline B-roll",
-        "spoken": "We cut 40 client vlogs this month — here is the single change that doubled average watch time."
+        "spoken": "We cut 40 client vlogs this month: here is the single change that doubled average watch time."
       },
       {
         "visual": "Zoomed dashboard/analytics -> snap to calm walking A-roll",
@@ -6493,7 +7632,7 @@ export const STYLES = [
     "gear_matrix": {
       "phone_setup": "Vertical 9:16 1x iPhone + clip-on wireless mic (DJI Mic / Rode)",
       "pro_setup": "Vertical-rigged mirrorless 24mm f/2.8 + wireless lav",
-      "mic_rule": "Wireless lav 6 inches below chin — crisp authority without room echo",
+      "mic_rule": "Wireless lav 6 inches below chin: crisp authority without room echo",
       "lighting_rule": "Natural window light or soft studio key at 45°",
       "shutter_rule": "1/60s at 30fps"
     },
@@ -6504,38 +7643,97 @@ export const STYLES = [
     },
     "era": "2024-2026-vertical-ai-native",
     "creators": {
-      "primary": "Viral Editz",
+      "primary": "Dan Koe",
       "also_like": [
+        "Caleb Ralston",
         "Drey Thomas",
-        "Agency Founders"
+        "Viral Editz"
       ],
-      "role": "Authority Micro-Vlog",
-      "youtube_url": "https://vlog.dreytools.com/v/V-24",
-      "why_famous": "Engineered for B2B founders & agencies converting real BTS proof into inbound DMs in 45s.",
+      "role": "Founder Authority Micro-Vlog",
+      "youtube_url": "https://www.youtube.com/@thedankoe",
+      "why_famous": "Blends deep-work lifestyle visuals with razor-sharp business authority and proof-drop reel structure.",
       "signature_moves": [
-        "IRL credibility hook",
-        "Real BTS proof cutaways",
-        "3-word safe-zone captions",
-        "Soft 5s conversion close"
+        "Proof-drop 35s cadence",
+        "Split screen receipt + face",
+        "High-contrast quiet grading",
+        "1-word comment CTA"
       ]
     },
-    "visual_scene": {
-      "badge_label": "VIRAL EDITZ",
-      "palette": [
-        "#0B141A",
-        "#142B38",
-        "#22D3EE"
-      ],
-      "archetype": "ve-authority",
-      "motion_fx": "word-pop",
-      "demo_caption": "2X WATCH TIME IN 3S",
-      "demo_hud": "1.9s ASL · 9:16 PRO",
-      "shots": [
-        "HOOK · STUDIO WALK-IN",
-        "PROOF · TIMELINE BTS",
-        "PROOF · DASHBOARD",
-        "CLOSE · SOFT CTA"
-      ]
+    "platform_tags": [
+      "Reels",
+      "TikTok",
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Dan Koe",
+        "handle": "@thedankoe",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Caleb Ralston",
+        "handle": "@calebralston",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Drey Thomas",
+        "handle": "@itisdrey",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "9Gwp-bqzxwQ",
+      "title": "A Day In The Life Of Dan Koe (My Routine As A Writer & Founder)",
+      "channel": "Dan Koe",
+      "url": "https://www.youtube.com/watch?v=9Gwp-bqzxwQ",
+      "thumbnail_url": "https://i.ytimg.com/vi/9Gwp-bqzxwQ/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "35s Proof-Drop alternate: 45% split proof, 45% zoomed screen, 10% face punch-ins."
+    },
+    "color_palette": [
+      {
+        "name": "Founder Black",
+        "role": "shadows",
+        "hex": "#0B0B0C"
+      },
+      {
+        "name": "Graphite",
+        "role": "midtones",
+        "hex": "#3F3F46"
+      },
+      {
+        "name": "Paper Crisp",
+        "role": "highlights",
+        "hex": "#F4F4F5"
+      },
+      {
+        "name": "Signal Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Monochrome Leaning",
+      "temp_shift": "-100K",
+      "contrast": "+18",
+      "saturation": "-14",
+      "grain_pct": 5,
+      "reference_lut": "Editorial Minimal Dark"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 24,
+      "position": "center-seam",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. Auto-captions 3 words/line. Trim silences over 140ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.9s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-24.fcpxml for beat markers. Apply Editorial Minimal Dark (-100K, contrast +18).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -6550,39 +7748,21 @@ export const STYLES = [
       "Founders and personal brands building instant charisma and viral vertical reach",
       "Making guests the star while keeping razor-sharp retention"
     ],
-    "reference_feel": "Inspired by Ryan Magin's disruptive conversational style — bold direct question in the first 2 seconds, tight reaction zooms, zero wasted silence, and single-word pop captions.",
+    "reference_feel": "Inspired by Ryan Magin's disruptive conversational style: bold direct question in the first 2 seconds, tight reaction zooms, zero wasted silence, and single-word pop captions.",
     "creators": {
       "primary": "Ryan Magin",
       "also_like": [
-        "Street Interview Creators",
-        "Viral Editz Short-Form"
+        "Caleb Simpson",
+        "Street Q&A Creators"
       ],
       "role": "Short-Form Street Interviewer",
-      "youtube_url": "https://www.youtube.com/@RyanMagin",
-      "why_famous": "Known for high-energy street conversations that make guests the star using instant 2-second curiosity hooks and zero dead air.",
+      "youtube_url": "https://www.youtube.com/watch?v=EE6fukZ9f-w",
+      "why_famous": "Built repeatable street and table Q&A formats using instant 2s curiosity hooks and reaction punches.",
       "signature_moves": [
         "2-second bold question hook",
-        "Guest name/label on screen",
-        "Single-word pop captions",
-        "Zoom punches on reactions"
-      ]
-    },
-    "visual_scene": {
-      "badge_label": "RYAN MAGIN",
-      "palette": [
-        "#1D120F",
-        "#381F18",
-        "#F97316"
-      ],
-      "archetype": "ryan-word-pop",
-      "motion_fx": "word-pop",
-      "demo_caption": "HOW MUCH?",
-      "demo_hud": "1.8s ASL · 0 DEAD AIR",
-      "shots": [
-        "HOOK · 2S QUESTION",
-        "GUEST · REACTION ZOOM",
-        "REVEAL · LUXURY/OBJECT",
-        "LOOP · PUNCHLINE CUT"
+        "Fixed top payoff headline",
+        "Single-word accent captions",
+        "Reaction zoom punch"
       ]
     },
     "format": {
@@ -6611,7 +7791,7 @@ export const STYLES = [
       "filler_word_removal": "strict",
       "j_l_cut_offset_ms": 120,
       "primary_transition": "hard jump cut on energy dips + 120% reaction zoom punch",
-      "rhythm_note": "Zero silence tolerance — cut any energy dip instantly and punch in tightly on the guest's facial reaction."
+      "rhythm_note": "Zero silence tolerance: cut any energy dip instantly and punch in tightly on the guest's facial reaction."
     },
     "shot_recipe": {
       "a_roll_pct": 72,
@@ -6641,8 +7821,7 @@ export const STYLES = [
       "caption_style": "Single-word bold sans-serif pop captions (high contrast, zero script fonts)",
       "caption_placement": "Center-lower safe zone clearing platform UI",
       "max_words_per_line": 1,
-      "chapter_cards": "Guest intro label badge in first 3 seconds",
-      "graphic_density": "Medium-high — single-word pop captions + guest label + zoom punches"
+      "chapter_cards": "Guest intro label badge in first 3 seconds"
     },
     "beats": [
       {
@@ -6753,7 +7932,7 @@ export const STYLES = [
       }
     ],
     "preshoot_checklist": [
-      "Carry a clean handheld wireless mic — hand it close to the guest's mouth for crisp punch",
+      "Carry a clean handheld wireless mic: hand it close to the guest's mouth for crisp punch",
       "Ask a bold specific question immediately instead of 'what do you do?'",
       "Shoot quick 2s B-roll of the car/object/location mentioned for reveal inserts",
       "Get clear vertical framing with room below chin for single-word pop captions"
@@ -6770,7 +7949,7 @@ export const STYLES = [
       },
       {
         "visual": "Quick walk-up straight to guest beside car/shop",
-        "spoken": "Be honest — how much did it actually take to start?"
+        "spoken": "Be honest: how much did it actually take to start?"
       },
       {
         "visual": "Close tight reaction framing on frame 1",
@@ -6796,7 +7975,7 @@ export const STYLES = [
     "gear_matrix": {
       "phone_setup": "Vertical 9:16 1x handheld phone + wireless handheld mic (DJI/Rode interview handle)",
       "pro_setup": "Compact vertical-mounted mirrorless 24mm f/2.8 + dual wireless mics",
-      "mic_rule": "Mic 3 inches from guest speaker — guest audio carries the whole reel",
+      "mic_rule": "Mic 3 inches from guest speaker: guest audio carries the whole reel",
       "lighting_rule": "High-contrast warm golden hour or bright open shade",
       "shutter_rule": "1/60s at 30fps"
     },
@@ -6804,6 +7983,84 @@ export const STYLES = [
       "title_formula": "Direct 3–5 word bold curiosity prompt / reveal badge",
       "thumbnail_formula": "High-contrast frame of guest smiling/shocked next to object with gritty bold text",
       "first_5s_match": "The exact bold question fires on frame 1 with guest already in frame."
+    },
+    "platform_tags": [
+      "Reels",
+      "TikTok",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Ryan Magin",
+        "handle": "@ryanmagin",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Caleb Simpson",
+        "handle": "@calebsimpson",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "_T7Wpg7A_xw",
+      "title": "This tiny NYC apartment goes for $650 a month!",
+      "channel": "CALEB SIMPSON",
+      "url": "https://www.youtube.com/watch?v=_T7Wpg7A_xw",
+      "thumbnail_url": "https://i.ytimg.com/vi/_T7Wpg7A_xw/sddefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Table/Street Q&A POV: fixed payoff headline + highlighted key-word captions."
+    },
+    "secondary_video": {
+      "youtube_id": "EE6fukZ9f-w",
+      "title": "What Is A Visual Hook?",
+      "channel": "Ryan Magin",
+      "thumbnail_url": "https://i.ytimg.com/vi/EE6fukZ9f-w/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=EE6fukZ9f-w"
+    },
+    "color_palette": [
+      {
+        "name": "Street Ink",
+        "role": "shadows",
+        "hex": "#101012"
+      },
+      {
+        "name": "Brick Mid",
+        "role": "midtones",
+        "hex": "#70655E"
+      },
+      {
+        "name": "Daylight Pop",
+        "role": "highlights",
+        "hex": "#FAF9F6"
+      },
+      {
+        "name": "Question Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Street Crisp",
+      "temp_shift": "0K",
+      "contrast": "+14",
+      "saturation": "+8",
+      "grain_pct": 0,
+      "reference_lut": "Street Interview Pop"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#000000",
+      "safe_zone_bottom_pct": 25,
+      "position": "dual-top-payoff-and-lower",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. Auto-captions 1 words/line. Trim silences over 120ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.8s and -13.5 LUFS.",
+      "resolve": "Import /fcpxml/V-25.fcpxml for beat markers. Apply Street Interview Pop (0K, contrast +14).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -13.5"
     }
   },
   {
@@ -6818,7 +8075,7 @@ export const STYLES = [
       "Turning a real physical repair, build, or problem into a timeless mini-film",
       "Standing out completely from generic glossy digital YouTube templates"
     ],
-    "reference_feel": "Inspired by Van Neistat's 'Spirited Man' aesthetic — physical handwritten index cards, warm workshop lighting, patient shots, and dry timeless narration.",
+    "reference_feel": "Inspired by Van Neistat's 'Spirited Man' aesthetic: physical handwritten index cards, warm workshop lighting, patient shots, and dry timeless narration.",
     "creators": {
       "primary": "Van Neistat",
       "also_like": [
@@ -6833,24 +8090,6 @@ export const STYLES = [
         "Overhead workbench shots",
         "Metaphorical archival inserts",
         "Dry philosophical VO"
-      ]
-    },
-    "visual_scene": {
-      "badge_label": "VAN NEISTAT",
-      "palette": [
-        "#1F1A14",
-        "#382D22",
-        "#EAB308"
-      ],
-      "archetype": "van-cardboard",
-      "motion_fx": "slow-drift",
-      "demo_caption": "RULE #1: FINISH IT",
-      "demo_hud": "4.6s ASL · ANALOG",
-      "shots": [
-        "SLATE · HANDWRITTEN CARD",
-        "OVERHEAD · WORKBENCH",
-        "MACRO · TOOL IN HAND",
-        "WIDE · SHOP WALK"
       ]
     },
     "format": {
@@ -6907,8 +8146,7 @@ export const STYLES = [
       "caption_style": "Handwritten physical marker cards filmed on camera (not slick neon digital titles)",
       "caption_placement": "Full-frame card shots",
       "max_words_per_line": 5,
-      "chapter_cards": "Physical Sharpie-on-cardboard slates",
-      "graphic_density": "Low-medium — tactile physical cards & real diagrams"
+      "chapter_cards": "Physical Sharpie-on-cardboard slates"
     },
     "beats": [
       {
@@ -7028,10 +8266,10 @@ export const STYLES = [
       "Keep a thick black Sharpie and cardboard/index cards on your desk to film real title slates",
       "Mount one overhead phone/camera directly above your hands/workspace",
       "Record crisp dry voiceover in a quiet room AFTER filming the physical build",
-      "Turn off harsh fluorescent overhead lights — use warm tungsten desk lamps"
+      "Turn off harsh fluorescent overhead lights: use warm tungsten desk lamps"
     ],
     "avoid": [
-      "Flashy digital After Effects neon swooshes — ruins the analog soul",
+      "Flashy digital After Effects neon swooshes: ruins the analog soul",
       "Fast 1.5s TikTok pacing that rushes physical craft",
       "Generic corporate ukulele royalty-free background loops"
     ],
@@ -7078,6 +8316,70 @@ export const STYLES = [
       "title_formula": "The [Simple Principle] (or 'Why Every [Maker/Creator] Should...')",
       "thumbnail_formula": "Handwritten physical label/card next to authentic shop object, warm film tone",
       "first_5s_match": "Open directly on the tactile object + handwritten thesis slate."
+    },
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Van Neistat",
+        "handle": "@vanneistat",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "C8BsOTAol_o",
+      "title": "Tickets, A Necktie & 26 Years of Footage",
+      "channel": "Van Neistat",
+      "url": "https://www.youtube.com/watch?v=C8BsOTAol_o",
+      "thumbnail_url": "https://i.ytimg.com/vi/C8BsOTAol_o/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Overhead workbench symmetry, handwritten cardboard slates, and analog calm."
+    },
+    "color_palette": [
+      {
+        "name": "Shop Ink",
+        "role": "shadows",
+        "hex": "#1A1815"
+      },
+      {
+        "name": "Cardboard Tan",
+        "role": "midtones",
+        "hex": "#A38A67"
+      },
+      {
+        "name": "Shop Lamp",
+        "role": "highlights",
+        "hex": "#F2EDE1"
+      },
+      {
+        "name": "Sharpie Black",
+        "role": "accent",
+        "hex": "#26231F"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "16mm Film Emulation",
+      "temp_shift": "+280K",
+      "contrast": "+14",
+      "saturation": "-6",
+      "grain_pct": 14,
+      "reference_lut": "Kodak Vision3 500T"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#1A1815",
+      "bg_color": "#E8DCC5",
+      "safe_zone_bottom_pct": 12,
+      "position": "cardboard-slate",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 5 words/line. Trim silences over 600ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 4.6s and -15 LUFS.",
+      "resolve": "Import /fcpxml/V-26.fcpxml for beat markers. Apply Kodak Vision3 500T (+280K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -15"
     }
   },
   {
@@ -7092,7 +8394,7 @@ export const STYLES = [
       "Turning a multi-day creative grind into an electric visual adventure",
       "High-retention aesthetic channels with signature color identity"
     ],
-    "reference_feel": "Inspired by Gawx & Dan Mace — energetic, metaphorical, vibrant primary colors, fast match-cut transitions, and playful stop-motion bursts.",
+    "reference_feel": "Inspired by Gawx & Dan Mace: energetic, metaphorical, vibrant primary colors, fast match-cut transitions, and playful stop-motion bursts.",
     "creators": {
       "primary": "Gawx",
       "also_like": [
@@ -7107,24 +8409,6 @@ export const STYLES = [
         "Primary color-blocked shots",
         "Object match-cut whips",
         "Emotional music swells"
-      ]
-    },
-    "visual_scene": {
-      "badge_label": "GAWX / MACE",
-      "palette": [
-        "#151226",
-        "#2B1E4F",
-        "#FACC15"
-      ],
-      "archetype": "gawx-stopmotion",
-      "motion_fx": "stop-motion",
-      "demo_caption": "STEP 02 · PAINT + CUT",
-      "demo_hud": "2.2s ASL · 12FPS BURST",
-      "shots": [
-        "STOP-MO · 12FPS BUILD",
-        "WHIP · COLOR BLOCK",
-        "MACRO · BRUSH / LENS",
-        "SWELL · HERO REVEAL"
       ]
     },
     "format": {
@@ -7151,7 +8435,7 @@ export const STYLES = [
       "filler_word_removal": "strict",
       "j_l_cut_offset_ms": 350,
       "primary_transition": "stop-motion snap / colorful object match-cut",
-      "rhythm_note": "Cut creatively on visual shapes and colors — paint stroke matches camera pan, marker cap matches lens cap."
+      "rhythm_note": "Cut creatively on visual shapes and colors: paint stroke matches camera pan, marker cap matches lens cap."
     },
     "shot_recipe": {
       "a_roll_pct": 34,
@@ -7176,13 +8460,12 @@ export const STYLES = [
       "sound_notes": "Bouncy indie/funk beats paired tightly with brush swipes, camera clicks, tape rips, and celebratory climax swells."
     },
     "visual_rules": {
-      "color_grade": "Bold saturated stylized cinema — vibrant clean pops without clipping skin",
+      "color_grade": "Bold saturated stylized cinema: vibrant clean pops without clipping skin",
       "caption_enabled": false,
       "caption_style": "Hand-drawn kinetic title accents and bold playful step labels",
       "caption_placement": "Creative screen space complementing the shot",
       "max_words_per_line": 4,
-      "chapter_cards": "Animated playful progress/sketch cards",
-      "graphic_density": "High — stop-motion titles, quick sketch callouts, color wipes"
+      "chapter_cards": "Animated playful progress/sketch cards"
     },
     "beats": [
       {
@@ -7227,7 +8510,7 @@ export const STYLES = [
         "color_role": "turn",
         "pct_start": 65,
         "pct_end": 82,
-        "goal": "Show the ugly middle where it almost gets scrapped — makes the win feel human.",
+        "goal": "Show the ugly middle where it almost gets scrapped: makes the win feel human.",
         "camera": "Tight honest handheld reaction + mistake close-up",
         "cut_rule": "Drop pace briefly to 3.4s ASL",
         "audio_cue": "Drop energetic track; warm quiet piano/silence",
@@ -7319,7 +8602,7 @@ export const STYLES = [
       },
       {
         "visual": "Ripping up failed sketch -> slamming fresh paper down",
-        "spoken": "Version one was garbage — so I broke every rule I usually follow."
+        "spoken": "Version one was garbage: so I broke every rule I usually follow."
       }
     ],
     "music_brief": {
@@ -7352,6 +8635,76 @@ export const STYLES = [
       "title_formula": "I Turned [Ordinary Object/Space] Into [Bold Creative Vision]",
       "thumbnail_formula": "Ultra-vibrant high-saturation Before/After or finished hero art + creator beaming",
       "first_5s_match": "Flash the vivid creative motion + core mission immediately."
+    },
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Gawx",
+        "handle": "@gawx_art",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Dan Mace",
+        "handle": "@danmace",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "LX_4HSqMX5g",
+      "title": "THE CREATIVE PROCESS, a film by Gawx",
+      "channel": "Gawx Art",
+      "url": "https://www.youtube.com/watch?v=LX_4HSqMX5g",
+      "thumbnail_url": "https://i.ytimg.com/vi/LX_4HSqMX5g/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "12fps stop-motion bursts, color-blocked frames, and joyful music swells."
+    },
+    "color_palette": [
+      {
+        "name": "Ink Shadow",
+        "role": "shadows",
+        "hex": "#141418"
+      },
+      {
+        "name": "Studio Blue",
+        "role": "midtones",
+        "hex": "#2E5B9A"
+      },
+      {
+        "name": "Canvas White",
+        "role": "highlights",
+        "hex": "#F8F7F2"
+      },
+      {
+        "name": "Primary Orange",
+        "role": "accent",
+        "hex": "#F97316"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Vivid Art",
+      "temp_shift": "+120K",
+      "contrast": "+18",
+      "saturation": "+20",
+      "grain_pct": 7,
+      "reference_lut": "Primary Color Film Pop"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#141418",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Auto-captions 4 words/line. Trim silences over 210ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.2s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-27.fcpxml for beat markers. Apply Primary Color Film Pop (+120K, contrast +18).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   },
   {
@@ -7366,7 +8719,7 @@ export const STYLES = [
       "Creators who want maximum laughs-per-minute in under 4.5 minutes",
       "Turning 3 hours of wild handheld footage into an addictive replay loop"
     ],
-    "reference_feel": "Inspired by David Dobrik's 4:20 montage format — zero greeting, rapid-fire 8–15s comedic vignettes, smash cuts straight on punchlines, iconic abrupt ending.",
+    "reference_feel": "Inspired by David Dobrik's 4:20 montage format: zero greeting, rapid-fire 8–15s comedic vignettes, smash cuts straight on punchlines, iconic abrupt ending.",
     "creators": {
       "primary": "David Dobrik",
       "also_like": [
@@ -7374,30 +8727,12 @@ export const STYLES = [
       ],
       "role": "Hyper-Cut Montage Pioneer",
       "youtube_url": "https://www.youtube.com/@DavidDobrik",
-      "why_famous": "Perfected the exact 4:20 runtime formula — zero fluff, pure peak moments stitched back-to-back at breakneck speed.",
+      "why_famous": "Perfected the exact 4:20 runtime formula: zero fluff, pure peak moments stitched back-to-back at breakneck speed.",
       "signature_moves": [
         "Exact 4:20 runtime target",
         "8–15s micro-bit vignettes",
         "Cut right on peak laugh",
         "Zero intro or outro"
-      ]
-    },
-    "visual_scene": {
-      "badge_label": "4:20 HYPER",
-      "palette": [
-        "#1F1020",
-        "#3D1D3B",
-        "#FB7185"
-      ],
-      "archetype": "dobrik-420",
-      "motion_fx": "smash-cut",
-      "demo_caption": "04:20 · BIT #12",
-      "demo_hud": "1.8s ASL · 33 CUTS/MIN",
-      "shots": [
-        "BIT 01 · CAR SCREAM",
-        "BIT 04 · PRANK REVEAL",
-        "BIT 09 · LIVING ROOM",
-        "BIT 14 · PEAK LAUGH CUT"
       ]
     },
     "format": {
@@ -7424,7 +8759,7 @@ export const STYLES = [
       "filler_word_removal": "strict",
       "j_l_cut_offset_ms": 150,
       "primary_transition": "smash cut right on peak laugh or shock reaction",
-      "rhythm_note": "Target 260s (4:20). Every vignette gets 8–15s MAX — arrive late, leave the exact millisecond the joke peaks."
+      "rhythm_note": "Target 260s (4:20). Every vignette gets 8–15s MAX: arrive late, leave the exact millisecond the joke peaks."
     },
     "shot_recipe": {
       "a_roll_pct": 78,
@@ -7446,16 +8781,15 @@ export const STYLES = [
       "sfx_density": "none",
       "room_tone_keep": false,
       "beat_sync": false,
-      "sound_notes": "Zero continuous background music under comedy bits — raw energy & hard-limited group laughter drive the entire 4:20 rhythm."
+      "sound_notes": "Zero continuous background music under comedy bits: raw energy & hard-limited group laughter drive the entire 4:20 rhythm."
     },
     "visual_rules": {
       "color_grade": "Clean punchy bright daylight/indoor look",
       "caption_enabled": false,
-      "caption_style": "Zero heavy subtitles — only tiny quick context label if needed",
+      "caption_style": "Zero heavy subtitles: only tiny quick context label if needed",
       "caption_placement": "Lower-center minimal",
       "max_words_per_line": 3,
-      "chapter_cards": "None — relentless micro-bit stream",
-      "graphic_density": "Minimal — raw fast human chaos"
+      "chapter_cards": "None: relentless micro-bit stream"
     },
     "beats": [
       {
@@ -7547,7 +8881,7 @@ export const STYLES = [
     ],
     "preshoot_checklist": [
       "Shoot wide (16–24mm) so multiple people and reactions fit inside one frame",
-      "Don't film boring travel between spots — only press record when energy spikes",
+      "Don't film boring travel between spots: only press record when energy spikes",
       "Keep camera steady enough to read faces even while moving quickly",
       "Capture at least 15 distinct micro-situations to fill a killer 4:20"
     ],
@@ -7559,11 +8893,11 @@ export const STYLES = [
     "hooks": [
       {
         "visual": "Wide living room -> instant prank reveal in 1.5 seconds",
-        "spoken": "(No greeting — straight into live chaos & laughter)"
+        "spoken": "(No greeting: straight into live chaos & laughter)"
       },
       {
         "visual": "Car door whips open -> friend screaming in disbelief",
-        "spoken": "\"Wait — whose car is that?!\""
+        "spoken": "\"Wait: whose car is that?!\""
       },
       {
         "visual": "Holding ridiculous surprise behind back",
@@ -7573,20 +8907,20 @@ export const STYLES = [
     "music_brief": {
       "bpm_range": "0 BPM (Raw Energy)",
       "genres": [
-        "None under dialogue — pure raw room chaos",
+        "None under dialogue: pure raw room chaos",
         "Optional 3s upbeat outro sting"
       ],
       "search_keywords": [
         "no music comedy montage"
       ],
       "sfx_kit": [
-        "None — real laughter & slams carry the track"
+        "None: real laughter & slams carry the track"
       ]
     },
     "gear_matrix": {
       "phone_setup": "Wide 0.5x/1x handheld phone + wrist strap for chaotic runs",
       "pro_setup": "Compact 16–24mm f/2.8 handheld + top shotgun mic with limiter enabled",
-      "mic_rule": "On-camera shotgun captures room laughs cleanly — ALWAYS turn on audio limiter",
+      "mic_rule": "On-camera shotgun captures room laughs cleanly: ALWAYS turn on audio limiter",
       "lighting_rule": "Even bright room/daylight so whip reactions stay clear",
       "shutter_rule": "1/60s at 30fps"
     },
@@ -7594,6 +8928,70 @@ export const STYLES = [
       "title_formula": "BIGGEST [SURPRISE / PRANK / NIGHT]!! (punchy, high energy)",
       "thumbnail_formula": "Wide chaotic candid laugh/shock reaction frame, minimal 0–2 word text",
       "first_5s_match": "Immediate laugh peak within 2 seconds, zero intro."
+    },
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "David Dobrik",
+        "handle": "@daviddobrik",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "oy80-T0JJtA",
+      "title": "SURPRISING BEST FRIENDS WITH 3 NEW CARS!",
+      "channel": "David Dobrik",
+      "url": "https://www.youtube.com/watch?v=oy80-T0JJtA",
+      "thumbnail_url": "https://i.ytimg.com/vi/oy80-T0JJtA/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "4:20 micro-bit structure cutting right on peak laugh with zero outro."
+    },
+    "color_palette": [
+      {
+        "name": "Night Flash",
+        "role": "shadows",
+        "hex": "#111114"
+      },
+      {
+        "name": "LA Concrete",
+        "role": "midtones",
+        "hex": "#6F6E6D"
+      },
+      {
+        "name": "High Key Sun",
+        "role": "highlights",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Laugh Coral",
+        "role": "accent",
+        "hex": "#FB7185"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Natural Wide",
+      "temp_shift": "+100K",
+      "contrast": "+12",
+      "saturation": "+10",
+      "grain_pct": 0,
+      "reference_lut": "Bright Handheld LA"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 14,
+      "position": "none",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Auto-captions 3 words/line. Trim silences over 140ms.",
+      "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.8s and -13.5 LUFS.",
+      "resolve": "Import /fcpxml/V-28.fcpxml for beat markers. Apply Bright Handheld LA (+100K, contrast +12).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -13.5"
     }
   }
 ];
