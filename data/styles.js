@@ -1,5 +1,5 @@
 // Single source of truth for Vlog Studio (vlog.dreytools.com) by Viral Editz.
-// 6 style families, 28 creator-backed vlog styles (V-01 through V-28).
+// 6 style families, 40 creator-backed vlog styles (V-01 through V-40).
 // Verified YouTube video IDs and thumbnails checked HTTP 200 via oEmbed & i.ytimg.com.
 
 export const FAMILIES = [
@@ -335,7 +335,7 @@ export const STYLES = [
       "url": "https://www.youtube.com/watch?v=WxfZkMm3wcg",
       "thumbnail_url": "https://i.ytimg.com/vi/WxfZkMm3wcg/maxresdefault.jpg",
       "highlight_start_sec": 12,
-      "study_note": "Kinetic match-cuts, marker-pen titles, and propulsive transit pacing."
+      "study_note": "Includes Make It Count, DO WHAT YOU CAN'T (jG7dSXcfVqE), and Bike Lanes (bzE-IMaegzQ) framing cues."
     },
     "color_palette": [
       {
@@ -381,6 +381,13 @@ export const STYLES = [
       "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.6s and -14 LUFS.",
       "resolve": "Import /fcpxml/V-01.fcpxml for beat markers. Apply Kodak 2383 Warm Print (+200K, contrast +18).",
       "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    },
+    "secondary_video": {
+      "youtube_id": "jG7dSXcfVqE",
+      "title": "DO WHAT YOU CAN'T",
+      "channel": "CaseyNeistat",
+      "url": "https://www.youtube.com/watch?v=jG7dSXcfVqE",
+      "thumbnail_url": "https://i.ytimg.com/vi/jG7dSXcfVqE/maxresdefault.jpg"
     }
   },
   {
@@ -6444,6 +6451,13 @@ export const STYLES = [
       "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 2.4s and -14 LUFS.",
       "resolve": "Import /fcpxml/V-20.fcpxml for beat markers. Apply Candid Film Snapshot (+180K, contrast +10).",
       "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    },
+    "secondary_video": {
+      "youtube_id": "22eIG1wpe_c",
+      "title": "EMMA'S LEGENDARY COFFEE RECIPE",
+      "channel": "emma chamberlain",
+      "url": "https://www.youtube.com/watch?v=22eIG1wpe_c",
+      "thumbnail_url": "https://i.ytimg.com/vi/22eIG1wpe_c/maxresdefault.jpg"
     }
   },
   {
@@ -8992,6 +9006,3615 @@ export const STYLES = [
       "palmier": "Run scene-detect + beats, then timeline-export --format palmier. Target ASL 1.8s and -13.5 LUFS.",
       "resolve": "Import /fcpxml/V-28.fcpxml for beat markers. Apply Bright Handheld LA (+100K, contrast +12).",
       "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -13.5"
+    }
+  },
+  {
+    "id": "V-29",
+    "slug": "dream-chaser-cinema",
+    "name": "Dream Chasing Youth Cinema",
+    "family": "cinematic-story",
+    "tagline": "Kinetic handheld chases, optimistic music swells, and raw coming-of-age energy inspired by Kelly Wakasa.",
+    "best_for": [
+      "Creative goal sprints and moving cities",
+      "High-energy friend adventures with heart",
+      "Young builders documenting big leaps"
+    ],
+    "reference_feel": "Casey-lineage optimism updated with looser handheld intimacy and warm summer film color.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 360,
+        "ideal": 660,
+        "max": 1200
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.8,
+      "cuts_per_min": 21,
+      "max_static_shot_sec": 5,
+      "silence_trim_ms": 260,
+      "filler_word_removal": "moderate",
+      "j_l_cut_offset_ms": 420,
+      "primary_transition": "motion match-cut & music swell wipe",
+      "rhythm_note": "Fast joyful bursts on beats followed by honest slow-down voiceover."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 40,
+      "b_roll_pct": 55,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        1.4,
+        3.4
+      ],
+      "lens_feel": "20mm to 35mm wide handheld",
+      "camera_movement": "Running follow shots, bike tracking, rooftop pans",
+      "framing_notes": "Dynamic movement with sunlit flare and candid faces."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -18,
+      "music_bed_db_solo": -6,
+      "sfx_density": "moderate",
+      "room_tone_keep": true,
+      "beat_sync": true,
+      "sound_notes": "Indie rock and anthemic drums swelling on milestone moments."
+    },
+    "visual_rules": {
+      "color_grade": "Warm nostalgic highlights, crisp shadows, light halation",
+      "caption_enabled": false,
+      "caption_style": "Clean handwritten chapter words only",
+      "caption_placement": "Center title cards",
+      "max_words_per_line": 4,
+      "chapter_cards": "Minimal bold chapter slates"
+    },
+    "beats": [
+      {
+        "id": "spark-open",
+        "label": "Spark Cold Open",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Drop into high-energy motion stating one bold dream or goal.",
+        "camera": "Wide running shot cutting to tight face",
+        "cut_rule": "1.4s cuts into quick title hit",
+        "audio_cue": "Rising drum swell",
+        "ai_instruction": "Open with highest motion clip and single thesis line."
+      },
+      {
+        "id": "chase-setup",
+        "label": "The Plan and Crew",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 28,
+        "goal": "Introduce the stakes, location, and friends joining.",
+        "camera": "Handheld two-shots and room prep",
+        "cut_rule": "L-cut narration across prep clips",
+        "audio_cue": "Upbeat indie guitar bed",
+        "ai_instruction": "Bridge talking gaps with motion prep B-roll."
+      },
+      {
+        "id": "momentum-run",
+        "label": "Chaos Montage",
+        "color_role": "broll",
+        "pct_start": 28,
+        "pct_end": 65,
+        "goal": "Stack escalating progress, laughs, and city movement.",
+        "camera": "Wide tracking and detail inserts",
+        "cut_rule": "Snap cuts directly to snare hits",
+        "audio_cue": "Full music drop with street Foley",
+        "ai_instruction": "Align action peaks to track downbeats."
+      },
+      {
+        "id": "real-talk",
+        "label": "Quiet Doubt Beat",
+        "color_role": "turn",
+        "pct_start": 65,
+        "pct_end": 82,
+        "goal": "Pause energy for an honest doubt or turning point.",
+        "camera": "Eye-level tripod or parked car",
+        "cut_rule": "Slow ASL to 4.5s, drop drums",
+        "audio_cue": "Soft piano or ambient room tone",
+        "ai_instruction": "Drop bed volume completely during confession line."
+      },
+      {
+        "id": "payoff-end",
+        "label": "Sunset Payoff",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Land the emotional win and close on a forward-looking frame.",
+        "camera": "Golden hour wide silhouette",
+        "cut_rule": "Clean resolve cut on final chord",
+        "audio_cue": "Full anthemic chorus tail",
+        "ai_instruction": "Place hero beauty clips under final takeaway sentence."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 68,
+      "ai_handles": [
+        "Tightening dialogue spine",
+        "Beat-snapping chase montage clips"
+      ],
+      "human_handles": [
+        "Picking emotional music swell drop",
+        "Color matching golden hour"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve",
+        "FFmpeg"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.26s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 260ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.8s average shot length with motion match-cut & music swell wipe."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply Warm Summer 16mm."
+      }
+    ],
+    "preshoot_checklist": [
+      "Capture golden-hour running wide shot",
+      "Film 10+ candid laugh reactions",
+      "Record one quiet direct-to-lens reflection",
+      "Grab city ambience between scenes"
+    ],
+    "avoid": [
+      "Generic corporate stock tracks",
+      "Cutting off genuine laughter early",
+      "Flat unmotivated talking head stretches"
+    ],
+    "hooks": [
+      {
+        "visual": "Sprinting across empty rooftop at sunrise",
+        "spoken": "I have 30 days to make this city feel like home."
+      },
+      {
+        "visual": "Boarding a one-way flight with one backpack",
+        "spoken": "Everyone told me to wait another year. I left today."
+      },
+      {
+        "visual": "Late-night studio whiteboard wiped clean",
+        "spoken": "Here is what happens when you bet on the scary idea."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "112-132 BPM",
+      "genres": [
+        "Indie Rock",
+        "Anthemic Lo-Fi",
+        "Summer Electronic"
+      ],
+      "search_keywords": [
+        "coming of age indie vlog",
+        "uplifting cinematic vlog"
+      ],
+      "sfx_kit": [
+        "camera shutter",
+        "footsteps concrete",
+        "subtle wind whoosh"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone wide 0.5x + Action mode + wireless lav",
+      "pro_setup": "Sony FX3 / A7SIII + 24mm f/1.4 + Rode VideoMic",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Chasing golden hour and neon city practicals"
+    },
+    "packaging": {
+      "title_formula": "DO WHAT [BOLD VERB] / Moving to [City] at [Age]",
+      "thumbnail_formula": "High-motion sunlit candid frame with 2 to 3 bold white words",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Kelly Wakasa",
+      "also_like": [
+        "Casey Neistat",
+        "Dan Mace",
+        "Ben Brown"
+      ],
+      "role": "Kinetic Lifestyle Filmmaker",
+      "youtube_url": "https://www.youtube.com/@kellywakasa",
+      "why_famous": "Carried Casey Neistat momentum into joyful Gen-Z dream-chasing storytelling and raw friendship energy.",
+      "signature_moves": [
+        "Golden-hour sprint cold opens",
+        "Bold minimal title words",
+        "Honest late-night car pauses",
+        "Anthemic indie swells"
+      ]
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Kelly Wakasa",
+        "handle": "@kellywakasa",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "Ez2Utm4c35k",
+      "title": "DO WHAT EXCITES",
+      "channel": "Kelly Wakasa",
+      "thumbnail_url": "https://i.ytimg.com/vi/Ez2Utm4c35k/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "High-energy coming-of-age framing carrying the Casey Neistat torch.",
+      "url": "https://www.youtube.com/watch?v=Ez2Utm4c35k"
+    },
+    "color_palette": [
+      {
+        "name": "Night Alley",
+        "role": "shadows",
+        "hex": "#141418"
+      },
+      {
+        "name": "Denim Mid",
+        "role": "midtones",
+        "hex": "#4D637A"
+      },
+      {
+        "name": "Sun Haze",
+        "role": "highlights",
+        "hex": "#F6EFE4"
+      },
+      {
+        "name": "Spark Gold",
+        "role": "accent",
+        "hex": "#F59E0B"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Warm Film",
+      "temp_shift": "+220K",
+      "contrast": "+16",
+      "saturation": "+8",
+      "grain_pct": 9,
+      "reference_lut": "Warm Summer 16mm"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "center-title-only",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Clean frame captions off. Trim silences over 260ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.8s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-29.fcpxml for beat markers. Apply Warm Summer 16mm (+220K, contrast +16).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    }
+  },
+  {
+    "id": "V-30",
+    "slug": "story-first-daily",
+    "name": "Story First Daily Micro Film",
+    "family": "cinematic-story",
+    "tagline": "Tight micro-stories, sharp curiosity hooks, and intentional B-roll sequences inspired by Jesse Driftwood.",
+    "best_for": [
+      "Daily creative vlogs under 8 minutes",
+      "Teaching storytelling inside real life",
+      "Hybrid YouTube and Reels creators"
+    ],
+    "reference_feel": "Stripped-down filmmaker craft where every single cut earns the next second.",
+    "format": {
+      "aspect": "both",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 180,
+        "ideal": 420,
+        "max": 660
+      },
+      "platforms": [
+        "YouTube",
+        "Reels"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "light",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.5,
+      "cuts_per_min": 24,
+      "max_static_shot_sec": 4.5,
+      "silence_trim_ms": 220,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 480,
+      "primary_transition": "hard cut on action & J-cut voice",
+      "rhythm_note": "Tight 3-beat mini arcs inside every chapter with zero filler."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 45,
+      "b_roll_pct": 45,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        1.3,
+        3
+      ],
+      "lens_feel": "24mm f/1.8 natural perspective",
+      "camera_movement": "Locked studio setups mixed with snappy handheld detail moves",
+      "framing_notes": "Rule-of-thirds speaking head with foreground texture."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -19,
+      "music_bed_db_solo": -8,
+      "sfx_density": "moderate",
+      "room_tone_keep": true,
+      "beat_sync": true,
+      "sound_notes": "Tactile acoustic percussion matched with J-cut breath leads."
+    },
+    "visual_rules": {
+      "color_grade": "Clean neutral darks, slightly desaturated greens, crisp skin",
+      "caption_enabled": true,
+      "caption_style": "Crisp minimal lower-third keywords",
+      "caption_placement": "Lower center safe zone",
+      "max_words_per_line": 4,
+      "chapter_cards": "Simple sans-serif chapter lines"
+    },
+    "beats": [
+      {
+        "id": "hook-q",
+        "label": "Hook Question",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Raise an immediate curiosity question in under 10 seconds.",
+        "camera": "Close talking face + fast proof insert",
+        "cut_rule": "Cut at 1.5s to visual proof",
+        "audio_cue": "Clean click into groove",
+        "ai_instruction": "Extract strongest opening claim."
+      },
+      {
+        "id": "friction",
+        "label": "Story Tension",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 35,
+        "goal": "Frame the creative friction or real problem.",
+        "camera": "Studio desk + over-shoulder clips",
+        "cut_rule": "Trim all pauses >220ms",
+        "audio_cue": "Steady minimalist bed",
+        "ai_instruction": "Pair narrative with screen or desk B-roll."
+      },
+      {
+        "id": "method",
+        "label": "Visual Breakdown",
+        "color_role": "broll",
+        "pct_start": 35,
+        "pct_end": 78,
+        "goal": "Deliver steps as visual mini-stories instead of lectures.",
+        "camera": "Alternating close detail and face",
+        "cut_rule": "Switch shot angle every 2.5s",
+        "audio_cue": "Subtle transition hits",
+        "ai_instruction": "Insert B-roll callout on every step noun."
+      },
+      {
+        "id": "button",
+        "label": "Punchy Button",
+        "color_role": "payoff",
+        "pct_start": 78,
+        "pct_end": 100,
+        "goal": "Deliver clear payoff and hard exit.",
+        "camera": "Clean wide closing frame",
+        "cut_rule": "Zero rambling outro",
+        "audio_cue": "Track resolves sharp",
+        "ai_instruction": "End within 3s of final lesson line."
+      }
+    ],
+    "ai_editability": {
+      "score": 8,
+      "tier": "high",
+      "automated_pct": 78,
+      "ai_handles": [
+        "Pruning filler sentences",
+        "Marking hook-to-payoff loops",
+        "Building J-cut overlaps"
+      ],
+      "human_handles": [
+        "Refining final story twist"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Gemini Vision",
+        "Resolve XML"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.22s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 220ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.5s average shot length with hard cut on action & J-cut voice."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply Clean Studio Film."
+      }
+    ],
+    "preshoot_checklist": [
+      "Write one sentence story question before filming",
+      "Shoot 3 matching angles of key hands-on action",
+      "Capture quiet lav dialogue"
+    ],
+    "avoid": [
+      "Long rambling intros",
+      "Showing static face without B-roll proof",
+      "Over-processed lens flares"
+    ],
+    "hooks": [
+      {
+        "visual": "Side-by-side clip comparison snapping sharply",
+        "spoken": "Nobody stops watching a good story. Here is the exact cut."
+      },
+      {
+        "visual": "Hand hitting pause on crowded timeline",
+        "spoken": "I cut half this vlog and doubled the watch time."
+      },
+      {
+        "visual": "Close coffee pour snapping to studio wide",
+        "spoken": "Three seconds decide if they stay or leave."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "95-115 BPM",
+      "genres": [
+        "Minimal Hip-Hop",
+        "Clean Acoustic",
+        "Warm Synth"
+      ],
+      "search_keywords": [
+        "storytelling vlog music",
+        "modern filmmaker groove"
+      ],
+      "sfx_kit": [
+        "mouse click",
+        "subtle riser",
+        "paper slide"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 24fps + wireless lav + compact tripod",
+      "pro_setup": "Sony A7IV + 24mm f/1.4 + shotgun mic",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Soft key window + dark practical background"
+    },
+    "packaging": {
+      "title_formula": "Keep Them Watching: [Specific Story Habit]",
+      "thumbnail_formula": "Clean face + simple visual timeline cue, max 3 words",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Jesse Driftwood",
+      "also_like": [
+        "Casey Neistat",
+        "Matt D'Avella"
+      ],
+      "role": "Story-First Daily Filmmaker",
+      "youtube_url": "https://www.youtube.com/@JesseDriftwood",
+      "why_famous": "Championed tight micro-story craft and retention discipline inside everyday filmmaker vlogs.",
+      "signature_moves": [
+        "Instant curiosity hook",
+        "Fast 3-beat visual loops",
+        "Crisp tactile J-cuts",
+        "Clean zero-fluff exits"
+      ]
+    },
+    "era": "2015-2019-cinematic",
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Jesse Driftwood",
+        "handle": "@jessedriftwood",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "iteHMISC2ds",
+      "title": "Keep them watching - Tips for better story telling!",
+      "channel": "JesseDriftwood",
+      "thumbnail_url": "https://i.ytimg.com/vi/iteHMISC2ds/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Practical story-first daily filmmaking rhythm.",
+      "url": "https://www.youtube.com/watch?v=iteHMISC2ds"
+    },
+    "color_palette": [
+      {
+        "name": "Studio Shadow",
+        "role": "shadows",
+        "hex": "#121215"
+      },
+      {
+        "name": "Warm Wood",
+        "role": "midtones",
+        "hex": "#785D47"
+      },
+      {
+        "name": "Paper Light",
+        "role": "highlights",
+        "hex": "#F4F2EE"
+      },
+      {
+        "name": "Marker Lime",
+        "role": "accent",
+        "hex": "#C8F169"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Crisp",
+      "temp_shift": "+80K",
+      "contrast": "+14",
+      "saturation": "-4",
+      "grain_pct": 4,
+      "reference_lut": "Clean Studio Film"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 16,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set both 24fps. 4 words/line max. Trim silences over 220ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-30.fcpxml for beat markers. Apply Clean Studio Film (+80K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    }
+  },
+  {
+    "id": "V-31",
+    "slug": "couple-travel-adventure",
+    "name": "Couple Travel Adventure Vlog",
+    "family": "high-retention-youtube",
+    "tagline": "Warm bucket-list travel documentaries balancing two-person chemistry, maps, and honest budget moments.",
+    "best_for": [
+      "International travel series and road trips",
+      "Co-hosted partner or duo channels",
+      "Long-form weekend binge episodes"
+    ],
+    "reference_feel": "Accessible cinematic travel storytelling modeled after Kara and Nate.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 600,
+        "ideal": 1200,
+        "max": 2400
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 3.1,
+      "cuts_per_min": 19,
+      "max_static_shot_sec": 6,
+      "silence_trim_ms": 320,
+      "filler_word_removal": "moderate",
+      "j_l_cut_offset_ms": 400,
+      "primary_transition": "route-map wipe & environmental cut",
+      "rhythm_note": "Alternating scenic wonder shots with candid reaction banter."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 45,
+      "b_roll_pct": 45,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        1.6,
+        3.7
+      ],
+      "lens_feel": "16-35mm travel zoom + drone",
+      "camera_movement": "Two-shot selfie walks, smooth drone reveals, train windows",
+      "framing_notes": "Keep both hosts balanced with landscape context behind."
+    },
+    "audio_rules": {
+      "target_lufs": -15,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -20,
+      "music_bed_db_solo": -8,
+      "sfx_density": "light",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Warm acoustic indie folk leaving room for real outdoor weather."
+    },
+    "visual_rules": {
+      "color_grade": "Vibrant natural sky blues and warm golden skin tones",
+      "caption_enabled": false,
+      "caption_style": "Location and route map lower-thirds",
+      "caption_placement": "Lower left margin",
+      "max_words_per_line": 5,
+      "chapter_cards": "Day / Country map cards"
+    },
+    "beats": [
+      {
+        "id": "dest-hook",
+        "label": "Destination Cold Open",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 8,
+        "goal": "Show the single wildest view or challenge ahead.",
+        "camera": "Drone reveal + amazed reaction",
+        "cut_rule": "Tease 4 peak moments in 12s",
+        "audio_cue": "Big ambient swell",
+        "ai_instruction": "Pull highest-energy reaction and drone clip."
+      },
+      {
+        "id": "journey",
+        "label": "Getting There",
+        "color_role": "setup",
+        "pct_start": 8,
+        "pct_end": 30,
+        "goal": "Show flights, trains, logistics, and real costs.",
+        "camera": "Airport and transit handheld",
+        "cut_rule": "Keep map transitions snappy",
+        "audio_cue": "Light travel guitar",
+        "ai_instruction": "Insert location tag whenever city changes."
+      },
+      {
+        "id": "experience",
+        "label": "Main Adventure",
+        "color_role": "broll",
+        "pct_start": 30,
+        "pct_end": 80,
+        "goal": "Immerse viewers in the stay, food, and activity.",
+        "camera": "Wide scenery + close POV",
+        "cut_rule": "3.1s ASL blending action and faces",
+        "audio_cue": "Dynamic upbeat folk",
+        "ai_instruction": "Keep natural ambience under outdoor dialogue."
+      },
+      {
+        "id": "reflection",
+        "label": "Honest Verdict",
+        "color_role": "payoff",
+        "pct_start": 80,
+        "pct_end": 100,
+        "goal": "Share what it cost and if it was worth the trip.",
+        "camera": "Sunset two-shot sit-down",
+        "cut_rule": "Hold warm closing shot 5s",
+        "audio_cue": "Warm acoustic fade",
+        "ai_instruction": "Keep final recommendation direct and clear."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 65,
+      "ai_handles": [
+        "Sorting footage by day",
+        "Generating map route timestamps"
+      ],
+      "human_handles": [
+        "Shaping emotional finale",
+        "Balancing duo banter"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve",
+        "GeoLayers"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.32s && loudnorm=I=-15:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 320ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 3.1s average shot length with route-map wipe & environmental cut."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -15 LUFS, check music drops, and apply Natural Adventure Daylight."
+      }
+    ],
+    "preshoot_checklist": [
+      "Film boarding and arrival signs",
+      "Get 5s drone or wide establishing clip per location",
+      "Record candid end-of-day cost recap"
+    ],
+    "avoid": [
+      "Showing only scenery with zero human stakes",
+      "Skipping transit friction",
+      "Over-saturated fake HDR sky"
+    ],
+    "hooks": [
+      {
+        "visual": "Stepping onto balcony overlooking glaciers",
+        "spoken": "We just spent 48 hours in the most remote hotel we could find."
+      },
+      {
+        "visual": "Overnight sleeper train door sliding open",
+        "spoken": "This $19 train ride crossed three borders while we slept."
+      },
+      {
+        "visual": "Checking map pin in rainstorm",
+        "spoken": "Our flight got canceled, so we picked a random town instead."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "98-118 BPM",
+      "genres": [
+        "Indie Folk",
+        "Acoustic Adventure",
+        "Warm Ambient"
+      ],
+      "search_keywords": [
+        "travel documentary folk",
+        "scenic adventure acoustic"
+      ],
+      "sfx_kit": [
+        "plane cabin",
+        "train rattle",
+        "wind breeze"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 15/16 Pro + gimbal + dual DJI mics",
+      "pro_setup": "Sony A7C II + 16-35mm + DJI Mini drone",
+      "shutter_rule": "1/50s at 24fps (ND outdoors)",
+      "lighting_rule": "Natural golden hour and cabin practicals"
+    },
+    "packaging": {
+      "title_formula": "100th Country / We Spent [Time] Inside [Wild Place]",
+      "thumbnail_formula": "Wide scenic backdrop with two expressive faces",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Kara and Nate",
+      "also_like": [
+        "FunForLouis",
+        "Yes Theory"
+      ],
+      "role": "Couple Travel Vloggers",
+      "youtube_url": "https://www.youtube.com/@KaraandNate",
+      "why_famous": "Turned full-time travel across 100+ countries into warm, bingeable documentary episodes.",
+      "signature_moves": [
+        "Animated country route maps",
+        "Duo reaction honesty",
+        "Real cost transparency",
+        "Epic establishing drone shots"
+      ]
+    },
+    "era": "2017-2021-squad-hypercut",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Kara and Nate",
+        "handle": "@karaandnate",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "FuFv4iF8wgg",
+      "title": "100th COUNTRY DOCUMENTARY",
+      "channel": "Kara and Nate",
+      "thumbnail_url": "https://i.ytimg.com/vi/FuFv4iF8wgg/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Bucket-list couple documentary pacing and map storytelling.",
+      "url": "https://www.youtube.com/watch?v=FuFv4iF8wgg"
+    },
+    "color_palette": [
+      {
+        "name": "Alpine Shadow",
+        "role": "shadows",
+        "hex": "#141D24"
+      },
+      {
+        "name": "Fjord Blue",
+        "role": "midtones",
+        "hex": "#3E6B89"
+      },
+      {
+        "name": "Cloud Soft",
+        "role": "highlights",
+        "hex": "#F4F6F7"
+      },
+      {
+        "name": "Compass Amber",
+        "role": "accent",
+        "hex": "#D97706"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Travel",
+      "temp_shift": "+140K",
+      "contrast": "+12",
+      "saturation": "+10",
+      "grain_pct": 2,
+      "reference_lut": "Natural Adventure Daylight"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#FFFFFF",
+      "bg_color": "#141D24",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Clean frame captions off. Trim silences over 320ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 3.1s and -15 LUFS.",
+      "resolve": "Import /fcpxml/V-31.fcpxml for beat markers. Apply Natural Adventure Daylight (+140K, contrast +12).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -15"
+    }
+  },
+  {
+    "id": "V-32",
+    "slug": "cultural-street-explorer",
+    "name": "Cultural Street Explorer Vlog",
+    "family": "high-retention-youtube",
+    "tagline": "Fast, friendly street-level cultural immersion spotlighting real locals, neighborhoods, and everyday life.",
+    "best_for": [
+      "City deep-dives and local guides",
+      "Meeting artisans and locals on camera",
+      "Educational travel series"
+    ],
+    "reference_feel": "High-curiosity street journalism built for instant empathy and energy.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 480,
+        "ideal": 960,
+        "max": 1600
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "light",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.7,
+      "cuts_per_min": 22,
+      "max_static_shot_sec": 5,
+      "silence_trim_ms": 260,
+      "filler_word_removal": "moderate",
+      "j_l_cut_offset_ms": 320,
+      "primary_transition": "hard cut & subtitle pop",
+      "rhythm_note": "Brisk walk-and-talk anchored by genuine local conversations."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 55,
+      "b_roll_pct": 35,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        1.4,
+        3.2
+      ],
+      "lens_feel": "16-24mm handheld close street lens",
+      "camera_movement": "Walking shoulder-level POV alongside locals",
+      "framing_notes": "Tight lively frame putting local guests beside the host."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -20,
+      "music_bed_db_solo": -9,
+      "sfx_density": "light",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Keep authentic street chatter and local music bleeding naturally."
+    },
+    "visual_rules": {
+      "color_grade": "Crisp true-to-life documentary color",
+      "caption_enabled": true,
+      "caption_style": "Clean white subtitles for local guest audio",
+      "caption_placement": "Lower center",
+      "max_words_per_line": 7,
+      "chapter_cards": "Neighborhood & fact callouts"
+    },
+    "beats": [
+      {
+        "id": "street-hook",
+        "label": "Neighborhood Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Introduce the surprising local fact or place immediately.",
+        "camera": "Busy street walk straight into lens",
+        "cut_rule": "Rapid 2s intro clips",
+        "audio_cue": "Real crowd sound",
+        "ai_instruction": "Open with strongest local reaction quote."
+      },
+      {
+        "id": "local-guide",
+        "label": "Meet the Locals",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 45,
+        "goal": "Walk through shops, homes, and markets with real voices.",
+        "camera": "Two-shot handheld walk",
+        "cut_rule": "Subtitle every guest phrase cleanly",
+        "audio_cue": "Subtle regional groove",
+        "ai_instruction": "Tighten walk gaps while preserving greetings."
+      },
+      {
+        "id": "deep-moment",
+        "label": "Surprising Story",
+        "color_role": "turn",
+        "pct_start": 45,
+        "pct_end": 82,
+        "goal": "Highlight the human story behind the tradition.",
+        "camera": "Close expressive portrait + craft B-roll",
+        "cut_rule": "Hold reactions 3.5s",
+        "audio_cue": "Soft acoustic underscore",
+        "ai_instruction": "Keep emotional guest lines uncut."
+      },
+      {
+        "id": "wrap",
+        "label": "Takeaway Goodbye",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Thank the community and summarize what changed your view.",
+        "camera": "Group wave + street wide",
+        "cut_rule": "Warm 4s close",
+        "audio_cue": "Upbeat fade out",
+        "ai_instruction": "End cleanly on group smile."
+      }
+    ],
+    "ai_editability": {
+      "score": 8,
+      "tier": "high",
+      "automated_pct": 75,
+      "ai_handles": [
+        "Translating/subtitling guest speech",
+        "Removing dead walk gaps"
+      ],
+      "human_handles": [
+        "Keeping respectful cultural nuance"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve",
+        "FFmpeg"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.26s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 260ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.7s average shot length with hard cut & subtitle pop."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply Neutral Street Doc."
+      }
+    ],
+    "preshoot_checklist": [
+      "Capture street signs and neighborhood map facts",
+      "Carry dual wireless mics for spontaneous guests",
+      "Film local craft details closely"
+    ],
+    "avoid": [
+      "Speaking over guests",
+      "Rushing authentic smiles",
+      "Over-dramatic horror music on ordinary places"
+    ],
+    "hooks": [
+      {
+        "visual": "Stepping into crowded night market at midnight",
+        "spoken": "I asked locals to show me the neighborhood tourists never see."
+      },
+      {
+        "visual": "Standing beside colorful street mural",
+        "spoken": "Everything you heard about this city changes in the first ten minutes."
+      },
+      {
+        "visual": "Shaking hands outside tiny bakery",
+        "spoken": "This family has baked here every morning for 60 years."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "100-120 BPM",
+      "genres": [
+        "World Acoustic",
+        "Light Percussion",
+        "Documentary Groove"
+      ],
+      "search_keywords": [
+        "world travel upbeat",
+        "cultural documentary groove"
+      ],
+      "sfx_kit": [
+        "street ambience",
+        "market bell",
+        "footsteps"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone + dual wireless lavs + wide handle",
+      "pro_setup": "Sony ZV-E10 / A7C + 16mm + wireless mics",
+      "shutter_rule": "1/60s at 30fps",
+      "lighting_rule": "Available daylight and market lamps"
+    },
+    "packaging": {
+      "title_formula": "Inside the [Place] Everyone Misunderstands",
+      "thumbnail_formula": "Expressive host + local landmark + vivid color",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Drew Binsky",
+      "also_like": [
+        "Mark Wiens",
+        "Yes Theory"
+      ],
+      "role": "Cultural Travel Explorer",
+      "youtube_url": "https://www.youtube.com/@drewbinsky",
+      "why_famous": "Documented all 197 countries with approachable street-level curiosity and fast human-first edits.",
+      "signature_moves": [
+        "Direct local conversations",
+        "Fast fact overlays",
+        "Clean guest subtitles",
+        "High-energy walk-and-talks"
+      ]
+    },
+    "era": "2017-2021-squad-hypercut",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Drew Binsky",
+        "handle": "@drewbinsky",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "yStZR_mmfrQ",
+      "title": "I Traveled ALL 197 Countries! Here's What It's Like!",
+      "channel": "Drew Binsky",
+      "thumbnail_url": "https://i.ytimg.com/vi/yStZR_mmfrQ/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Fast local-first travel storytelling across global streets.",
+      "url": "https://www.youtube.com/watch?v=yStZR_mmfrQ"
+    },
+    "color_palette": [
+      {
+        "name": "Market Ink",
+        "role": "shadows",
+        "hex": "#161513"
+      },
+      {
+        "name": "Terracotta",
+        "role": "midtones",
+        "hex": "#B05D42"
+      },
+      {
+        "name": "Sun Wall",
+        "role": "highlights",
+        "hex": "#F7F2E8"
+      },
+      {
+        "name": "Passport Blue",
+        "role": "accent",
+        "hex": "#2563EB"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 True Color",
+      "temp_shift": "+100K",
+      "contrast": "+10",
+      "saturation": "+8",
+      "grain_pct": 2,
+      "reference_lut": "Neutral Street Doc"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. 7 words/line max. Trim silences over 260ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.7s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-32.fcpxml for beat markers. Apply Neutral Street Doc (+100K, contrast +10).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    }
+  },
+  {
+    "id": "V-33",
+    "slug": "roadtrip-mischief-vlog",
+    "name": "Unfiltered Road Trip Mischief",
+    "family": "raw-conversational",
+    "tagline": "Zero-filter handheld road-trip chaos, loud friends, abrupt hard cuts, and pure deadpan comedy.",
+    "best_for": [
+      "Cross-country friend road trips",
+      "High-personality raw vlogs",
+      "Unscripted comedy hangout channels"
+    ],
+    "reference_feel": "Skate-video honesty meets unpredictable road-trip sitcom.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 480,
+        "ideal": 900,
+        "max": 1800
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "minimal",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.3,
+      "cuts_per_min": 26,
+      "max_static_shot_sec": 4,
+      "silence_trim_ms": 200,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 150,
+      "primary_transition": "smash cut on punchline",
+      "rhythm_note": "Abrupt hard cuts mid-laugh keeping only peak absurd moments."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 70,
+      "b_roll_pct": 25,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        1.1,
+        2.8
+      ],
+      "lens_feel": "16-20mm wide run-and-gun",
+      "camera_movement": "Raw shaky handheld following the group",
+      "framing_notes": "Wide enough to catch reactions and environmental chaos."
+    },
+    "audio_rules": {
+      "target_lufs": -13.5,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -99,
+      "music_bed_db_solo": -99,
+      "sfx_density": "minimal",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Mostly raw camera/shotgun audio with rare brief song transitions."
+    },
+    "visual_rules": {
+      "color_grade": "Untouched sunlit natural digital look",
+      "caption_enabled": false,
+      "caption_style": "No full-video captions (occasional punchline text)",
+      "caption_placement": "Center flash",
+      "max_words_per_line": 4,
+      "chapter_cards": "None"
+    },
+    "beats": [
+      {
+        "id": "cold-bit",
+        "label": "Absurd Cold Bit",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 8,
+        "goal": "Jump into a hilarious unscripted moment with zero intro.",
+        "camera": "Handheld chaotic wide",
+        "cut_rule": "Smash cut straight on laugh",
+        "audio_cue": "Raw loud banter",
+        "ai_instruction": "Find loudest laugh spike inside first 2 minutes."
+      },
+      {
+        "id": "road-stops",
+        "label": "Random Stops",
+        "color_role": "setup",
+        "pct_start": 8,
+        "pct_end": 65,
+        "goal": "Chain unpredictable towns, gas stations, and dares.",
+        "camera": "Dashboard and sidewalk POV",
+        "cut_rule": "Drop boring stretches completely",
+        "audio_cue": "Natural road noise",
+        "ai_instruction": "Cluster clips by location and energy peaks."
+      },
+      {
+        "id": "peak-chaos",
+        "label": "Main Event",
+        "color_role": "turn",
+        "pct_start": 65,
+        "pct_end": 90,
+        "goal": "Deliver the wildest prank, dare, or meetup.",
+        "camera": "Multi-angle phone + main cam",
+        "cut_rule": "Rapid 1.8s reaction cuts",
+        "audio_cue": "Peak limited group audio",
+        "ai_instruction": "Keep reactions unmuted and crisp."
+      },
+      {
+        "id": "abrupt-exit",
+        "label": "Hard Exit",
+        "color_role": "payoff",
+        "pct_start": 90,
+        "pct_end": 100,
+        "goal": "Cut abruptly on one final joke.",
+        "camera": "Closing car door or wide laugh",
+        "cut_rule": "No goodbye monologue",
+        "audio_cue": "Sudden cut to silence",
+        "ai_instruction": "End cleanly on final punchline."
+      }
+    ],
+    "ai_editability": {
+      "score": 6,
+      "tier": "human-led",
+      "automated_pct": 45,
+      "ai_handles": [
+        "Stripping dead travel transit",
+        "Audio limiter leveling"
+      ],
+      "human_handles": [
+        "Cutting right on awkward comedic pauses"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Premiere / Resolve"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.20s && loudnorm=I=-13.5:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 200ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.3s average shot length with smash cut on punchline."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -13.5 LUFS, check music drops, and apply No LUT (Raw Camera)."
+      }
+    ],
+    "preshoot_checklist": [
+      "Keep camera rolling through unexpected detours",
+      "Mount shotgun mic with wind fur",
+      "Use wide lens to capture group reactions"
+    ],
+    "avoid": [
+      "Over-produced corporate color grades",
+      "Heavy background music drowning banter",
+      "Explaining jokes before they happen"
+    ],
+    "hooks": [
+      {
+        "visual": "Friend jumping into fountain fully clothed",
+        "spoken": "We drove 14 hours just to end up in this parking lot."
+      },
+      {
+        "visual": "Flat tire spark on highway shoulder",
+        "spoken": "Five minutes into the trip and everything broke."
+      },
+      {
+        "visual": "Crowd cheering at random gas station",
+        "spoken": "Nobody planned this town stop."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "0 BPM (Raw)",
+      "genres": [
+        "Raw Audio",
+        "Brief Punk/Hip-Hop Stings"
+      ],
+      "search_keywords": [
+        "raw skate vlog",
+        "minimal roadtrip beat"
+      ],
+      "sfx_kit": [
+        "none (pure raw)"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 0.5x ultra-wide handheld",
+      "pro_setup": "Sony ZV-1 / A7SIII + 16-35mm + deadcat mic",
+      "shutter_rule": "1/60s at 30fps",
+      "lighting_rule": "Pure available sun and fluorescent"
+    },
+    "packaging": {
+      "title_formula": "I Visited the [Superlative] Town in America!",
+      "thumbnail_formula": "Raw unpolished chaotic moment with zero clutter text",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Danny Duncan",
+      "also_like": [
+        "David Dobrik",
+        "Beta Squad"
+      ],
+      "role": "Unfiltered Road-Trip Vlogger",
+      "youtube_url": "https://www.youtube.com/@DannyDuncan69",
+      "why_famous": "Turned zero-polish raw road-trip comedy and deadpan mischief into massive multi-million view vlogs.",
+      "signature_moves": [
+        "Zero background music",
+        "Abrupt punchline smash cuts",
+        "Real unscripted detours",
+        "Deadpan stare holds"
+      ]
+    },
+    "era": "2017-2021-squad-hypercut",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Danny Duncan",
+        "handle": "@dannyduncan69",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "GxCP5vQkae0",
+      "title": "I Visited The Craziest City in America!",
+      "channel": "Danny Duncan",
+      "thumbnail_url": "https://i.ytimg.com/vi/GxCP5vQkae0/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Raw unfiltered road-trip energy and abrupt comedic smash cuts.",
+      "url": "https://www.youtube.com/watch?v=GxCP5vQkae0"
+    },
+    "color_palette": [
+      {
+        "name": "Road Shadow",
+        "role": "shadows",
+        "hex": "#141414"
+      },
+      {
+        "name": "Concrete Dust",
+        "role": "midtones",
+        "hex": "#76736E"
+      },
+      {
+        "name": "Noon Sky",
+        "role": "highlights",
+        "hex": "#F2F4F7"
+      },
+      {
+        "name": "Caution Red",
+        "role": "accent",
+        "hex": "#EF4444"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Native Rec.709 Raw",
+      "temp_shift": "0K",
+      "contrast": "+6",
+      "saturation": "+4",
+      "grain_pct": 0,
+      "reference_lut": "No LUT (Raw Camera)"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "none",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 30fps. Clean frame captions off. Trim silences over 200ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.3s and -13.5 LUFS.",
+      "resolve": "Import /fcpxml/V-33.fcpxml for beat markers. Apply No LUT (Raw Camera) (0K, contrast +6).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -13.5"
+    }
+  },
+  {
+    "id": "V-34",
+    "slug": "deadpan-stunt-quest",
+    "name": "Deadpan Investigative Stunt",
+    "family": "high-retention-youtube",
+    "tagline": "Witty British-style loophole quests mixing deadpan voiceover, props, and escalating real-world stakes.",
+    "best_for": [
+      "Clever social experiments and street stunts",
+      "Comedy journalism with tight payoff",
+      "Single-premise viral story arcs"
+    ],
+    "reference_feel": "Polished deadpan comedy docu-vlog modeled after Max Fosh.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 480,
+        "ideal": 840,
+        "max": 1500
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.6,
+      "cuts_per_min": 23,
+      "max_static_shot_sec": 5,
+      "silence_trim_ms": 230,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 380,
+      "primary_transition": "document zoom & hard reaction cut",
+      "rhythm_note": "Setup rule cleanly, escalate absurdity, cut right on polite deadpan stare."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 50,
+      "b_roll_pct": 30,
+      "screen_or_graphic_pct": 20,
+      "b_roll_hold_sec": [
+        1.3,
+        3.1
+      ],
+      "lens_feel": "24mm street + clean studio desk",
+      "camera_movement": "Locked deadpan close-ups + sneaky wide street coverage",
+      "framing_notes": "Symmetrical earnest framing selling absurd premises."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -20,
+      "music_bed_db_solo": -8,
+      "sfx_density": "moderate",
+      "room_tone_keep": true,
+      "beat_sync": true,
+      "sound_notes": "Cheeky pizzicato strings shifting into heist tension beats."
+    },
+    "visual_rules": {
+      "color_grade": "Crisp neutral contrast matching cinematic broadcast comedy",
+      "caption_enabled": true,
+      "caption_style": "Crisp subtitles for street strangers",
+      "caption_placement": "Lower center",
+      "max_words_per_line": 6,
+      "chapter_cards": "Stamped evidence cards"
+    },
+    "beats": [
+      {
+        "id": "loophole",
+        "label": "Premise & Rule",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 12,
+        "goal": "Explain the absurd clever rule in 15 seconds.",
+        "camera": "Direct earnest desk shot",
+        "cut_rule": "Show visual proof immediately",
+        "audio_cue": "Cheeky pizzicato sting",
+        "ai_instruction": "Open with premise sentence and prop reveal."
+      },
+      {
+        "id": "prep-scheme",
+        "label": "The Scheme",
+        "color_role": "setup",
+        "pct_start": 12,
+        "pct_end": 35,
+        "goal": "Build the costume, sign, or blueprint.",
+        "camera": "Overhead prop + map inserts",
+        "cut_rule": "Snappy 2s prep montage",
+        "audio_cue": "Heist rhythm percussion",
+        "ai_instruction": "Cut prep steps tightly to beat."
+      },
+      {
+        "id": "execution",
+        "label": "Street Execution",
+        "color_role": "turn",
+        "pct_start": 35,
+        "pct_end": 82,
+        "goal": "Test the stunt on real people and embrace snags.",
+        "camera": "Hidden/wide two-shots",
+        "cut_rule": "Hold awkward silence 1.2s",
+        "audio_cue": "Drop music on sudden objection",
+        "ai_instruction": "Mute bed cleanly on awkward stare."
+      },
+      {
+        "id": "verdict",
+        "label": "Payoff Reveal",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Reveal whether the loophole actually succeeded.",
+        "camera": "Hero reaction + final stamp",
+        "cut_rule": "Hard button ending",
+        "audio_cue": "Triumphant horn or flat sting",
+        "ai_instruction": "Close immediately after verdict."
+      }
+    ],
+    "ai_editability": {
+      "score": 8,
+      "tier": "assisted",
+      "automated_pct": 70,
+      "ai_handles": [
+        "Generating evidence zoom cards",
+        "Subtitling street interactions"
+      ],
+      "human_handles": [
+        "Precision deadpan pause timing"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "After Effects / Resolve",
+        "FFmpeg"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.23s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 230ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.6s average shot length with document zoom & hard reaction cut."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply Broadcast Comedy Clean."
+      }
+    ],
+    "preshoot_checklist": [
+      "Print real physical props or signs",
+      "Shoot wide reaction angle plus close face",
+      "Record crisp VO explaining exact rules"
+    ],
+    "avoid": [
+      "Winking at the camera too hard",
+      "Dragging setup past 90 seconds",
+      "Sloppy unreadable prop text"
+    ],
+    "hooks": [
+      {
+        "visual": "Unfolding giant cardboard sign in financial district",
+        "spoken": "I challenged London bankers to solve a giant crossword."
+      },
+      {
+        "visual": "Holding printed rulebook page",
+        "spoken": "Technically, this loophole breaks zero laws."
+      },
+      {
+        "visual": "Checking stopwatch outside venue",
+        "spoken": "I have 20 minutes to convince security this is real."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "105-128 BPM",
+      "genres": [
+        "Pizzicato Comedy",
+        "Heist Groove",
+        "Light Brass"
+      ],
+      "search_keywords": [
+        "clever heist pizzicato",
+        "cheeky british comedy bed"
+      ],
+      "sfx_kit": [
+        "rubber stamp",
+        "page turn",
+        "camera beep"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone + hidden lav mic + printed props",
+      "pro_setup": "Dual Sony A7SIII + wireless lavs + wide lens",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Overcast daylight and clean desk key"
+    },
+    "packaging": {
+      "title_formula": "I [Absurd Legal Action] With [Specific Group]",
+      "thumbnail_formula": "Polite deadpan expression holding one bold prop",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Max Fosh",
+      "also_like": [
+        "Ryan Trahan",
+        "Yes Theory"
+      ],
+      "role": "Deadpan Stunt Storyteller",
+      "youtube_url": "https://www.youtube.com/@MaxFosh",
+      "why_famous": "Blended prank charm, smart journalism, and spotless comedic editing into viral YouTube quests.",
+      "signature_moves": [
+        "Earnest deadpan delivery",
+        "Printed prop visuals",
+        "Cheeky pizzicato drops",
+        "Fast legal-loophole arcs"
+      ]
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "platform_tags": [
+      "YouTube",
+      "Reels"
+    ],
+    "reel_creators": [
+      {
+        "name": "Max Fosh",
+        "handle": "@max.fosh",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "0HCnnHnpJOU",
+      "title": "I Did The Crossword With City Bankers | StreetSmart",
+      "channel": "Max Fosh",
+      "thumbnail_url": "https://i.ytimg.com/vi/0HCnnHnpJOU/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Clean deadpan stunt setup and tight street payoff.",
+      "url": "https://www.youtube.com/watch?v=0HCnnHnpJOU"
+    },
+    "color_palette": [
+      {
+        "name": "Suit Charcoal",
+        "role": "shadows",
+        "hex": "#13161C"
+      },
+      {
+        "name": "Banker Slate",
+        "role": "midtones",
+        "hex": "#4B5563"
+      },
+      {
+        "name": "Broadsheet",
+        "role": "highlights",
+        "hex": "#F5F3EE"
+      },
+      {
+        "name": "Loophole Red",
+        "role": "accent",
+        "hex": "#DC2626"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Crisp",
+      "temp_shift": "-40K",
+      "contrast": "+14",
+      "saturation": "+2",
+      "grain_pct": 3,
+      "reference_lut": "Broadcast Comedy Clean"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 14,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. 6 words/line max. Trim silences over 230ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.6s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-34.fcpxml for beat markers. Apply Broadcast Comedy Clean (-40K, contrast +14).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    }
+  },
+  {
+    "id": "V-35",
+    "slug": "cinematic-skill-challenge",
+    "name": "Cinematic Skill Challenge Doc",
+    "family": "cinematic-story",
+    "tagline": "High-stakes training documentary following a real creator through failure into peak performance.",
+    "best_for": [
+      "30-day skill mastery arcs",
+      "Athletic or physical challenges",
+      "Premium sponsor-ready mini-docs"
+    ],
+    "reference_feel": "Sports-film documentary pacing inspired by Michelle Khare.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 720,
+        "ideal": 1200,
+        "max": 2400
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 3,
+      "cuts_per_min": 20,
+      "max_static_shot_sec": 5.5,
+      "silence_trim_ms": 280,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 520,
+      "primary_transition": "hard breath cut & slow-mo ramp",
+      "rhythm_note": "Build tension with slow training montage, peak fast during final test."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 40,
+      "b_roll_pct": 50,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        1.5,
+        3.6
+      ],
+      "lens_feel": "24mm + 50mm f/1.4 shallow portrait",
+      "camera_movement": "Gimbal orbit, slow-mo 60fps impact shots, locked sit-down",
+      "framing_notes": "Dramatic key/rim contrast on sweat, chalk, and focus."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -20,
+      "music_bed_db_solo": -6,
+      "sfx_density": "heavy",
+      "room_tone_keep": true,
+      "beat_sync": true,
+      "sound_notes": "Heavy heartbeat pulses, breathing Foley, and cinematic orchestral builds."
+    },
+    "visual_rules": {
+      "color_grade": "High-contrast sports film teal shadows and warm skin",
+      "caption_enabled": false,
+      "caption_style": "Clean progress-day cards",
+      "caption_placement": "Upper left chapter card",
+      "max_words_per_line": 4,
+      "chapter_cards": "Day 1 / Day 15 / Competition Day"
+    },
+    "beats": [
+      {
+        "id": "failure-hook",
+        "label": "In-Action Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 8,
+        "goal": "Show the physical toll and final competition stakes immediately.",
+        "camera": "Slow-mo struggle + breath SFX",
+        "cut_rule": "Hard cut to title card",
+        "audio_cue": "Heartbeat pulse stop",
+        "ai_instruction": "Open on peak exertion frame."
+      },
+      {
+        "id": "day-one",
+        "label": "Day 1 Baseline",
+        "color_role": "setup",
+        "pct_start": 8,
+        "pct_end": 25,
+        "goal": "Show honest beginner struggle and meet the expert coach.",
+        "camera": "Wide gym/field + reaction",
+        "cut_rule": "Keep raw misses visible",
+        "audio_cue": "Minimal tension bass",
+        "ai_instruction": "Pair coach critique with fail clips."
+      },
+      {
+        "id": "grind",
+        "label": "Training Escalation",
+        "color_role": "broll",
+        "pct_start": 25,
+        "pct_end": 72,
+        "goal": "Compress weeks of sweat, setbacks, and small breakthroughs.",
+        "camera": "60fps slow-mo detail + handheld",
+        "cut_rule": "Match cuts across training days",
+        "audio_cue": "Percussive rising build",
+        "ai_instruction": "Insert day counter stamps across weeks."
+      },
+      {
+        "id": "final-test",
+        "label": "The Final Test",
+        "color_role": "payoff",
+        "pct_start": 72,
+        "pct_end": 100,
+        "goal": "Play the final performance cleanly with real stakes and verdict.",
+        "camera": "Multi-cam live coverage",
+        "cut_rule": "Tight 2s climax cuts -> 5s exhale",
+        "audio_cue": "Full orchestral swell",
+        "ai_instruction": "Hold post-attempt emotional silence."
+      }
+    ],
+    "ai_editability": {
+      "score": 6,
+      "tier": "assisted",
+      "automated_pct": 58,
+      "ai_handles": [
+        "Organizing day-by-day folders",
+        "Transcribing coach feedback"
+      ],
+      "human_handles": [
+        "Building emotional sports climax",
+        "Timing slow-mo impact beats"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve",
+        "Epidemic stems"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.28s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 280ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 3s average shot length with hard breath cut & slow-mo ramp."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply Gritty Sports 35mm."
+      }
+    ],
+    "preshoot_checklist": [
+      "Capture honest Day 1 failures",
+      "Record coach critiques on lav mic",
+      "Shoot 60fps detail reps for slow motion"
+    ],
+    "avoid": [
+      "Skipping the painful middle setbacks",
+      "Over-acting fake drama",
+      "Drowning breath Foley with loud EDM"
+    ],
+    "hooks": [
+      {
+        "visual": "Dropping exhausted to mat in slow motion",
+        "spoken": "I have six weeks to qualify against athletes who trained for years."
+      },
+      {
+        "visual": "Coach shaking head at stopwatch",
+        "spoken": "My Day 1 score was dead last by twenty seconds."
+      },
+      {
+        "visual": "Chalk dust exploding under spotlight",
+        "spoken": "One mistake today sends me home."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "85-125 BPM",
+      "genres": [
+        "Cinematic Pulse",
+        "Sports Drums",
+        "Emotional Strings"
+      ],
+      "search_keywords": [
+        "training montage documentary",
+        "cinematic sports tension"
+      ],
+      "sfx_kit": [
+        "heartbeat",
+        "exhale breath",
+        "impact boom"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 60fps action + tripod + lav mic",
+      "pro_setup": "FX6 / A7SIII + 24-70mm f/2.8 + dual lavs",
+      "shutter_rule": "1/120s for 60fps slow-mo",
+      "lighting_rule": "Hard rim and overhead moody gym lighting"
+    },
+    "packaging": {
+      "title_formula": "I Tried [Elite Discipline] for [Time]",
+      "thumbnail_formula": "High-contrast determined close-up + dramatic sweat/action",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Michelle Khare",
+      "also_like": [
+        "Yes Theory",
+        "Ryan Trahan"
+      ],
+      "role": "Docu-Challenge Filmmaker",
+      "youtube_url": "https://www.youtube.com/@MichelleKhare",
+      "why_famous": "Elevated creator challenges into Emmy-nominated mini documentaries with real physical stakes.",
+      "signature_moves": [
+        "Day-by-day escalation",
+        "Authentic beginner failure",
+        "60fps grit inserts",
+        "Emotional climax exhale"
+      ]
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Michelle Khare",
+        "handle": "@michellekhare",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "gVWg43uXQ_Y",
+      "title": "I Tried Winning Nationals",
+      "channel": "Michelle Khare",
+      "thumbnail_url": "https://i.ytimg.com/vi/gVWg43uXQ_Y/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Sports-documentary pacing turning real effort into cinema.",
+      "url": "https://www.youtube.com/watch?v=gVWg43uXQ_Y"
+    },
+    "color_palette": [
+      {
+        "name": "Arena Ink",
+        "role": "shadows",
+        "hex": "#0D1014"
+      },
+      {
+        "name": "Steel Sweat",
+        "role": "midtones",
+        "hex": "#435364"
+      },
+      {
+        "name": "Spot Light",
+        "role": "highlights",
+        "hex": "#F5F7FA"
+      },
+      {
+        "name": "Clock Red",
+        "role": "accent",
+        "hex": "#E11D48"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Cine",
+      "temp_shift": "-60K",
+      "contrast": "+22",
+      "saturation": "-2",
+      "grain_pct": 8,
+      "reference_lut": "Gritty Sports 35mm"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#0B0B0C",
+      "safe_zone_bottom_pct": 12,
+      "position": "upper-left-day",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Clean frame captions off. Trim silences over 280ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 3s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-35.fcpxml for beat markers. Apply Gritty Sports 35mm (-60K, contrast +22).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14"
+    }
+  },
+  {
+    "id": "V-36",
+    "slug": "city-apartment-friends-diary",
+    "name": "City Apartment & Friends Diary",
+    "family": "raw-conversational",
+    "tagline": "Warm, funny NYC/LA apartment life, candid friend hangouts, outfit checks, and self-aware diary edits.",
+    "best_for": [
+      "City lifestyle and apartment vlogs",
+      "Friends-and-roommate comedy diaries",
+      "Comfort-watch weekly uploads"
+    ],
+    "reference_feel": "Emma Chamberlain warmth blended with cozy city hangout pacing.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 480,
+        "ideal": 900,
+        "max": 1500
+      },
+      "platforms": [
+        "YouTube",
+        "Reels"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "light",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.9,
+      "cuts_per_min": 21,
+      "max_static_shot_sec": 5.5,
+      "silence_trim_ms": 280,
+      "filler_word_removal": "moderate",
+      "j_l_cut_offset_ms": 300,
+      "primary_transition": "hard cut & playful zoom-in",
+      "rhythm_note": "Conversational hangout rhythm with quick comedic roast text."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 65,
+      "b_roll_pct": 30,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        1.4,
+        3.5
+      ],
+      "lens_feel": "24mm cozy interior handheld",
+      "camera_movement": "Mirror checks, kitchen island propped shots, subway walks",
+      "framing_notes": "Natural messy apartment realism over sterile sets."
+    },
+    "audio_rules": {
+      "target_lufs": -14.5,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -21,
+      "music_bed_db_solo": -9,
+      "sfx_density": "light",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Warm bossa/indie pop muted quickly for deadpan friend jokes."
+    },
+    "visual_rules": {
+      "color_grade": "Soft warm indoor skin tones with mild grain",
+      "caption_enabled": true,
+      "caption_style": "Dry tiny self-roast captions on funny beats",
+      "caption_placement": "Center lower",
+      "max_words_per_line": 6,
+      "chapter_cards": "Casual timestamp titles"
+    },
+    "beats": [
+      {
+        "id": "messy-open",
+        "label": "Candid Morning Open",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Open mid-coffee or mid-outfit chaos with relatable energy.",
+        "camera": "Kitchen tripod or mirror",
+        "cut_rule": "Jump straight into honest remark",
+        "audio_cue": "Room ambience + soft track",
+        "ai_instruction": "Start right on first expressive reaction."
+      },
+      {
+        "id": "errands",
+        "label": "City Errands",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 45,
+        "goal": "Move between coffee, subway, and studio with banter.",
+        "camera": "Handheld chest-level walk",
+        "cut_rule": "2.5s upbeat walk clips",
+        "audio_cue": "Light cozy indie beat",
+        "ai_instruction": "Strip dead elevator/walk silence."
+      },
+      {
+        "id": "friends-hang",
+        "label": "Friends Dinner / Chaos",
+        "color_role": "turn",
+        "pct_start": 45,
+        "pct_end": 82,
+        "goal": "Show real chemistry, jokes, and tiny disasters.",
+        "camera": "Pass-the-camera wide shots",
+        "cut_rule": "120% zoom on deadpan stares",
+        "audio_cue": "Mute bed on punchlines",
+        "ai_instruction": "Tag laughter peaks for quick cuts."
+      },
+      {
+        "id": "night-chat",
+        "label": "Wind-Down Chat",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Close quietly in cozy light recapping the week.",
+        "camera": "Warm lamp bedside/couch",
+        "cut_rule": "Hold warm honest wrap",
+        "audio_cue": "Soft lo-fi fade",
+        "ai_instruction": "Leave natural breaths in final wrap."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 66,
+      "ai_handles": [
+        "Trimming pauses",
+        "Drafting funny moment timestamps"
+      ],
+      "human_handles": [
+        "Picking exact sarcastic zoom beats"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "CapCut / Premiere"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.28s && loudnorm=I=-14.5:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 280ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 2.9s average shot length with hard cut & playful zoom-in."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14.5 LUFS, check music drops, and apply Warm Apartment Film."
+      }
+    ],
+    "preshoot_checklist": [
+      "Prop camera on kitchen counter during morning coffee",
+      "Pass camera to friends for reaction shots",
+      "Film short city transit clips between stops"
+    ],
+    "avoid": [
+      "Cleaning room to look fake-perfect",
+      "Over-scripted robotic intros",
+      "Aggressive loud club music over talking"
+    ],
+    "hooks": [
+      {
+        "visual": "Spilling iced matcha on counter mid-sentence",
+        "spoken": "I am trying to balance two cities and losing badly."
+      },
+      {
+        "visual": "Dragging suitcase up tiny apartment stairs",
+        "spoken": "Nobody warns you about this part of living in New York."
+      },
+      {
+        "visual": "Friends laughing silently across dinner table",
+        "spoken": "This week actually went completely off script."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "90-112 BPM",
+      "genres": [
+        "Cozy Indie",
+        "Bossa Nova",
+        "Lo-Fi Pop"
+      ],
+      "search_keywords": [
+        "nyc aesthetic vlog",
+        "cozy coffee indie pop"
+      ],
+      "sfx_kit": [
+        "coffee clink",
+        "subtle pop",
+        "room tone"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone handheld + mini tripod + warm lamp",
+      "pro_setup": "Sony ZV-E10 / Canon G7X III",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Window daylight and warm apartment lamps"
+    },
+    "packaging": {
+      "title_formula": "day in my life [city] vlog *honest update*",
+      "thumbnail_formula": "Candid smiling collage or authentic mirror frame",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Ur Mom Ashley",
+      "also_like": [
+        "Bretman Rock",
+        "Jenn Im",
+        "Emma Chamberlain"
+      ],
+      "role": "City Lifestyle Diary Vlogger",
+      "youtube_url": "https://www.youtube.com/@urmomashley",
+      "why_famous": "Captures warm, hilarious NYC apartment and friendship energy in the direct lineage of Emma Chamberlain.",
+      "signature_moves": [
+        "Messy apartment realism",
+        "Quick zoom-in jokes",
+        "Cozy friend chemistry",
+        "Late-night lamp wraps"
+      ]
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "platform_tags": [
+      "YouTube",
+      "Reels",
+      "TikTok"
+    ],
+    "reel_creators": [
+      {
+        "name": "Ur Mom Ashley",
+        "handle": "@urmomashley",
+        "platform": "Instagram"
+      },
+      {
+        "name": "Jenn Im",
+        "handle": "@imjennim",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "VV8WIdm2zx4",
+      "title": "day in my life LA vs. NYC vlog",
+      "channel": "ur mom ashley",
+      "thumbnail_url": "https://i.ytimg.com/vi/VV8WIdm2zx4/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Relatable city diary blending friends, humor, and candid pacing.",
+      "url": "https://www.youtube.com/watch?v=VV8WIdm2zx4"
+    },
+    "color_palette": [
+      {
+        "name": "Loft Shadow",
+        "role": "shadows",
+        "hex": "#1B1917"
+      },
+      {
+        "name": "Brick Warm",
+        "role": "midtones",
+        "hex": "#9C7A68"
+      },
+      {
+        "name": "Window Cream",
+        "role": "highlights",
+        "hex": "#F7F3EB"
+      },
+      {
+        "name": "Matcha Soft",
+        "role": "accent",
+        "hex": "#84A98C"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Rec.709 Cozy Warm",
+      "temp_shift": "+180K",
+      "contrast": "+6",
+      "saturation": "+2",
+      "grain_pct": 6,
+      "reference_lut": "Warm Apartment Film"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 600,
+      "text_color": "#FFFFFF",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 14,
+      "position": "center-roast",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. 6 words/line max. Trim silences over 280ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 2.9s and -14.5 LUFS.",
+      "resolve": "Import /fcpxml/V-36.fcpxml for beat markers. Apply Warm Apartment Film (+180K, contrast +6).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14.5"
+    }
+  },
+  {
+    "id": "V-37",
+    "slug": "city-architecture-solo-cinema",
+    "name": "City Architecture & Solo Cinema",
+    "family": "cinematic-story",
+    "tagline": "Polished urban apartment tours, sweeping skyline timelapses, and crisp solo city storytelling.",
+    "best_for": [
+      "Architecture, design, and real estate vlogs",
+      "Aspirational solo city living",
+      "Clean luxury creator channels"
+    ],
+    "reference_feel": "Sleek New York filmmaker polish modeled after Erik Conover.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 480,
+        "ideal": 780,
+        "max": 1400
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 3.4,
+      "cuts_per_min": 18,
+      "max_static_shot_sec": 6,
+      "silence_trim_ms": 300,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 500,
+      "primary_transition": "smooth gimbal glide & whip-pan",
+      "rhythm_note": "Unrushed architectural reveals paired with crisp spoken narration."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 35,
+      "b_roll_pct": 60,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        1.7,
+        4.1
+      ],
+      "lens_feel": "16mm ultra-wide rectlinear architectural",
+      "camera_movement": "Smooth gimbal push-ins through doorways and windows",
+      "framing_notes": "Keep vertical building lines straight and balanced."
+    },
+    "audio_rules": {
+      "target_lufs": -14.5,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -19,
+      "music_bed_db_solo": -7,
+      "sfx_density": "moderate",
+      "room_tone_keep": true,
+      "beat_sync": true,
+      "sound_notes": "Clean modern electronic and city ambient pads."
+    },
+    "visual_rules": {
+      "color_grade": "Crisp architectural contrast, cool steel shadows, clean whites",
+      "caption_enabled": false,
+      "caption_style": "Clean minimal lower-left specs only",
+      "caption_placement": "Lower left",
+      "max_words_per_line": 4,
+      "chapter_cards": "Minimal thin-sans location titles"
+    },
+    "beats": [
+      {
+        "id": "skyline-open",
+        "label": "Skyline Reveal",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Hook with the most dramatic skyline or interior reveal.",
+        "camera": "Window push-in + wide skyline",
+        "cut_rule": "Smooth 3s reveal sequence",
+        "audio_cue": "Atmospheric city rise",
+        "ai_instruction": "Start with hero architectural clip."
+      },
+      {
+        "id": "tour-context",
+        "label": "Context & Price",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 30,
+        "goal": "Frame why this neighborhood or space matters.",
+        "camera": "Walking street approach",
+        "cut_rule": "L-cut voice into lobby doors",
+        "audio_cue": "Steady minimalist groove",
+        "ai_instruction": "Add price/sqft card early."
+      },
+      {
+        "id": "space-flow",
+        "label": "Room by Room Flow",
+        "color_role": "broll",
+        "pct_start": 30,
+        "pct_end": 82,
+        "goal": "Glide through rooms linking light, views, and craft.",
+        "camera": "Gimbal doorway push-ins",
+        "cut_rule": "Match forward camera motion",
+        "audio_cue": "Clean bassline drive",
+        "ai_instruction": "Group B-roll per room sequentially."
+      },
+      {
+        "id": "dusk-wrap",
+        "label": "Blue Hour Outro",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Deliver final verdict against glowing evening skyline.",
+        "camera": "Blue-hour wide silhouette",
+        "cut_rule": "Slow cinematic hold",
+        "audio_cue": "Warm ambient tail",
+        "ai_instruction": "Close cleanly on city lights."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 64,
+      "ai_handles": [
+        "Sorting room-by-room clips",
+        "Loudness ducking automation"
+      ],
+      "human_handles": [
+        "Stabilizing architectural glides",
+        "Color balancing window highlights"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve",
+        "Premiere"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.30s && loudnorm=I=-14.5:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 300ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 3.4s average shot length with smooth gimbal glide & whip-pan."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14.5 LUFS, check music drops, and apply Clean Glass Neutral."
+      }
+    ],
+    "preshoot_checklist": [
+      "Keep verticals level in ultra-wide frames",
+      "Expose for windows when gliding indoors",
+      "Shoot one blue-hour skyline timelapse"
+    ],
+    "avoid": [
+      "Shaky crooked doorways",
+      "Blown-out white windows",
+      "Loud cluttered text boxes"
+    ],
+    "hooks": [
+      {
+        "visual": "Curtains parting to reveal Manhattan skyline",
+        "spoken": "I toured five apartments in one afternoon to see what actually exists here."
+      },
+      {
+        "visual": "Smooth push-in across concrete penthouse",
+        "spoken": "Wait until you see the terrace hidden above this floor."
+      },
+      {
+        "visual": "Subway stairs opening to rainy avenue",
+        "spoken": "Moving solo forced me to rethink how I live."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "100-118 BPM",
+      "genres": [
+        "Chill Electronic",
+        "Urban Ambient",
+        "Clean Downtempo"
+      ],
+      "search_keywords": [
+        "nyc modern electronic vlog",
+        "luxury architectural beat"
+      ],
+      "sfx_kit": [
+        "elevator ding",
+        "door click",
+        "subtle swoosh"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 0.5x on gimbal + ND filter",
+      "pro_setup": "Sony A7SIII + 16-35mm f/2.8 GM + RS3 gimbal",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Blue hour, window bounce, warm interior lamps"
+    },
+    "packaging": {
+      "title_formula": "NYC Apartment Hunting / Inside a $[Price] [Space]",
+      "thumbnail_formula": "Straight-line wide architectural interior with clean daylight",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Erik Conover",
+      "also_like": [
+        "Casey Neistat",
+        "Peter McKinnon"
+      ],
+      "role": "Urban Architectural Filmmaker",
+      "youtube_url": "https://www.youtube.com/@ErikConover",
+      "why_famous": "Blended Casey-era NYC solo vlogging with ultra-clean real estate and architectural cinematography.",
+      "signature_moves": [
+        "Doorway gimbal push-ins",
+        "Blue-hour skyline timelapses",
+        "Clean level verticals",
+        "Crisp minimal titles"
+      ]
+    },
+    "era": "2015-2019-cinematic",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Erik Conover",
+        "handle": "@erikconover",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "T0WF7HDPOeM",
+      "title": "NYC Apartment Hunting...AGAIN",
+      "channel": "Erik Van Conover",
+      "thumbnail_url": "https://i.ytimg.com/vi/T0WF7HDPOeM/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Clean level urban glides and aspirational NYC storytelling.",
+      "url": "https://www.youtube.com/watch?v=T0WF7HDPOeM"
+    },
+    "color_palette": [
+      {
+        "name": "Steel Night",
+        "role": "shadows",
+        "hex": "#11151B"
+      },
+      {
+        "name": "Glass Grey",
+        "role": "midtones",
+        "hex": "#5A6673"
+      },
+      {
+        "name": "Marble White",
+        "role": "highlights",
+        "hex": "#F5F7F8"
+      },
+      {
+        "name": "Skyline Blue",
+        "role": "accent",
+        "hex": "#38BDF8"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "S-Log3 Architectural",
+      "temp_shift": "-80K",
+      "contrast": "+16",
+      "saturation": "-4",
+      "grain_pct": 2,
+      "reference_lut": "Clean Glass Neutral"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 500,
+      "text_color": "#F5F7F8",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-left",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. Clean frame captions off. Trim silences over 300ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 3.4s and -14.5 LUFS.",
+      "resolve": "Import /fcpxml/V-37.fcpxml for beat markers. Apply Clean Glass Neutral (-80K, contrast +16).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -14.5"
+    }
+  },
+  {
+    "id": "V-38",
+    "slug": "solo-europe-comedy-diary",
+    "name": "Dry Comedy Solo Travel Diary",
+    "family": "raw-conversational",
+    "tagline": "Self-deprecating solo city walks, smart cultural wit, and warm cafe storytelling modeled after Damon Dominique.",
+    "best_for": [
+      "Solo travel essays and abroad diaries",
+      "Dry observational humor",
+      "Smart slow-ish conversational channels"
+    ],
+    "reference_feel": "Witty European indie film vibe with honest solo commentary.",
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 600,
+        "ideal": 1080,
+        "max": 1800
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "light",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 3.5,
+      "cuts_per_min": 17,
+      "max_static_shot_sec": 6.5,
+      "silence_trim_ms": 340,
+      "filler_word_removal": "moderate",
+      "j_l_cut_offset_ms": 420,
+      "primary_transition": "soft film cut & witty caption pop",
+      "rhythm_note": "Relaxed observation paced around dry vocal punchlines."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 60,
+      "b_roll_pct": 35,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        1.8,
+        4.2
+      ],
+      "lens_feel": "28mm natural street essay lens",
+      "camera_movement": "Handheld balcony chats, cafe tables, wandering alleys",
+      "framing_notes": "Warm European street light with relaxed eye-line framing."
+    },
+    "audio_rules": {
+      "target_lufs": -15,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -22,
+      "music_bed_db_solo": -10,
+      "sfx_density": "minimal",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "French jazz, indie guitar, and authentic cafe clatter."
+    },
+    "visual_rules": {
+      "color_grade": "Warm vintage film tones with gentle shadow lift",
+      "caption_enabled": true,
+      "caption_style": "Witty tiny translation or side-note captions",
+      "caption_placement": "Lower center",
+      "max_words_per_line": 7,
+      "chapter_cards": "Simple serif day headers"
+    },
+    "beats": [
+      {
+        "id": "real-open",
+        "label": "Unfiltered Reality Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 12,
+        "goal": "Contrast Instagram fantasy with hilarious real-life city truth.",
+        "camera": "Balcony or crowded street",
+        "cut_rule": "Dry punchline cut",
+        "audio_cue": "Cafe ambience + jazz note",
+        "ai_instruction": "Start on sharpest contrast observation."
+      },
+      {
+        "id": "wander",
+        "label": "Neighborhood Drift",
+        "color_role": "setup",
+        "pct_start": 12,
+        "pct_end": 55,
+        "goal": "Share errands, awkward language moments, and local texture.",
+        "camera": "Walking street POV",
+        "cut_rule": "Hold scenic inserts 3.5s",
+        "audio_cue": "Light acoustic jazz",
+        "ai_instruction": "Keep natural street chatter underneath."
+      },
+      {
+        "id": "honest-beat",
+        "label": "Solo Reflection",
+        "color_role": "turn",
+        "pct_start": 55,
+        "pct_end": 85,
+        "goal": "Drop jokes briefly for honest thoughts on being alone abroad.",
+        "camera": "Golden cafe window seat",
+        "cut_rule": "Slow ASL to 5s",
+        "audio_cue": "Warm stripped guitar",
+        "ai_instruction": "Preserve natural sighs and pauses."
+      },
+      {
+        "id": "closing-toast",
+        "label": "Evening Wrap",
+        "color_role": "payoff",
+        "pct_start": 85,
+        "pct_end": 100,
+        "goal": "Close with dry humor and affectionate city view.",
+        "camera": "Dusk street corner",
+        "cut_rule": "Gentle fade out",
+        "audio_cue": "Soft jazz tail",
+        "ai_instruction": "End warmly on closing remark."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 62,
+      "ai_handles": [
+        "Tightening long pauses",
+        "Drafting subtitle translations"
+      ],
+      "human_handles": [
+        "Keeping dry comic rhythm intact"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "Resolve"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.34s && loudnorm=I=-15:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 340ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 3.5s average shot length with soft film cut & witty caption pop."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -15 LUFS, check music drops, and apply Warm European 35mm."
+      }
+    ],
+    "preshoot_checklist": [
+      "Capture candid cafe and street table shots",
+      "Record natural ambient cafe noise",
+      "Write 2 sharp self-aware observations per day"
+    ],
+    "avoid": [
+      "Generic tourist bucket-list voiceover",
+      "Hyper-speed MrBeast cuts",
+      "Loud synthetic SFX"
+    ],
+    "hooks": [
+      {
+        "visual": "Sipping espresso watching chaotic scooter traffic",
+        "spoken": "Here is what a real day in Paris actually looks like."
+      },
+      {
+        "visual": "Staring at broken apartment radiator",
+        "spoken": "Nobody puts this part on their moving-abroad Pinterest board."
+      },
+      {
+        "visual": "Crossing empty rainy bridge at dusk",
+        "spoken": "Learning to enjoy your own company takes practice."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "80-105 BPM",
+      "genres": [
+        "French Jazz",
+        "Warm Indie Folk",
+        "Cafe Acoustic"
+      ],
+      "search_keywords": [
+        "paris cafe jazz",
+        "indie solo travel guitar"
+      ],
+      "sfx_kit": [
+        "cup clink",
+        "rain drizzle",
+        "metro chime"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 24fps + pocket tripod",
+      "pro_setup": "Fujifilm X100V / Sony A7C + 28mm",
+      "shutter_rule": "1/50s at 24fps",
+      "lighting_rule": "Overcast European streets and warm bistro bulbs"
+    },
+    "packaging": {
+      "title_formula": "What a REAL Day in [City] Looks Like",
+      "thumbnail_formula": "Relaxed candid portrait in iconic real street setting",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Damon Dominique",
+      "also_like": [
+        "Emma Chamberlain",
+        "Nathaniel Drew"
+      ],
+      "role": "Solo Travel Comedy Essayist",
+      "youtube_url": "https://www.youtube.com/@DamonDominique",
+      "why_famous": "Brings sharp dry humor and film-school warmth to realistic solo travel and living abroad.",
+      "signature_moves": [
+        "Expectation vs reality wit",
+        "Vintage cafe sound beds",
+        "Honest solitary reflections",
+        "Subtle side-note captions"
+      ]
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "platform_tags": [
+      "YouTube"
+    ],
+    "reel_creators": [
+      {
+        "name": "Damon Dominique",
+        "handle": "@damondominique",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "h2EJ1hbLDG8",
+      "title": "What a rEAL day in Paris looks like",
+      "channel": "Damon Dominique",
+      "thumbnail_url": "https://i.ytimg.com/vi/h2EJ1hbLDG8/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Warm realistic solo travel humor with vintage calm pacing.",
+      "url": "https://www.youtube.com/watch?v=h2EJ1hbLDG8"
+    },
+    "color_palette": [
+      {
+        "name": "Bistro Dark",
+        "role": "shadows",
+        "hex": "#1B1816"
+      },
+      {
+        "name": "Stone Alley",
+        "role": "midtones",
+        "hex": "#8B8175"
+      },
+      {
+        "name": "Cream Linen",
+        "role": "highlights",
+        "hex": "#F4EFE6"
+      },
+      {
+        "name": "Wine Accent",
+        "role": "accent",
+        "hex": "#9F3A48"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Fuji Classic Chrome",
+      "temp_shift": "+180K",
+      "contrast": "+10",
+      "saturation": "-8",
+      "grain_pct": 11,
+      "reference_lut": "Warm European 35mm"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 500,
+      "text_color": "#F4EFE6",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 12,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 16:9 24fps. 7 words/line max. Trim silences over 340ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 3.5s and -15 LUFS.",
+      "resolve": "Import /fcpxml/V-38.fcpxml for beat markers. Apply Warm European 35mm (+180K, contrast +10).",
+      "agentic_cuts_cli": "loudnorm input.mp4 -o norm.mp4 --target -15"
+    }
+  },
+  {
+    "id": "V-39",
+    "slug": "whisper-aesthetic-reel",
+    "name": "Whisper Aesthetic From Scratch Reel",
+    "family": "short-form-vertical",
+    "tagline": "Ultra-calm whispered voiceover, luxury tactile cooking or craft ASMR, and deliberate slow vertical frames.",
+    "best_for": [
+      "ASMR cooking, craft, and home rituals",
+      "High-aesthetic luxury vertical Reels",
+      "Calm scroll-stopping contrast on loud feeds"
+    ],
+    "reference_feel": "Quiet high-fashion domestic cinema modeled after Nara Smith.",
+    "format": {
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 30,
+        "ideal": 75,
+        "max": 180
+      },
+      "platforms": [
+        "Reels",
+        "TikTok",
+        "Shorts"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "planned",
+    "pacing": "slow",
+    "cut_rules": {
+      "avg_shot_length_sec": 3.2,
+      "cuts_per_min": 19,
+      "max_static_shot_sec": 6,
+      "silence_trim_ms": 450,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 300,
+      "primary_transition": "soft clean cut on tactile action",
+      "rhythm_note": "Hypnotic slow pouring, slicing, and mixing synced to soft whispered narration."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 25,
+      "b_roll_pct": 75,
+      "screen_or_graphic_pct": 0,
+      "b_roll_hold_sec": [
+        1.6,
+        3.8
+      ],
+      "lens_feel": "35mm to 50mm macro shallow depth",
+      "camera_movement": "Locked tripod frames + slow overhead hands",
+      "framing_notes": "9:16 safe zone with clean minimalist kitchen/studio space."
+    },
+    "audio_rules": {
+      "target_lufs": -15,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -99,
+      "music_bed_db_solo": -99,
+      "sfx_density": "heavy",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Pure crisp tactile Foley (pour, chop, sizzle) under close whispered VO."
+    },
+    "visual_rules": {
+      "color_grade": "Warm creamy neutral highlights, soft blacks, subtle film grain",
+      "caption_enabled": true,
+      "caption_style": "Small clean minimalist white serif/sans caption inside safe zone",
+      "caption_placement": "Lower center above 26% UI",
+      "max_words_per_line": 5,
+      "chapter_cards": "None"
+    },
+    "beats": [
+      {
+        "id": "calm-hook",
+        "label": "Surreal Calm Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 12,
+        "goal": "Contrast an ordinary craving with calm from-scratch luxury.",
+        "camera": "Striking styled portrait + macro prep",
+        "cut_rule": "Whisper starts at 0.3s",
+        "audio_cue": "Close crisp Foley",
+        "ai_instruction": "Start right on first soft sentence."
+      },
+      {
+        "id": "tactile-prep",
+        "label": "Sensory Process",
+        "color_role": "broll",
+        "pct_start": 12,
+        "pct_end": 82,
+        "goal": "Chain mesmerising pours, kneads, and chops in clean light.",
+        "camera": "Macro hands 9:16 locked",
+        "cut_rule": "3.2s steady holds",
+        "audio_cue": "Pure ASMR kitchen sound",
+        "ai_instruction": "Boost crisp Foley transients gently."
+      },
+      {
+        "id": "quiet-reveal",
+        "label": "Finished Bite/Result",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Reveal final finished result in silence and calm bite.",
+        "camera": "Hero close-up slow pull",
+        "cut_rule": "Hold final reveal 4s",
+        "audio_cue": "Clean crunch/pour tail",
+        "ai_instruction": "End smoothly with no loud CTA."
+      }
+    ],
+    "ai_editability": {
+      "score": 8,
+      "tier": "high",
+      "automated_pct": 76,
+      "ai_handles": [
+        "Noise-cleaning crisp Foley",
+        "Placing safe-zone minimal captions"
+      ],
+      "human_handles": [
+        "Styling tactile hero frame"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "CapCut / Resolve",
+        "loudnorm"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.45s && loudnorm=I=-15:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 450ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 3.2s average shot length with soft clean cut on tactile action."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -15 LUFS, check music drops, and apply Creamy Editorial Daylight."
+      }
+    ],
+    "preshoot_checklist": [
+      "Record close whispered VO in quiet room",
+      "Mic kitchen/craft sounds closely for crisp Foley",
+      "Keep all framing clean inside 9:16 safe zone"
+    ],
+    "avoid": [
+      "Loud EDM or hype voice",
+      "Aggressive flashing captions",
+      "Cluttered messy backgrounds"
+    ],
+    "hooks": [
+      {
+        "visual": "Sifting flour in dramatic morning sidelight",
+        "spoken": "My kids asked for cereal, so I spent four hours making it from scratch."
+      },
+      {
+        "visual": "Slow honey drizzle in macro",
+        "spoken": "Today I wanted something warm, quiet, and homemade."
+      },
+      {
+        "visual": "Cracking egg on ceramic bowl",
+        "spoken": "I started from scratch before sunrise."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "0 BPM (ASMR)",
+      "genres": [
+        "Pure ASMR",
+        "Room Foley"
+      ],
+      "search_keywords": [
+        "no music asmr cooking"
+      ],
+      "sfx_kit": [
+        "liquid pour",
+        "knife chop",
+        "whisk bowl"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone 9:16 + tripod + close condenser mic",
+      "pro_setup": "Sony A7IV + 50mm f/1.4 + boom mic close",
+      "shutter_rule": "1/60s at 30fps",
+      "lighting_rule": "Soft diffused window sidelight"
+    },
+    "packaging": {
+      "title_formula": "making [Ordinary Item] completely from scratch",
+      "thumbnail_formula": "Clean high-fashion frame holding homemade ingredient",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Nara Smith",
+      "also_like": [
+        "Life of Riza",
+        "Haegreendal"
+      ],
+      "role": "ASMR Vertical Creator",
+      "youtube_url": "https://www.youtube.com/@NaraSmith",
+      "why_famous": "Broke loud TikTok feeds using whisper-soft narration and ultra-aesthetic from-scratch process Reels.",
+      "signature_moves": [
+        "Calm whispered VO hook",
+        "Crisp tactile ASMR Foley",
+        "Zero background music",
+        "Editorial minimal styling"
+      ]
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "platform_tags": [
+      "Reels",
+      "TikTok",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Nara Smith",
+        "handle": "@naraaziza",
+        "platform": "TikTok"
+      },
+      {
+        "name": "Life of Riza",
+        "handle": "@lifeofriza",
+        "platform": "Instagram"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "pDvdkdrXtEc",
+      "title": "the making of HOMEMADE",
+      "channel": "Nara Smith",
+      "thumbnail_url": "https://i.ytimg.com/vi/pDvdkdrXtEc/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Whisper-soft pacing and tactile visual calm for vertical feeds.",
+      "url": "https://www.youtube.com/watch?v=pDvdkdrXtEc"
+    },
+    "color_palette": [
+      {
+        "name": "Dark Wood",
+        "role": "shadows",
+        "hex": "#1F1A17"
+      },
+      {
+        "name": "Oat Cream",
+        "role": "midtones",
+        "hex": "#B5A695"
+      },
+      {
+        "name": "Silk White",
+        "role": "highlights",
+        "hex": "#FAF7F2"
+      },
+      {
+        "name": "Butter Gold",
+        "role": "accent",
+        "hex": "#D6B06C"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Soft Film Warm",
+      "temp_shift": "+200K",
+      "contrast": "+6",
+      "saturation": "-8",
+      "grain_pct": 7,
+      "reference_lut": "Creamy Editorial Daylight"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 400,
+      "text_color": "#FAF7F2",
+      "bg_color": "transparent",
+      "safe_zone_bottom_pct": 26,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. 5 words/line max. Trim silences over 450ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 3.2s and -15 LUFS.",
+      "resolve": "Import /fcpxml/V-39.fcpxml for beat markers. Apply Creamy Editorial Daylight (+200K, contrast +6).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -15"
+    }
+  },
+  {
+    "id": "V-40",
+    "slug": "car-food-review-microvlog",
+    "name": "Raw Parked Car Food Review",
+    "family": "short-form-vertical",
+    "tagline": "Single-angle parked car honesty, real-time first bite reaction, clear 1 to 10 rating, and zero fluff.",
+    "best_for": [
+      "Food and product reviews on TikTok/Reels",
+      "Solo vertical creators shooting fast",
+      "Trust-first local discovery"
+    ],
+    "reference_feel": "High-trust unpolished honesty modeled after Keith Lee.",
+    "format": {
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 30,
+        "ideal": 75,
+        "max": 180
+      },
+      "platforms": [
+        "TikTok",
+        "Reels",
+        "Shorts"
+      ],
+      "retention_curve": "Strong cold-open hook followed by rhythmic story escalations and a clean visual payoff."
+    },
+    "effort": "minimal",
+    "pacing": "slow",
+    "cut_rules": {
+      "avg_shot_length_sec": 4.5,
+      "cuts_per_min": 13,
+      "max_static_shot_sec": 9,
+      "silence_trim_ms": 400,
+      "filler_word_removal": "light",
+      "j_l_cut_offset_ms": 100,
+      "primary_transition": "simple straight jump cut",
+      "rhythm_note": "Hold genuine chewing and thinking pause before giving honest score."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 85,
+      "b_roll_pct": 15,
+      "screen_or_graphic_pct": 0,
+      "b_roll_hold_sec": [
+        2.3,
+        5.4
+      ],
+      "lens_feel": "iPhone front/rear 9:16 vertical",
+      "camera_movement": "Locked dashboard or hand-held close shot",
+      "framing_notes": "Face and food container both clearly visible in center safe zone."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -99,
+      "music_bed_db_solo": -99,
+      "sfx_density": "minimal",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Pure car acoustics and authentic crunch/wrapper sounds."
+    },
+    "visual_rules": {
+      "color_grade": "Natural unedited phone daylight",
+      "caption_enabled": true,
+      "caption_style": "Simple clean score + dish caption",
+      "caption_placement": "Lower center above 26% safe zone",
+      "max_words_per_line": 6,
+      "chapter_cards": "None"
+    },
+    "beats": [
+      {
+        "id": "spot-open",
+        "label": "Dish & Story Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 18,
+        "goal": "Show the spot, dish, and why you stopped here.",
+        "camera": "Box held right near lens",
+        "cut_rule": "Start talking on frame 1",
+        "audio_cue": "Real wrapper crinkle",
+        "ai_instruction": "Display dish name cleanly."
+      },
+      {
+        "id": "first-bite",
+        "label": "Real First Bite",
+        "color_role": "turn",
+        "pct_start": 18,
+        "pct_end": 65,
+        "goal": "Take an honest bite and react naturally without hype.",
+        "camera": "Steady car frame",
+        "cut_rule": "Keep real pause after bite",
+        "audio_cue": "Pure natural audio",
+        "ai_instruction": "Do not speed up or trim genuine reaction."
+      },
+      {
+        "id": "score-verdict",
+        "label": "Score & Verdict",
+        "color_role": "payoff",
+        "pct_start": 65,
+        "pct_end": 100,
+        "goal": "Give exact 1 to 10 rating and clear recommendation.",
+        "camera": "Direct steady eye contact",
+        "cut_rule": "Hold score cleanly 3s",
+        "audio_cue": "Natural car tone",
+        "ai_instruction": "Overlay crisp 1-10 score text."
+      }
+    ],
+    "ai_editability": {
+      "score": 9,
+      "tier": "high",
+      "automated_pct": 88,
+      "ai_handles": [
+        "Tightening empty dead air",
+        "Adding clean dish name and 1-10 score badge"
+      ],
+      "human_handles": [
+        "Giving genuine honest opinion"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "CapCut",
+        "loudnorm"
+      ],
+      "ffmpeg_hint": "auto-editor input.mp4 --margin 0.40s && loudnorm=I=-14:TP=-1:LRA=8"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Ingest and tag footage",
+        "owner": "AI",
+        "tool": "ffprobe / Vision",
+        "instruction": "Separate A-roll, motion B-roll, and detail inserts by scene energy."
+      },
+      {
+        "step": 2,
+        "title": "Cut dead air spine",
+        "owner": "AI",
+        "tool": "WhisperX / auto-editor",
+        "instruction": "Trim pauses over 400ms and arrange into hook, tension, and payoff."
+      },
+      {
+        "step": 3,
+        "title": "Layer B-roll rhythm",
+        "owner": "AI",
+        "tool": "FFmpeg / Resolve",
+        "instruction": "Aim near 4.5s average shot length with simple straight jump cut."
+      },
+      {
+        "step": 4,
+        "title": "Mix audio and polish",
+        "owner": "Human",
+        "tool": "Resolve / CapCut",
+        "instruction": "Normalize to -14 LUFS, check music drops, and apply No LUT (Raw Honesty)."
+      }
+    ],
+    "preshoot_checklist": [
+      "Park facing soft natural windshield light",
+      "Hold food clearly inside upper/center frame",
+      "Give an honest specific reason behind every score"
+    ],
+    "avoid": [
+      "Fake exaggerated yelling",
+      "Heavy music hiding voice honesty",
+      "Over-cutting genuine chewing reactions"
+    ],
+    "hooks": [
+      {
+        "visual": "Opening hot takeout container in car seat",
+        "spoken": "I got it. Let us try it and rate it 1 to 10."
+      },
+      {
+        "visual": "Close steam rising off street food tray",
+        "spoken": "People waited two hours for this spot. Here is the truth."
+      },
+      {
+        "visual": "Holding receipt and bag cleanly",
+        "spoken": "This tiny family shop only had one customer today."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "0 BPM (Raw)",
+      "genres": [
+        "Pure Car Room Tone"
+      ],
+      "search_keywords": [
+        "none"
+      ],
+      "sfx_kit": [
+        "wrapper crinkle",
+        "honest crunch"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "iPhone on dashboard mount or handheld + windshield light",
+      "pro_setup": "Same phone setup (authenticity beats cinema rigs)",
+      "shutter_rule": "Auto 30fps",
+      "lighting_rule": "Soft daylight through windshield"
+    },
+    "packaging": {
+      "title_formula": "Trying [Local Spot]: Honest 1 to 10 Review",
+      "thumbnail_formula": "Honest mid-bite hold with food clearly in foreground",
+      "first_5s_match": "Open on the exact moment promised in the thumbnail before explaining context."
+    },
+    "creators": {
+      "primary": "Keith Lee",
+      "also_like": [
+        "Sam Sulek",
+        "Mark Wiens"
+      ],
+      "role": "Honest Food Review Creator",
+      "youtube_url": "https://www.youtube.com/watch?v=MEU8fT1GLPA",
+      "why_famous": "Proved simple parked-car authenticity and fair 1 to 10 honesty can transform local businesses overnight.",
+      "signature_moves": [
+        "Windshield natural light",
+        "Calm direct 1-10 rating",
+        "Zero background music",
+        "Respectful genuine reactions"
+      ]
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "platform_tags": [
+      "TikTok",
+      "Reels",
+      "Shorts"
+    ],
+    "reel_creators": [
+      {
+        "name": "Keith Lee",
+        "handle": "@keith_lee125",
+        "platform": "TikTok"
+      }
+    ],
+    "reference_video": {
+      "youtube_id": "MEU8fT1GLPA",
+      "title": "Keith Lee Eats His Last Meal",
+      "channel": "Mythical Kitchen",
+      "thumbnail_url": "https://i.ytimg.com/vi/MEU8fT1GLPA/maxresdefault.jpg",
+      "highlight_start_sec": 0,
+      "study_note": "Parked-car authenticity and calm honest food review structure.",
+      "url": "https://www.youtube.com/watch?v=MEU8fT1GLPA"
+    },
+    "color_palette": [
+      {
+        "name": "Car Interior",
+        "role": "shadows",
+        "hex": "#171719"
+      },
+      {
+        "name": "Takeout Brown",
+        "role": "midtones",
+        "hex": "#9A744E"
+      },
+      {
+        "name": "Windshield Day",
+        "role": "highlights",
+        "hex": "#F5F4F0"
+      },
+      {
+        "name": "Score Green",
+        "role": "accent",
+        "hex": "#4ADE80"
+      }
+    ],
+    "lut_recipe": {
+      "camera_profile": "Native Phone Daylight",
+      "temp_shift": "0K",
+      "contrast": "+2",
+      "saturation": "0",
+      "grain_pct": 0,
+      "reference_lut": "No LUT (Raw Honesty)"
+    },
+    "caption_spec": {
+      "font_family": "Hanken Grotesk",
+      "weight": 700,
+      "text_color": "#FFFFFF",
+      "bg_color": "#000000",
+      "safe_zone_bottom_pct": 26,
+      "position": "lower-center",
+      "hook_only_sec": 0
+    },
+    "nle_workflow": {
+      "capcut": "Set 9:16 30fps. 6 words/line max. Trim silences over 400ms.",
+      "palmier": "Run scene-detect and beats, then timeline-export --format palmier. Target ASL 4.5s and -14 LUFS.",
+      "resolve": "Import /fcpxml/V-40.fcpxml for beat markers. Apply No LUT (Raw Honesty) (0K, contrast +2).",
+      "agentic_cuts_cli": "face-reframe input.mp4 --render vertical.mp4 && loudnorm input.mp4 -o norm.mp4 --target -14"
     }
   }
 ];

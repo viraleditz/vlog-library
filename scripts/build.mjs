@@ -11,9 +11,9 @@ const ROOT = path.resolve(__dirname, "..");
 export function validateCatalog() {
   const errors = [];
   if (FAMILIES.length !== 6) errors.push(`Expected 6 families, found ${FAMILIES.length}`);
-  if (STYLES.length !== 28) errors.push(`Expected 28 styles, found ${STYLES.length}`);
+  if (STYLES.length !== 40) errors.push(`Expected 40 styles, found ${STYLES.length}`);
   if (VLOG_ERAS.length !== 6) errors.push(`Expected 6 eras, found ${VLOG_ERAS.length}`);
-  if (CREATOR_DIRECTORY.length < 24) errors.push(`Expected >=24 creators, found ${CREATOR_DIRECTORY.length}`);
+  if (CREATOR_DIRECTORY.length < 48) errors.push(`Expected >=48 creators, found ${CREATOR_DIRECTORY.length}`);
 
   const familyIds = new Set(FAMILIES.map((item) => item.id));
   const eraIds = new Set(VLOG_ERAS.map((item) => item.id));
@@ -129,7 +129,7 @@ let indexHtml = await fs.readFile(indexPath, "utf8");
 const itemListJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "28 Vlog Editing Styles",
+  "name": `${STYLES.length} Vlog Editing Styles`,
   "numberOfItems": STYLES.length,
   "itemListElement": STYLES.map((styleItem, idx) => ({
     "@type": "ListItem",

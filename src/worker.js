@@ -197,7 +197,7 @@ function renderStyleHtmlPage(style) {
 const MCP_TOOLS = [
   {
     name: "list_vlog_styles",
-    description: "List and filter all 28 vlog styles by family, aspect ratio, platform (YouTube, Reels, TikTok), pacing, effort, AI level, creator, era, or keyword.",
+    description: "List and filter all 40 vlog styles by family, aspect ratio, platform (YouTube, Reels, TikTok), pacing, effort, AI level, creator, era, or keyword.",
     annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -222,7 +222,7 @@ const MCP_TOOLS = [
       type: "object",
       required: ["id"],
       properties: {
-        id: { type: "string", description: "Style ID (V-01 to V-28) or slug" }
+        id: { type: "string", description: "Style ID (V-01 to V-40) or slug" }
       }
     }
   },
@@ -316,7 +316,7 @@ const MCP_TOOLS = [
   },
   {
     name: "list_creators_and_history",
-    description: "Browse the 6 vlog eras (2005 to 2026) and 28 verified YouTube, Reels/TikTok, and filmmaker creators with video thumbnails and handles.",
+    description: "Browse the 6 vlog eras (2005 to 2026) and 48 verified YouTube, Reels/TikTok, and filmmaker creators with video thumbnails and handles.",
     annotations: READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -552,7 +552,7 @@ function handleJsonRpc(message) {
           title: "Vlog Studio MCP by Viral Editz",
           version: "2.0.0"
         },
-        instructions: "Public library of 28 vlog styles and 28 verified YouTube/Reels creators. Use list_vlog_styles, get_vlog_style, remix_vlog_style, parse_transcript_to_cutlist, export_nle_package, and audit_edit_against_style."
+        instructions: "Public library of 40 vlog styles and 48 verified YouTube/Reels creators. Use list_vlog_styles, get_vlog_style, remix_vlog_style, parse_transcript_to_cutlist, export_nle_package, and audit_edit_against_style."
       });
     case "ping":
       return respond({});

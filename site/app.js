@@ -24,7 +24,7 @@ import {
 
 const STORAGE_FAVS = "vlog_studio_favs_v2";
 const STORAGE_MY_CUTS = "vlog_studio_custom_cuts_v2";
-const FEATURED_IDS = ["V-01", "V-13", "V-20", "V-24", "V-14"];
+const FEATURED_IDS = ["V-01", "V-20", "V-29", "V-36", "V-39"];
 
 const state = {
   view: "wall",
@@ -331,7 +331,7 @@ function renderWall() {
     const featured = FEATURED_IDS.map((featId) => STYLES.find((item) => item.id === featId)).filter(Boolean);
     byId("lead-bento").innerHTML = featured.map((item, idx) => buildStyleCardHtml(item, idx === 0)).join("");
     bentoWrap.style.display = "block";
-    byId("catalog-grid-title").textContent = state.myCuts.length ? `All styles and ${state.myCuts.length} custom cuts` : "All 28 styles";
+    byId("catalog-grid-title").textContent = state.myCuts.length ? `All ${STYLES.length} styles and ${state.myCuts.length} custom cuts` : `All ${STYLES.length} styles`;
   } else {
     bentoWrap.style.display = "none";
     byId("catalog-grid-title").textContent = matched.length ? "Matching styles" : "No matches";
@@ -341,7 +341,7 @@ function renderWall() {
   if (!matched.length) {
     grid.innerHTML = `<div class="panel-box" style="grid-column:1/-1;text-align:center">
       <h3 style="margin-bottom:8px">No styles match those filters</h3>
-      <p style="color:var(--muted);margin-bottom:16px">Clear one filter or reset everything to see all 28 creator formats.</p>
+      <p style="color:var(--muted);margin-bottom:16px">Clear one filter or reset everything to see all ${STYLES.length} creator formats.</p>
       <button type="button" class="btn btn-primary" data-clear-chip="all">Reset filters</button>
     </div>`;
     return;
@@ -617,14 +617,14 @@ function renderCompareView() {
 
 function renderMcpView() {
   const toolNames = [
-    ["list_vlog_styles", "Filter 28 styles by family, platform, pacing, creator, or keyword"],
+    ["list_vlog_styles", `Filter ${STYLES.length} styles by family, platform, pacing, creator, or keyword`],
     ["get_vlog_style", "Fetch complete style spec, verified YouTube video, color hexes, and LUT"],
     ["recommend_vlog_style", "Rank top 5 styles from goal, duration, aspect, and gear"],
     ["get_edit_template", "Return copyable prompt tailored to CapCut, Palmier, Resolve, or FFmpeg"],
     ["generate_vlog_plan", "Scale beats and shoot checklist to any target runtime"],
     ["remix_vlog_style", "Blend two styles with custom weight (0 to 100%)"],
     ["compare_vlog_styles", "Side-by-side metrics for 2 to 5 styles"],
-    ["list_creators_and_history", "Browse 6 eras and 28 verified YouTube and Reels creators"],
+    ["list_creators_and_history", `Browse 6 eras and ${CREATOR_DIRECTORY.length} verified YouTube and Reels creators`],
     ["export_vlog_asset", "Export markdown, SKILL.md, FCPXML, .ass, EDL, or synced FFmpeg .sh"],
     ["parse_transcript_to_cutlist", "Parse SRT, VTT, or plain lines into beat-mapped cut intervals"],
     ["export_nle_package", "Generate ready-to-import NLE marker and caption packages"],

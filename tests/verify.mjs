@@ -34,9 +34,9 @@ const fakeEnv = {
 async function runTests() {
   // 1. Catalog integrity
   assert.equal(FAMILIES.length, 6);
-  assert.equal(STYLES.length, 28);
+  assert.equal(STYLES.length, 40);
   assert.equal(VLOG_ERAS.length, 6);
-  assert.ok(CREATOR_DIRECTORY.length >= 24, `Expected >=24 creators, got ${CREATOR_DIRECTORY.length}`);
+  assert.ok(CREATOR_DIRECTORY.length >= 48, `Expected >=48 creators, got ${CREATOR_DIRECTORY.length}`);
 
   for (const styleItem of STYLES) {
     assert.ok(styleItem.reference_video?.youtube_id, `${styleItem.id} missing youtube_id`);
@@ -212,7 +212,7 @@ async function runTests() {
   const readFcpxmlJson = await readFcpxmlRes.json();
   assert.ok(readFcpxmlJson.result.contents[0].text.includes("<fcpxml"));
 
-  console.log("ALL VERIFICATION CHECKS PASSED (28 styles, 28 creators, 12 MCP tools, 0 em-dashes, bash -n clean, NLE exports + SSR verified)");
+  console.log(`ALL VERIFICATION CHECKS PASSED (${STYLES.length} styles, ${CREATOR_DIRECTORY.length} creators, 12 MCP tools, 0 em-dashes, bash -n clean, NLE exports + SSR verified)`);
 }
 
 runTests().catch((err) => {
