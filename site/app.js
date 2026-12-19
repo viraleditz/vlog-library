@@ -85,8 +85,15 @@ function showToast(message, triggerBtn) {
   const toastEl = byId("toast");
   toastEl.textContent = message;
   toastEl.classList.add("show");
+  const modalStatus = byId("modal-status-msg");
+  if (modalStatus && byId("dossier-modal").open) {
+    modalStatus.textContent = message;
+  }
   clearTimeout(state.toastTimer);
-  state.toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  state.toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+    if (modalStatus) modalStatus.textContent = "";
+  }, 2200);
   if (triggerBtn && triggerBtn.classList) {
     triggerBtn.classList.remove("bloom");
     void triggerBtn.offsetWidth;
@@ -1134,6 +1141,27 @@ function initEventListeners() {
 
   // Remix listeners
   const remixForm = byId("remix-form");
+  const applyLiveBlendToSliders = () => {
+    const baseStyle = STYLES.find((item) => item.id === byId("remix-base").value) || STYLES[0];
+    const blendId = byId("remix-blend").value || undefined;
+    const weightPct = Number(byId("remix-weight").value);
+    const blended = remixStyle(baseStyle, { blend_with_id: blendId, blend_weight: weightPct });
+    byId("remix-asl").value = String(blended.cut_rules.avg_shot_length_sec);
+    byId("remix-silence").value = String(blended.cut_rules.silence_trim_ms);
+    byId("remix-lufs").value = String(blended.audio_rules.target_lufs);
+  };
+  byId("remix-base").addEventListener("change", () => {
+    applyLiveBlendToSliders();
+    renderRemixPreview();
+  });
+  byId("remix-blend").addEventListener("change", () => {
+    applyLiveBlendToSliders();
+    renderRemixPreview();
+  });
+  byId("remix-weight").addEventListener("input", () => {
+    applyLiveBlendToSliders();
+    renderRemixPreview();
+  });
   remixForm.addEventListener("input", renderRemixPreview);
   remixForm.addEventListener("change", renderRemixPreview);
 
@@ -1291,9 +1319,9 @@ function init() {
   populateSelects();
   initEventListeners();
 
-  // Collapse mobile filter drawer cleanly by default on phones
-  if (window.matchMedia("(max-width: 767px)").matches) {
-    byId("filter-disclosure").open = false;
+  // Open desktop filter drawer; keep collapsed on phones so hero sits above the fold
+  if (window.matchMedia("(min-width: 768px)").matches) {
+    byId("filter-disclosure").open = true;
   }
 
   // Hydrate shareable remix URL if present
