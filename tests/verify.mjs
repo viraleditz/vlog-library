@@ -41,7 +41,7 @@ async function main() {
   const errors = validateCatalog();
   assert.equal(errors.length, 0, `Catalog errors: ${errors.join(", ")}`);
 
-  for (const f of ["site/index.html", "site/style.css", "site/app.js", "site/styles.json", "site/lib/styles.js", "site/lib/history.js", "site/lib/formatters.js"]) {
+  for (const f of ["site/index.html", "site/style.css", "site/cinema.js", "site/app.js", "site/styles.json", "site/lib/styles.js", "site/lib/history.js", "site/lib/formatters.js"]) {
     await fs.access(path.join(ROOT, f));
     if (f.endsWith(".js")) execFileSync(process.execPath, ["--check", path.join(ROOT, f)]);
   }

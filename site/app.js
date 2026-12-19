@@ -2,7 +2,6 @@ import { FAMILIES, STYLES } from "/lib/styles.js";
 import { VLOG_ERAS, CREATOR_DIRECTORY } from "/lib/history.js";
 import {
   findStyle,
-  getFamilyName,
   getEraLabel,
   filterStyles,
   filterCreatorsAndHistory,
@@ -16,6 +15,7 @@ import {
   renderAgentSkillMarkdown,
   renderCmxEdl
 } from "/lib/formatters.js";
+import { createCinemaEngine } from "/cinema.js";
 
 const SITE_ORIGIN = window.location.origin;
 const FAV_KEY = "vlogstudio_favorites_v2";
@@ -35,7 +35,7 @@ function saveJson(key, val) {
   try {
     localStorage.setItem(key, JSON.stringify(val));
   } catch {
-    // ignore quota errors
+    // ignore storage errors
   }
 }
 
@@ -59,19 +59,12 @@ const state = {
   creatorFilter: { focus: "all", era: "all" },
   activeView: "library",
   compareIds: ["V-01", "V-20"],
-  wall: {
-    playing: true,
-    speed: 1,
-    elapsed: 0,
-    lastCutMap: new Map(),
-    visibleIds: new Set(),
-    timerId: null
-  },
+  wallPlaying: true,
+  wallSpeed: 1,
   modalStyleId: null,
   modalBeatIdx: 0,
   modalTab: "breakdown",
-  modalToolTarget: "generic",
-  sim: { running: false, speed: 1, elapsedSec: 0, cutCount: 1, shotType: "A-ROLL", timerId: null, flash: false }
+  modalToolTarget: "generic"
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -94,6 +87,8 @@ function resolveAnyStyle(id) {
   const q = String(id).trim().toLowerCase();
   return state.myStyles.find((s) => s.id.toLowerCase() === q) || findStyle(id);
 }
+
+const cinema = createCinemaEngine((id) => resolveAnyStyle(id));
 
 function toast(msg) {
   const el = $("#toast");
@@ -127,80 +122,20 @@ function downloadText(filename, text, mime = "text/plain") {
   URL.revokeObjectURL(a.href);
 }
 
-function renderTimelineStrip(beats, interactive = false, selectedIdx = 0) {
+function creatorHandNote(s) {
+  const hasMusic = s.audio_rules.music_bed_db_under_voice > -90;
+  const musicStr = hasMusic ? `${s.audio_rules.music_bed_db_under_voice}dB bed` : "no music · room only";
+  const firstMove = s.creators?.signature_moves?.[0] || s.cut_rules.primary_transition;
+  return `${firstMove.toLowerCase()} · ${musicStr}`;
+}
+
+function renderTimelineStrip(beats, selectedIdx = 0) {
   return beats
     .map((b, i) => {
       const w = b.pct_end - b.pct_start;
-      const cls = `timeline-seg beat-${b.color_role}${interactive && i === selectedIdx ? " is-selected" : ""}`;
-      if (interactive) {
-        return `<button class="${cls}" style="width:${w}%" data-beat-idx="${i}" title="${esc(b.label)} (${b.pct_start}%–${b.pct_end}%)" type="button">${w >= 14 ? esc(b.label.split(" ")[0]) : ""}</button>`;
-      }
-      return `<span class="${cls}" style="width:${w}%" title="${esc(b.label)} (${b.pct_start}%–${b.pct_end}%)"></span>`;
+      return `<button class="timeline-seg beat-${b.color_role}${i === selectedIdx ? " is-selected" : ""}" style="width:${w}%" data-beat-idx="${i}" title="${esc(b.label)}" type="button">${w >= 14 ? esc(b.label.split(" ")[0]) : ""}</button>`;
     })
     .join("");
-}
-
-function buildMonitorHtml(s, prefix = "wall") {
-  const scene = s.visual_scene || {
-    badge_label: s.id,
-    palette: ["#121826", "#22304B", "#22D3EE"],
-    archetype: "desk-screen",
-    motion_fx: "handheld-drift",
-    demo_caption: s.name,
-    demo_hud: `${s.cut_rules.avg_shot_length_sec}s ASL`,
-    shots: ["A-ROLL · MAIN", "B-ROLL · INSERT", "PAYOFF · CLOSE"]
-  };
-  const isVert = s.format.aspect === "9:16";
-  const [c1, c2, accent] = scene.palette || ["#121826", "#22304B", "#22D3EE"];
-  const isSplit = scene.archetype === "split-5050";
-
-  let capClass = "mon-cap";
-  if (scene.archetype === "drey-quote-box" || (s.visual_rules.caption_style || "").includes("black box")) {
-    capClass = "mon-cap-box";
-  } else if (scene.archetype === "ryan-word-pop" || s.visual_rules.max_words_per_line === 1) {
-    capClass = "mon-cap mon-cap-wordpop";
-  } else if (scene.archetype === "van-cardboard") {
-    capClass = "mon-cap mon-cap-cardboard";
-  } else if (scene.archetype === "emma-zoom-roast") {
-    capClass = "mon-cap mon-cap-roast";
-  }
-
-  const eqColor = s.audio_rules.music_bed_db_under_voice <= -90 ? "#94A3B8" : accent;
-  const centerContent = isSplit
-    ? `<div class="mon-center-split">
-         <div class="mon-split-cell" style="border-color:${accent}">CODE / UI</div>
-         <div class="mon-split-cell">IRL TEST</div>
-       </div>`
-    : `<div class="mon-center-subject" data-role="shot">${esc(scene.shots?.[0] || "A-ROLL")}</div>`;
-
-  return `
-  <div class="mon ${isVert ? "mon-9-16" : "mon-16-9"} fx-${esc(scene.motion_fx)}"
-       data-mon-id="${esc(s.id)}"
-       data-prefix="${prefix}"
-       style="background: linear-gradient(145deg, ${c1}, ${c2});">
-    <div class="mon-bg mon-bg-grid"></div>
-    <div class="mon-streak" style="background: linear-gradient(90deg, transparent, ${accent}, transparent);"></div>
-    <div class="mon-beam"></div>
-
-    <div class="mon-top">
-      <span class="live-rec"><i></i>${esc(scene.badge_label)}</span>
-      <span class="mon-tc" data-role="tc">00:00.0</span>
-    </div>
-
-    <div class="mon-center">${centerContent}</div>
-
-    <div class="${capClass}" data-role="cap">${esc(scene.demo_caption || "")}</div>
-
-    <div class="mon-bottom">
-      <span class="mon-eq">
-        <i style="height:5px;background:${eqColor}"></i>
-        <i style="height:9px;background:${eqColor}"></i>
-        <i style="height:4px;background:${eqColor}"></i>
-        <i style="height:8px;background:${eqColor}"></i>
-      </span>
-      <span class="mon-hud" data-role="hud">CUT #01 · ${s.cut_rules.avg_shot_length_sec}s</span>
-    </div>
-  </div>`;
 }
 
 function getFilteredLibraryList() {
@@ -220,134 +155,35 @@ function getFilteredLibraryList() {
   return combined;
 }
 
-function observeMonitors() {
-  if (observeMonitors._io) observeMonitors._io.disconnect();
-  state.wall.visibleIds.clear();
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        const id = e.target.dataset.monId;
-        if (!id) continue;
-        if (e.isIntersecting) state.wall.visibleIds.add(id);
-        else state.wall.visibleIds.delete(id);
-      }
-    },
-    { threshold: 0.05 }
-  );
-  $$("[data-prefix='wall']").forEach((el) => io.observe(el));
-  observeMonitors._io = io;
-}
-
-function tickLiveMonitors() {
-  if (!state.wall.playing) return;
-  state.wall.elapsed += 0.14 * state.wall.speed;
-
-  // Update visible wall cards
-  if (state.activeView === "library") {
-    for (const id of state.wall.visibleIds) {
-      const s = resolveAnyStyle(id);
-      const mon = document.querySelector(`.mon[data-prefix="wall"][data-mon-id="${id}"]`);
-      if (!s || !mon) continue;
-      updateSingleMonitor(mon, s, state.wall.elapsed);
-    }
-  }
-
-  // Update Remix live preview monitor if open
-  if (state.activeView === "remix" && renderRemixStudio._current) {
-    const mon = $("#remix-live-monitor .mon");
-    if (mon) updateSingleMonitor(mon, renderRemixStudio._current.style, state.wall.elapsed);
-  }
-}
-
-function updateSingleMonitor(mon, s, elapsed) {
-  const maxDur = Math.max(12, s.format.runtime_sec.ideal);
-  const localT = elapsed % maxDur;
-  const asl = Math.max(1.0, s.cut_rules.avg_shot_length_sec);
-  const cutNum = Math.floor(localT / asl) + 1;
-  const key = `${mon.dataset.prefix}:${s.id}`;
-  const prevCut = state.wall.lastCutMap.get(key) || 0;
-
-  const tcEl = mon.querySelector('[data-role="tc"]');
-  if (tcEl) {
-    tcEl.textContent = `${String(Math.floor(localT / 60)).padStart(2, "0")}:${(localT % 60).toFixed(1).padStart(4, "0")}`;
-  }
-
-  // Animate audio EQ bars
-  const bars = mon.querySelectorAll(".mon-eq i");
-  const hasMusic = s.audio_rules.music_bed_db_under_voice > -90;
-  bars.forEach((bar, i) => {
-    const wave = Math.abs(Math.sin(elapsed * (hasMusic ? 5.2 : 2.8) + i * 1.4 + s.id.length));
-    bar.style.height = `${Math.round((hasMusic ? 3 : 2) + wave * (hasMusic ? 9 : 6))}px`;
-  });
-
-  if (cutNum !== prevCut) {
-    state.wall.lastCutMap.set(key, cutNum);
-    const hudEl = mon.querySelector('[data-role="hud"]');
-    if (hudEl) hudEl.textContent = `CUT #${String(cutNum).padStart(2, "0")} · ${s.cut_rules.avg_shot_length_sec}s`;
-
-    const shots = s.visual_scene?.shots || ["A-ROLL · MAIN", "B-ROLL · INSERT", "GFX · CALLOUT"];
-    const shotEl = mon.querySelector('[data-role="shot"]');
-    if (shotEl) shotEl.textContent = shots[(cutNum - 1) % shots.length];
-
-    if (s.visual_scene?.archetype === "ryan-word-pop" || s.visual_rules?.max_words_per_line === 1) {
-      const words = ["HOW", "MUCH", "DID", "THAT", "COST?", "HONEST."];
-      const capEl = mon.querySelector('[data-role="cap"]');
-      if (capEl) capEl.textContent = words[(cutNum - 1) % words.length];
-    } else if (s.visual_scene?.archetype === "emma-zoom-roast") {
-      const lines = ["*me pretending it's fine*", "(literally 4 hours late)", "why did I do this"];
-      const capEl = mon.querySelector('[data-role="cap"]');
-      if (capEl) capEl.textContent = lines[(cutNum - 1) % lines.length];
-    }
-
-    mon.classList.add("is-cut-hit");
-    setTimeout(() => mon.classList.remove("is-cut-hit"), 190);
-  }
-}
-
-function startWallLoop() {
-  if (state.wall.timerId) return;
-  state.wall.timerId = setInterval(tickLiveMonitors, 140);
-}
-
-function renderCardHtml(s, isCustom = false) {
-  const aiCls = s.ai_editability.tier === "high" ? "badge-ai-high" : "badge-ai-assisted";
-  const isCmp = state.compareIds.includes(s.id);
+function renderCardHtml(s, idx = 0, isCustom = false) {
+  const isVert = s.format.aspect === "9:16";
   const isFav = state.favorites.has(s.id);
-  const creatorLabel = s.creators?.primary || (isCustom ? "My Custom Style" : "Original");
+  const creatorLabel = s.creators?.primary || (isCustom ? "My Cut" : "Original");
+  const tiltCls = idx % 2 === 1 ? " tilt-alt" : "";
 
   return `
-  <article class="style-card ${isCustom ? "is-custom-card" : ""}" data-id="${esc(s.id)}">
-    <div class="live-bay act-inspect" data-id="${esc(s.id)}" title="Click to inspect full breakdown &amp; simulator">
-      ${buildMonitorHtml(s, "wall")}
+  <article class="style-card${isCustom ? " is-custom-card" : ""}" data-id="${esc(s.id)}">
+    <div class="cinema-bay act-inspect" data-id="${esc(s.id)}" title="Open screening room">
+      <span class="creator-tape${tiltCls}">${esc(creatorLabel)}</span>
+      <canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" data-cinema-id="${esc(s.id)}"></canvas>
+      <span class="reel-stamp">${esc(s.id)} · ${s.format.aspect} · ${s.format.fps}fps</span>
     </div>
-    <div class="card-body">
-      <div class="card-top">
-        <div class="badge-row">
-          <span class="badge badge-id">${esc(s.id)}</span>
-          <span class="badge badge-creator">${esc(creatorLabel)}</span>
-          <span class="badge ${aiCls}">AI ${s.ai_editability.score}/10</span>
-        </div>
-        <button class="fav-btn ${isFav ? "is-fav" : ""}" data-fav-id="${esc(s.id)}" type="button" aria-label="Save ${esc(s.id)}">${isFav ? "★" : "☆"}</button>
-      </div>
-
-      <div>
+    <div class="card-meta">
+      <div class="card-title-row">
         <h3>${esc(s.name)}</h3>
-        <p class="card-tagline">${esc(s.tagline)}</p>
+        <span class="card-spec-mini">${s.cut_rules.avg_shot_length_sec}s · ${formatDuration(s.format.runtime_sec.ideal)}</span>
       </div>
-
-      <div class="timeline-bar">${renderTimelineStrip(s.beats, false)}</div>
-
-      <div class="telemetry-row">
-        <div class="tele-cell"><span>Runtime</span><strong>${formatDuration(s.format.runtime_sec.ideal)}</strong></div>
-        <div class="tele-cell"><span>Cut Speed</span><strong>${s.cut_rules.avg_shot_length_sec}s ASL</strong></div>
-        <div class="tele-cell"><span>A / B / Gfx</span><strong>${s.shot_recipe.a_roll_pct}/${s.shot_recipe.b_roll_pct}/${s.shot_recipe.screen_or_graphic_pct}%</strong></div>
-      </div>
-
+      <div class="card-hand-note">${esc(creatorHandNote(s))}</div>
       <div class="card-actions">
-        <button class="btn btn-cyan btn-sm act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy As-Is</button>
-        <button class="btn btn-ghost btn-sm act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
-        <button class="btn btn-ghost btn-sm act-inspect" data-id="${esc(s.id)}" type="button">Inspect</button>
-        ${isCustom ? `<button class="btn btn-ghost btn-sm act-del-custom" data-id="${esc(s.id)}" type="button" title="Delete custom style">Del</button>` : `<label class="compare-check"><input type="checkbox" class="act-cmp" data-id="${esc(s.id)}" ${isCmp ? "checked" : ""}><span>Cmp</span></label>`}
+        <button class="card-act card-act-primary act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy</button>
+        <button class="card-act act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
+        <button class="card-act act-inspect" data-id="${esc(s.id)}" type="button">Inspect</button>
+        <div class="card-actions-right">
+          <button class="fav-star${isFav ? " is-fav" : ""}" data-fav-id="${esc(s.id)}" type="button" aria-label="Save ${esc(s.id)}">${isFav ? "★" : "☆"}</button>
+          ${isCustom
+            ? `<button class="card-act act-del-custom" data-id="${esc(s.id)}" type="button">Del</button>`
+            : `<label class="compare-chk"><input type="checkbox" class="act-cmp" data-id="${esc(s.id)}" ${state.compareIds.includes(s.id) ? "checked" : ""}><span>Cmp</span></label>`}
+        </div>
       </div>
     </div>
   </article>`;
@@ -355,7 +191,7 @@ function renderCardHtml(s, isCustom = false) {
 
 function renderGrid() {
   const list = getFilteredLibraryList();
-  $("#results-label").textContent = `Showing ${list.length} of ${state.styles.length + state.myStyles.length} styles · ${state.wall.playing ? "Playing Live" : "Paused"}`;
+  $("#results-label").textContent = `${list.length} of ${state.styles.length + state.myStyles.length} reels · ${state.wallPlaying ? "screening live" : "paused"}`;
   $("#fav-count").textContent = String(state.favorites.size);
   $("#my-count-pill").textContent = String(state.myStyles.length);
   $("#my-styles-nav-count").textContent = String(state.myStyles.length);
@@ -363,15 +199,15 @@ function renderGrid() {
 
   const grid = $("#styles-grid");
   if (!list.length) {
-    grid.innerHTML = `<div class="card"><h3>No styles matched.</h3><p class="muted">Clear filters or create one in <strong>Make It Mine</strong>.</p></div>`;
+    grid.innerHTML = `<div class="panel"><h3>Nothing on the wall.</h3><p class="muted-sm">Clear filters or cut a custom reel in <strong>Make It Mine</strong>.</p></div>`;
     return;
   }
-  grid.innerHTML = list.map((s) => renderCardHtml(s, String(s.id).startsWith("MY-"))).join("");
-  observeMonitors();
+  grid.innerHTML = list.map((s, idx) => renderCardHtml(s, idx, String(s.id).startsWith("MY-"))).join("");
+  cinema.observeAll($("#styles-grid"));
 }
 
 function renderCreatorsAndHistory() {
-  const { eras, creators } = filterCreatorsAndHistory({
+  const { creators } = filterCreatorsAndHistory({
     focus: state.creatorFilter.focus,
     era: state.creatorFilter.era
   });
@@ -379,13 +215,12 @@ function renderCreatorsAndHistory() {
   $("#history-timeline").innerHTML = state.eras
     .map(
       (e) => `
-    <article class="era-card ${state.creatorFilter.era === e.id ? "is-active" : ""}" data-era-pick="${e.id}">
+    <article class="era-card${state.creatorFilter.era === e.id ? " is-active" : ""}" data-era-pick="${e.id}">
       <span class="era-years">${esc(e.years)}</span>
       <h3>${esc(e.title)}</h3>
       <p>${esc(e.vibe)}</p>
       <div class="era-meta"><strong>Tech:</strong> ${esc(e.camera_tech)}</div>
       <div class="era-meta"><strong>Pioneers:</strong> ${esc(e.pioneers.join(", "))}</div>
-      <div class="badge-row">${e.mapped_style_ids.map((id) => `<span class="badge badge-id">${id}</span>`).join("")}</div>
     </article>`
     )
     .join("");
@@ -395,11 +230,8 @@ function renderCreatorsAndHistory() {
     .map(
       (c) => `
     <article class="creator-card">
-      <div class="card-top">
-        <div class="badge-row">
-          <span class="badge badge-id">${esc(c.style_id)}</span>
-          <span class="badge badge-creator">${esc(c.category)}</span>
-        </div>
+      <div class="card-title-row">
+        <span class="tape-chip">${esc(c.style_id)} · ${esc(c.category)}</span>
         <a href="${esc(c.youtube_url)}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:11px">YouTube ↗</a>
       </div>
       <h3>${esc(c.name)}</h3>
@@ -407,13 +239,13 @@ function renderCreatorsAndHistory() {
       <div class="creator-dna-box">
         <div><strong>Hook:</strong> ${esc(c.signature_hook)}</div>
         <div><strong>Camera:</strong> ${esc(c.camera_dna)}</div>
-        <div><strong>Editing:</strong> ${esc(c.editing_dna)}</div>
+        <div><strong>Cut:</strong> ${esc(c.editing_dna)}</div>
         <div><strong>Audio:</strong> ${esc(c.audio_dna)}</div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-cyan btn-sm act-copy-tpl" data-id="${esc(c.style_id)}" type="button">Copy Their Style</button>
-        <button class="btn btn-ghost btn-sm act-make-mine" data-id="${esc(c.style_id)}" type="button">Make It Mine</button>
-        <button class="btn btn-ghost btn-sm act-inspect" data-id="${esc(c.style_id)}" type="button">Inspect</button>
+        <button class="btn-paper act-copy-tpl" data-id="${esc(c.style_id)}" type="button">Copy Style</button>
+        <button class="btn-quiet act-make-mine" data-id="${esc(c.style_id)}" type="button">Make It Mine</button>
+        <button class="btn-quiet act-inspect" data-id="${esc(c.style_id)}" type="button">Inspect</button>
       </div>
     </article>`
     )
@@ -440,18 +272,12 @@ function loadRemixDefaults(baseId) {
 
 function renderRemixStudio() {
   const base = resolveAnyStyle($("#remix-base").value) || state.styles[0];
-  const blendId = $("#remix-blend").value || undefined;
-  const aspectVal = $("#remix-aspect").value;
   const asl = Number($("#remix-asl").value);
   const sil = Number($("#remix-sil").value);
   const aroll = Number($("#remix-aroll").value);
   const broll = Number($("#remix-broll").value);
   const gfx = Number($("#remix-gfx").value);
-  const musicMode = $("#remix-music").value;
   const lufs = Number($("#remix-lufs").value);
-  const captionMode = $("#remix-caption").value;
-  const customName = $("#remix-name").value.trim();
-  const brandNotes = $("#remix-notes").value.trim();
 
   $("#remix-asl-val").textContent = `${asl.toFixed(1)}s`;
   $("#remix-sil-val").textContent = `${sil}ms`;
@@ -461,25 +287,28 @@ function renderRemixStudio() {
   $("#remix-lufs-val").textContent = `${lufs.toFixed(1)}`;
 
   const res = remixStyle(base, {
-    blend_with_id: blendId,
-    custom_name: customName || undefined,
-    aspect: aspectVal === "keep" ? undefined : aspectVal,
+    blend_with_id: $("#remix-blend").value || undefined,
+    custom_name: $("#remix-name").value.trim() || undefined,
+    aspect: $("#remix-aspect").value === "keep" ? undefined : $("#remix-aspect").value,
     avg_shot_length_sec: asl,
     silence_trim_ms: sil,
     a_roll_pct: aroll,
     b_roll_pct: broll,
     screen_or_graphic_pct: gfx,
-    music_mode: musicMode === "keep" ? undefined : musicMode,
+    music_mode: $("#remix-music").value === "keep" ? undefined : $("#remix-music").value,
     target_lufs: lufs,
-    caption_mode: captionMode === "keep" ? undefined : captionMode,
-    brand_notes: brandNotes || undefined
+    caption_mode: $("#remix-caption").value === "keep" ? undefined : $("#remix-caption").value,
+    brand_notes: $("#remix-notes").value.trim() || undefined
   });
 
   renderRemixStudio._current = res;
   $("#remix-live-title").textContent = res.style.name;
   $("#remix-live-sub").textContent = `${res.style.format.aspect} · ${res.style.cut_rules.avg_shot_length_sec}s ASL · ${res.style.shot_recipe.a_roll_pct}/${res.style.shot_recipe.b_roll_pct}/${res.style.shot_recipe.screen_or_graphic_pct}% · ${res.style.audio_rules.target_lufs} LUFS`;
   $("#remix-live-badge").textContent = res.style.remixed_from.join(" + ");
-  $("#remix-live-monitor").innerHTML = buildMonitorHtml(res.style, "remix");
+
+  const isVert = res.style.format.aspect === "9:16";
+  $("#remix-live-monitor").innerHTML = `<canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" id="remix-cinema-canvas"></canvas>`;
+  cinema.bindStyle($("#remix-cinema-canvas"), res.style);
   $("#remix-prompt-out").textContent = res.ai_edit_prompt;
 
   renderMyStylesShelf();
@@ -491,10 +320,11 @@ function renderMyStylesShelf() {
   $("#my-count-pill").textContent = String(state.myStyles.length);
   const shelf = $("#my-styles-shelf");
   if (!state.myStyles.length) {
-    shelf.innerHTML = `<div class="card"><p class="muted">No saved custom styles yet. Tweak any style above and hit <strong>★ Save to My Styles</strong>.</p></div>`;
+    shelf.innerHTML = `<div class="panel"><p class="muted-sm">No saved cuts yet — adjust sliders above and hit <strong>★ Save to My Cuts</strong>.</p></div>`;
     return;
   }
-  shelf.innerHTML = state.myStyles.map((s) => renderCardHtml(s, true)).join("");
+  shelf.innerHTML = state.myStyles.map((s, idx) => renderCardHtml(s, idx, true)).join("");
+  cinema.observeAll(shelf);
 }
 
 function renderFinder() {
@@ -509,91 +339,24 @@ function renderFinder() {
     .map(
       (r, idx) => `
     <div class="rec-card">
-      <div class="rec-top">
-        <span class="badge badge-id">#${idx + 1} · ${r.style.id}</span>
-        <span class="badge badge-creator">${esc(r.style.creators?.primary || "")}</span>
+      <div class="card-title-row">
+        <span class="tape-chip">#${idx + 1} · ${r.style.id}</span>
+        <span class="card-spec-mini">${esc(r.style.creators?.primary || "")}</span>
       </div>
-      <strong>${esc(r.style.name)}</strong>
-      <p class="muted" style="font-size:12px">${esc(r.reasons.join(" · "))}</p>
+      <h3>${esc(r.style.name)}</h3>
+      <p class="muted-sm">${esc(r.reasons.join(" · "))}</p>
       <div class="btn-row">
-        <button class="btn btn-cyan btn-sm act-copy-tpl" data-id="${r.style.id}" type="button">Copy As-Is</button>
-        <button class="btn btn-ghost btn-sm act-make-mine" data-id="${r.style.id}" type="button">Make It Mine</button>
-        <button class="btn btn-ghost btn-sm act-inspect" data-id="${r.style.id}" type="button">Inspect</button>
+        <button class="btn-paper act-copy-tpl" data-id="${r.style.id}" type="button">Copy</button>
+        <button class="btn-quiet act-make-mine" data-id="${r.style.id}" type="button">Make It Mine</button>
+        <button class="btn-quiet act-inspect" data-id="${r.style.id}" type="button">Inspect</button>
       </div>
     </div>`
     )
     .join("");
 }
 
-function stopSimulator() {
-  if (state.sim.timerId) { clearInterval(state.sim.timerId); state.sim.timerId = null; }
-  state.sim.running = false;
-  state.sim.flash = false;
-  const btn = $("#sim-toggle-btn");
-  if (btn) btn.textContent = "▶ Play Cut Rhythm";
-}
-
-function renderSimulatorFrame(style) {
-  const isVert = style.format.aspect === "9:16";
-  const pct = Math.min(99.9, (state.sim.elapsedSec / Math.max(1, style.format.runtime_sec.ideal)) * 100);
-  const activeBeat = style.beats.find((b) => pct >= b.pct_start && pct < b.pct_end) || style.beats[0];
-  const hasMusic = style.audio_rules.music_bed_db_under_voice > -90;
-  const voiceBar = state.sim.shotType === "A-ROLL" ? 84 : 42;
-  const musicBar = !hasMusic ? 0 : state.sim.shotType === "A-ROLL" ? 32 : 76;
-  const simTc = `${String(Math.floor(state.sim.elapsedSec / 60)).padStart(2, "0")}:${(state.sim.elapsedSec % 60).toFixed(1).padStart(4, "0")}`;
-
-  const [c1, c2] = style.visual_scene?.palette || ["#171D2E", "#0B0E17"];
-
-  $("#dossier-frame-preview").innerHTML = `
-    <div class="wireframe ${isVert ? "is-9-16" : "is-16-9"} ${state.sim.flash ? "is-cut-flash" : ""}" style="background:linear-gradient(155deg,${c1},${c2})">
-      <div class="mon-top">
-        <span class="live-rec"><i></i>CUT #${String(state.sim.cutCount).padStart(2, "0")}</span>
-        <span class="mon-tc">${simTc} · ${esc(style.format.aspect)}</span>
-      </div>
-      <div class="mon-center">
-        <div class="mon-center-subject">${esc(state.sim.shotType)}</div>
-      </div>
-      <div class="mon-cap">${esc(style.visual_scene?.demo_caption || style.visual_rules.caption_style)}</div>
-    </div>
-    <div class="sim-meters">
-      <div class="sim-meter-box"><div>VOICE ${style.audio_rules.target_lufs} LUFS</div><div class="sim-bar-track"><div class="sim-bar-fill" style="width:${voiceBar}%"></div></div></div>
-      <div class="sim-meter-box"><div>${hasMusic ? `MUSIC ${state.sim.shotType === "A-ROLL" ? style.audio_rules.music_bed_db_under_voice : style.audio_rules.music_bed_db_solo} dB` : "NO MUSIC (ROOM)"}</div><div class="sim-bar-track"><div class="sim-bar-fill" style="width:${musicBar}%;background:var(--violet)"></div></div></div>
-    </div>
-    <div class="mono-meta" style="text-align:center">Beat: ${esc(activeBeat.label)} · ${style.cut_rules.avg_shot_length_sec}s avg cut</div>
-  `;
-}
-
-function toggleSimulator() {
-  const s = resolveAnyStyle(state.modalStyleId);
-  if (!s) return;
-  if (state.sim.running) { stopSimulator(); return; }
-  state.sim.running = true;
-  $("#sim-toggle-btn").textContent = "❚❚ Pause";
-  let lastCutIdx = Math.floor(state.sim.elapsedSec / s.cut_rules.avg_shot_length_sec);
-
-  state.sim.timerId = setInterval(() => {
-    const active = resolveAnyStyle(state.modalStyleId);
-    if (!active) { stopSimulator(); return; }
-    state.sim.elapsedSec += 0.1 * state.sim.speed;
-    if (state.sim.elapsedSec >= active.format.runtime_sec.ideal) { state.sim.elapsedSec = 0; lastCutIdx = -1; }
-    const newCutIdx = Math.floor(state.sim.elapsedSec / active.cut_rules.avg_shot_length_sec);
-    if (newCutIdx !== lastCutIdx) {
-      lastCutIdx = newCutIdx;
-      state.sim.cutCount = newCutIdx + 1;
-      const slot = ((state.sim.cutCount - 1) * 37) % 100;
-      state.sim.shotType = slot < active.shot_recipe.a_roll_pct ? "A-ROLL" : slot < active.shot_recipe.a_roll_pct + active.shot_recipe.b_roll_pct ? "B-ROLL" : "SCREEN / GFX";
-      state.sim.flash = true;
-      setTimeout(() => { state.sim.flash = false; }, 140);
-      const pct = (state.sim.elapsedSec / Math.max(1, active.format.runtime_sec.ideal)) * 100;
-      const bIdx = active.beats.findIndex((b) => pct >= b.pct_start && pct < b.pct_end);
-      if (bIdx >= 0 && bIdx !== state.modalBeatIdx) { state.modalBeatIdx = bIdx; updateBeatStageOnly(active); }
-    }
-    renderSimulatorFrame(active);
-  }, 100);
-}
-
 function updateBeatStageOnly(s) {
-  $("#dossier-timeline-bar").innerHTML = renderTimelineStrip(s.beats, true, state.modalBeatIdx);
+  $("#dossier-timeline-bar").innerHTML = renderTimelineStrip(s.beats, state.modalBeatIdx);
   const beat = s.beats[state.modalBeatIdx] || s.beats[0];
   $("#dossier-beat-detail").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -612,12 +375,12 @@ function updateBeatStageOnly(s) {
 function renderDossierModal() {
   const s = resolveAnyStyle(state.modalStyleId);
   if (!s) return;
-  const aiCls = s.ai_editability.tier === "high" ? "badge-ai-high" : "badge-ai-assisted";
+
   $("#dossier-badges").innerHTML = `
-    <span class="badge badge-id">${esc(s.id)}</span>
-    <span class="badge badge-creator">${esc(s.creators?.primary || "Custom")}</span>
+    <span class="tape-chip">${esc(s.creators?.primary || "Custom")}</span>
+    <span class="badge">${esc(s.id)} · ${s.format.aspect} · ${s.format.fps}fps</span>
     <span class="badge">${esc(getEraLabel(s.era))}</span>
-    <span class="badge ${aiCls}">AI ${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</span>
+    <span class="badge">AI ${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</span>
   `;
   $("#dossier-title").textContent = s.name;
   $("#dossier-tagline").textContent = s.tagline;
@@ -625,7 +388,10 @@ function renderDossierModal() {
   $("#modal-watch-yt").hidden = !s.creators?.youtube_url;
 
   updateBeatStageOnly(s);
-  renderSimulatorFrame(s);
+
+  const isVert = s.format.aspect === "9:16";
+  $("#dossier-frame-preview").innerHTML = `<canvas class="cinema-canvas ${isVert ? "is-9-16" : "is-16-9"}" id="modal-cinema-canvas"></canvas>`;
+  cinema.bindStyle($("#modal-cinema-canvas"), s);
 
   $$(".dtab").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.dtab === state.modalTab));
   const body = $("#dossier-tab-body");
@@ -639,7 +405,7 @@ function renderDossierModal() {
           <ul>${(s.creators?.signature_moves || []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
         </div>
         <div class="spec-box">
-          <h4>Pacing &amp; Cut Rhythm</h4>
+          <h4>Cut Rhythm</h4>
           <div class="kv-row"><span>Avg Shot Length</span><strong>${s.cut_rules.avg_shot_length_sec}s</strong></div>
           <div class="kv-row"><span>Cuts / Min</span><strong>${s.cut_rules.cuts_per_min}</strong></div>
           <div class="kv-row"><span>Silence Trim</span><strong>${s.cut_rules.silence_trim_ms}ms</strong></div>
@@ -649,7 +415,7 @@ function renderDossierModal() {
         <div class="spec-box">
           <h4>Audio &amp; Music Brief</h4>
           <div class="kv-row"><span>Loudness</span><strong>${s.audio_rules.target_lufs} LUFS</strong></div>
-          <div class="kv-row"><span>Music Ducking</span><strong>${s.audio_rules.music_bed_db_under_voice} dB</strong></div>
+          <div class="kv-row"><span>Music Ducking</span><strong>${s.audio_rules.music_bed_db_under_voice <= -90 ? "No Music" : `${s.audio_rules.music_bed_db_under_voice} dB`}</strong></div>
           <div class="kv-row"><span>BPM</span><strong>${esc(s.music_brief?.bpm_range || "N/A")}</strong></div>
           <p class="muted">${esc(s.audio_rules.sound_notes)}</p>
         </div>
@@ -676,13 +442,13 @@ function renderDossierModal() {
     const prompt = renderEditTemplatePrompt(s, { tool_target: state.modalToolTarget });
     body.innerHTML = `
       <div class="step-list">
-        ${s.ai_steps.map((st) => `<div class="step-row"><span class="step-num">${st.step}</span><div><strong>${esc(st.title)}</strong><span class="owner-pill ${st.owner === "AI" ? "owner-ai" : "owner-human"}">${st.owner} · ${esc(st.tool)}</span><p class="muted">${esc(st.instruction)}</p></div></div>`).join("")}
+        ${s.ai_steps.map((st) => `<div class="step-row"><span class="step-num">${st.step}</span><div><strong>${esc(st.title)}</strong><span class="owner-pill">${st.owner} · ${esc(st.tool)}</span><p class="muted">${esc(st.instruction)}</p></div></div>`).join("")}
       </div>
       <div class="spec-box">
         <div class="output-head">
           <h4>Copy-Paste AI Edit Prompt</h4>
           <div class="btn-row">
-            <select id="modal-tool-select" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px">
+            <select id="modal-tool-select" class="select-minimal">
               <option value="generic" ${state.modalToolTarget === "generic" ? "selected" : ""}>Generic AI Agent</option>
               <option value="agentic-cuts" ${state.modalToolTarget === "agentic-cuts" ? "selected" : ""}>Agentic Cuts / HyperFrames</option>
               <option value="ffmpeg" ${state.modalToolTarget === "ffmpeg" ? "selected" : ""}>FFmpeg CLI</option>
@@ -691,16 +457,16 @@ function renderDossierModal() {
               <option value="agent-skill-md" ${state.modalToolTarget === "agent-skill-md" ? "selected" : ""}>Drop-in SKILL.md</option>
               <option value="cmx-edl" ${state.modalToolTarget === "cmx-edl" ? "selected" : ""}>CMX 3600 .EDL</option>
             </select>
-            <button class="btn btn-cyan btn-sm" id="modal-copy-prompt-inner" type="button">Copy Prompt</button>
+            <button class="btn-paper" id="modal-copy-prompt-inner" type="button">Copy</button>
           </div>
         </div>
         <pre class="code-box">${esc(prompt)}</pre>
       </div>`;
   } else if (state.modalTab === "exports") {
     body.innerHTML = `
-      <div class="spec-box"><div class="output-head"><h4>FFmpeg Starter (.sh)</h4><div class="btn-row"><button class="btn btn-cyan btn-sm" id="exp-copy-sh" type="button">Copy</button><button class="btn btn-ghost btn-sm" id="exp-dl-sh" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderFfmpegScript(s))}</pre></div>
-      <div class="spec-box"><div class="output-head"><h4>Drop-in Agent SKILL.md</h4><div class="btn-row"><button class="btn btn-cyan btn-sm" id="exp-copy-skill" type="button">Copy</button><button class="btn btn-ghost btn-sm" id="exp-dl-skill" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderAgentSkillMarkdown(s))}</pre></div>
-      <div class="spec-box"><div class="output-head"><h4>CMX 3600 .EDL Timeline</h4><div class="btn-row"><button class="btn btn-cyan btn-sm" id="exp-copy-edl" type="button">Copy</button><button class="btn btn-ghost btn-sm" id="exp-dl-edl" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderCmxEdl(s))}</pre></div>`;
+      <div class="spec-box"><div class="output-head"><h4>FFmpeg Starter (.sh)</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-sh" type="button">Copy</button><button class="btn-quiet" id="exp-dl-sh" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderFfmpegScript(s))}</pre></div>
+      <div class="spec-box"><div class="output-head"><h4>Drop-in Agent SKILL.md</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-skill" type="button">Copy</button><button class="btn-quiet" id="exp-dl-skill" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderAgentSkillMarkdown(s))}</pre></div>
+      <div class="spec-box"><div class="output-head"><h4>CMX 3600 .EDL Timeline</h4><div class="btn-row"><button class="btn-paper" id="exp-copy-edl" type="button">Copy</button><button class="btn-quiet" id="exp-dl-edl" type="button">Download</button></div></div><pre class="code-box code-box-sm">${esc(renderCmxEdl(s))}</pre></div>`;
   } else if (state.modalTab === "preshoot") {
     const savedMap = state.checks[s.id] || {};
     body.innerHTML = `<ul class="checklist">${s.preshoot_checklist.map((item, idx) => `<li class="${savedMap[idx] ? "is-checked" : ""}"><input type="checkbox" class="chk-item" data-chk-style="${esc(s.id)}" data-chk-idx="${idx}" ${savedMap[idx] ? "checked" : ""}><span>${esc(item)}</span></li>`).join("")}</ul>`;
@@ -720,20 +486,15 @@ function renderDossierModal() {
 function openModal(id) {
   const s = resolveAnyStyle(id);
   if (!s) return;
-  stopSimulator();
   state.modalStyleId = s.id;
   state.modalBeatIdx = 0;
   state.modalTab = "breakdown";
-  state.sim.elapsedSec = 0;
-  state.sim.cutCount = 1;
-  state.sim.shotType = "A-ROLL";
   $("#dossier-modal").hidden = false;
   history.replaceState(null, "", `#${s.id}`);
   renderDossierModal();
 }
 
 function closeModal() {
-  stopSimulator();
   $("#dossier-modal").hidden = true;
   state.modalStyleId = null;
   if (window.location.hash.startsWith("#V-") || window.location.hash.startsWith("#MY-")) {
@@ -751,15 +512,15 @@ function renderPlanner() {
     tool_target: $("#plan-tool").value
   });
   $("#plan-stats").innerHTML = `
-    <div class="tele-cell"><span>Aspect</span><strong>${esc(style.format.aspect)}</strong></div>
-    <div class="tele-cell"><span>Est. Cuts</span><strong>~${plan.estimated_cuts} cuts</strong></div>
-    <div class="tele-cell"><span>B-Roll Needed</span><strong>~${plan.estimated_broll_clips}+ clips</strong></div>
-    <div class="tele-cell"><span>Audio Target</span><strong>${style.audio_rules.target_lufs} LUFS</strong></div>`;
+    <div><span class="muted">FRAME</span> <strong>${esc(style.format.aspect)}</strong></div>
+    <div><span class="muted">CUTS</span> <strong>~${plan.estimated_cuts}</strong></div>
+    <div><span class="muted">B-ROLL</span> <strong>~${plan.estimated_broll_clips}+</strong></div>
+    <div><span class="muted">LOUD</span> <strong>${style.audio_rules.target_lufs} LUFS</strong></div>`;
   $("#plan-prompt-out").textContent = plan.ai_edit_prompt;
   $("#plan-json-out").textContent = JSON.stringify(plan.scaled_spec_json, null, 2);
   $("#plan-edl-out").textContent = plan.cmx_edl;
   $("#plan-beats-visual").innerHTML = plan.beats
-    .map((b, i) => `<div class="plan-beat-card"><div class="plan-beat-top"><strong>${i + 1}. ${esc(b.label)}</strong><span class="timecode">${b.timecode}</span></div><p>${esc(b.goal)}</p><p class="muted" style="font-size:12px"><strong>Camera:</strong> ${esc(b.camera)}</p></div>`)
+    .map((b, i) => `<div class="plan-beat-card"><div class="plan-beat-top"><strong>${i + 1}. ${esc(b.label)}</strong><span class="timecode">${b.timecode}</span></div><p>${esc(b.goal)}</p><p class="muted-sm">Camera: ${esc(b.camera)}</p></div>`)
     .join("");
   renderPlanner._latest = plan;
 }
@@ -768,38 +529,37 @@ function renderCompare() {
   const a = resolveAnyStyle($("#compare-a").value) || state.styles[0];
   const b = resolveAnyStyle($("#compare-b").value) || state.styles[1];
   const cmp = compareStyles([a, b]);
-  $("#compare-diff-banner").innerHTML = cmp.key_differences.map((d) => `<div>• ${esc(d)}</div>`).join("");
+  $("#compare-diff-banner").textContent = cmp.key_differences.join("   ·   ");
   $("#compare-grid").innerHTML = [a, b]
     .map((s) => `
-    <div class="card" style="display:flex;flex-direction:column;gap:12px">
-      <div class="card-top"><span class="badge badge-id">${esc(s.id)}</span><span class="badge badge-creator">${esc(s.creators?.primary || "Custom")}</span></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <div class="card-title-row"><span class="tape-chip">${esc(s.creators?.primary || "Custom")}</span><span class="card-spec-mini">${esc(s.id)}</span></div>
       <h3>${esc(s.name)}</h3>
-      <div class="timeline-bar">${renderTimelineStrip(s.beats)}</div>
       <div class="spec-box">
-        <div class="kv-row"><span>Aspect / Runtime</span><strong>${s.format.aspect} · ${formatDuration(s.format.runtime_sec.ideal)}</strong></div>
+        <div class="kv-row"><span>Frame / Runtime</span><strong>${s.format.aspect} · ${formatDuration(s.format.runtime_sec.ideal)}</strong></div>
         <div class="kv-row"><span>ASL / Cuts/min</span><strong>${s.cut_rules.avg_shot_length_sec}s · ${s.cut_rules.cuts_per_min}</strong></div>
         <div class="kv-row"><span>Silence Trim</span><strong>${s.cut_rules.silence_trim_ms}ms</strong></div>
         <div class="kv-row"><span>Shot Mix</span><strong>${s.shot_recipe.a_roll_pct}/${s.shot_recipe.b_roll_pct}/${s.shot_recipe.screen_or_graphic_pct}%</strong></div>
         <div class="kv-row"><span>Loudness</span><strong>${s.audio_rules.target_lufs} LUFS</strong></div>
         <div class="kv-row"><span>Music Bed</span><strong>${s.audio_rules.music_bed_db_under_voice <= -90 ? "No Music" : `${s.audio_rules.music_bed_db_under_voice} dB`}</strong></div>
-        <div class="kv-row"><span>AI Editability</span><strong>${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</strong></div>
+        <div class="kv-row"><span>AI Score</span><strong>${s.ai_editability.score}/10 (${s.ai_editability.automated_pct}%)</strong></div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-cyan btn-sm act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy As-Is</button>
-        <button class="btn btn-ghost btn-sm act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
+        <button class="btn-paper act-copy-tpl" data-id="${esc(s.id)}" type="button">Copy As-Is</button>
+        <button class="btn-quiet act-make-mine" data-id="${esc(s.id)}" type="button">Make It Mine</button>
       </div>
     </div>`)
     .join("");
 }
 
 const MCP_DEFAULT_ARGS = {
+  remix_vlog_style: { base_style_id: "V-01", blend_with_id: "V-25", custom_name: "Casey × Ryan Magin", music_mode: "beat-synced", output_format: "prompt" },
   list_vlog_creators_and_history: { focus: "all" },
-  remix_vlog_style: { base_style_id: "V-01", blend_with_id: "V-25", custom_name: "Casey × Ryan Magin Hybrid", music_mode: "beat-synced", output_format: "prompt" },
   compare_vlog_styles: { style_ids: ["V-01", "V-20", "V-25"] },
   list_vlog_styles: { creator: "Casey" },
   get_vlog_style: { id: "V-25", format: "markdown" },
   recommend_vlog_style: { goal: "Emma style comedy vlog", aspect: "16:9" },
-  generate_vlog_plan: { style_id: "V-04", topic: "Building Vlog Studio v3", target_duration_seconds: 420 },
+  generate_vlog_plan: { style_id: "V-04", topic: "Building Vlog Studio", target_duration_seconds: 420 },
   get_ai_edit_template: { style_id: "V-20", topic: "Chaotic Errand Day", tool_target: "generic" },
   get_executable_assets: { style_id: "V-14", asset: "ffmpeg-script" }
 };
@@ -838,7 +598,7 @@ function populateStyleSelects() {
     if (prev && resolveAnyStyle(prev)) $(id).value = prev;
   }
   $("#remix-base").innerHTML = builtInHtml;
-  $("#remix-blend").innerHTML = `<option value="">None (Keep Base Pure)</option>${builtInHtml}`;
+  $("#remix-blend").innerHTML = `<option value="">None (Keep Pure)</option>${builtInHtml}`;
   if (!$("#plan-style").value) $("#plan-style").value = "V-04";
   if (!$("#compare-a").value) $("#compare-a").value = state.compareIds[0];
   if (!$("#compare-b").value) $("#compare-b").value = state.compareIds[1];
@@ -859,21 +619,27 @@ function initSelectsOnce() {
   const famSel = $("#filter-family");
   for (const f of state.families) {
     const opt = document.createElement("option");
-    opt.value = f.id;
-    opt.textContent = f.name;
-    famSel.appendChild(opt);
+    opt.value = f.id; opt.textContent = f.name; famSel.appendChild(opt);
   }
   const eraSel = $("#filter-era");
   for (const e of state.eras) {
     const opt = document.createElement("option");
-    opt.value = e.id;
-    opt.textContent = `${e.years} · ${e.title}`;
-    eraSel.appendChild(opt);
+    opt.value = e.id; opt.textContent = `${e.years} · ${e.title}`; eraSel.appendChild(opt);
   }
   populateStyleSelects();
   $("#mcp-config-box").textContent = JSON.stringify({ mcpServers: { "vlog-library": { url: `${SITE_ORIGIN}/mcp` } } }, null, 2);
-  $("#mcp-play-args").value = JSON.stringify(MCP_DEFAULT_ARGS.list_vlog_creators_and_history, null, 2);
+  $("#mcp-play-args").value = JSON.stringify(MCP_DEFAULT_ARGS.remix_vlog_style, null, 2);
   loadRemixDefaults("V-01");
+}
+
+function toggleWallPlayback() {
+  state.wallPlaying = !state.wallPlaying;
+  cinema.setPlaying(state.wallPlaying);
+  $("#wall-toggle-btn").textContent = state.wallPlaying ? "❚❚ Pause" : "▶ Play All";
+  $("#sim-toggle-btn").textContent = state.wallPlaying ? "❚❚ Pause" : "▶ Play";
+  if (state.activeView === "library") {
+    $("#results-label").textContent = `${getFilteredLibraryList().length} of ${state.styles.length + state.myStyles.length} reels · ${state.wallPlaying ? "screening live" : "paused"}`;
+  }
 }
 
 function wireEvents() {
@@ -881,16 +647,17 @@ function wireEvents() {
   $("#brand-home").addEventListener("click", (e) => { e.preventDefault(); switchView("library"); });
   $("#open-remix-hero-btn").addEventListener("click", () => switchView("remix"));
 
-  $("#wall-toggle-btn").addEventListener("click", () => {
-    state.wall.playing = !state.wall.playing;
-    document.body.classList.toggle("wall-paused", !state.wall.playing);
-    $("#wall-toggle-btn").textContent = state.wall.playing ? "❚❚ Pause Wall" : "▶ Play All Live";
-    $("#results-label").textContent = `Showing ${getFilteredLibraryList().length} of ${state.styles.length + state.myStyles.length} styles · ${state.wall.playing ? "Playing Live" : "Paused"}`;
-  });
-  $("#wall-speed-btn").addEventListener("click", () => {
-    state.wall.speed = state.wall.speed === 1 ? 2 : 1;
-    $("#wall-speed-btn").textContent = `${state.wall.speed}x`;
-  });
+  $("#wall-toggle-btn").addEventListener("click", toggleWallPlayback);
+  $("#sim-toggle-btn").addEventListener("click", toggleWallPlayback);
+
+  const toggleSpeed = () => {
+    state.wallSpeed = state.wallSpeed === 1 ? 2 : 1;
+    cinema.setSpeed(state.wallSpeed);
+    $("#wall-speed-btn").textContent = `${state.wallSpeed}x`;
+    $("#sim-speed-btn").textContent = `${state.wallSpeed}x`;
+  };
+  $("#wall-speed-btn").addEventListener("click", toggleSpeed);
+  $("#sim-speed-btn").addEventListener("click", toggleSpeed);
 
   $("#open-finder-btn").addEventListener("click", () => {
     $("#finder-panel").hidden = !$("#finder-panel").hidden;
@@ -903,51 +670,25 @@ function wireEvents() {
   }
 
   $("#copy-mcp-url-btn").addEventListener("click", () => copyText(`${SITE_ORIGIN}/mcp`, "Copied MCP URL"));
-  $("#mcp-copy-endpoint").addEventListener("click", () => copyText(`${SITE_ORIGIN}/mcp`, "Copied MCP endpoint URL"));
-  $("#mcp-copy-cli").addEventListener("click", () => copyText($("#mcp-cli-cmd").textContent, "Copied Claude Code CLI command"));
-  $("#mcp-copy-config").addEventListener("click", () => copyText($("#mcp-config-box").textContent, "Copied MCP config JSON"));
+  $("#mcp-copy-endpoint").addEventListener("click", () => copyText(`${SITE_ORIGIN}/mcp`, "Copied MCP URL"));
+  $("#mcp-copy-cli").addEventListener("click", () => copyText($("#mcp-cli-cmd").textContent, "Copied Claude CLI"));
+  $("#mcp-copy-config").addEventListener("click", () => copyText($("#mcp-config-box").textContent, "Copied MCP Config"));
   $("#mcp-play-tool").addEventListener("change", (e) => {
     $("#mcp-play-args").value = JSON.stringify(MCP_DEFAULT_ARGS[e.target.value] || {}, null, 2);
   });
   $("#mcp-run-btn").addEventListener("click", runLiveMcpPlayground);
 
-  // Filters
   $("#search-input").addEventListener("input", (e) => { state.filters.query = e.target.value; renderGrid(); });
   $("#filter-family").addEventListener("change", (e) => { state.filters.family = e.target.value; renderGrid(); });
   $("#filter-era").addEventListener("change", (e) => { state.filters.era = e.target.value; renderGrid(); });
-  $("#filter-fav-btn").addEventListener("click", () => {
-    state.filters.favOnly = !state.filters.favOnly;
-    $("#filter-fav-btn").classList.toggle("is-active", state.filters.favOnly);
-    renderGrid();
-  });
-  $("#filter-my-btn").addEventListener("click", () => {
-    state.filters.myOnly = !state.filters.myOnly;
-    $("#filter-my-btn").classList.toggle("is-active", state.filters.myOnly);
-    renderGrid();
-  });
-  $$("[data-aspect]").forEach((btn) => btn.addEventListener("click", () => {
-    $$("[data-aspect]").forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    state.filters.aspect = btn.dataset.aspect;
-    renderGrid();
-  }));
-  $$("[data-pacing]").forEach((btn) => btn.addEventListener("click", () => {
-    $$("[data-pacing]").forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    state.filters.pacing = btn.dataset.pacing;
-    renderGrid();
-  }));
+  $("#filter-fav-btn").addEventListener("click", () => { state.filters.favOnly = !state.filters.favOnly; $("#filter-fav-btn").classList.toggle("is-active", state.filters.favOnly); renderGrid(); });
+  $("#filter-my-btn").addEventListener("click", () => { state.filters.myOnly = !state.filters.myOnly; $("#filter-my-btn").classList.toggle("is-active", state.filters.myOnly); renderGrid(); });
+  $$("[data-aspect]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-aspect]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.filters.aspect = btn.dataset.aspect; renderGrid(); }));
+  $$("[data-pacing]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-pacing]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.filters.pacing = btn.dataset.pacing; renderGrid(); }));
 
-  // Creators & History filters
   $("#era-reset-btn").addEventListener("click", () => { state.creatorFilter.era = "all"; renderCreatorsAndHistory(); });
-  $$("[data-cfocus]").forEach((btn) => btn.addEventListener("click", () => {
-    $$("[data-cfocus]").forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    state.creatorFilter.focus = btn.dataset.cfocus;
-    renderCreatorsAndHistory();
-  }));
+  $$("[data-cfocus]").forEach((btn) => btn.addEventListener("click", () => { $$("[data-cfocus]").forEach((b) => b.classList.remove("is-active")); btn.classList.add("is-active"); state.creatorFilter.focus = btn.dataset.cfocus; renderCreatorsAndHistory(); }));
 
-  // Remix controls
   $("#remix-base").addEventListener("change", () => loadRemixDefaults($("#remix-base").value));
   for (const id of ["#remix-blend", "#remix-name", "#remix-aspect", "#remix-asl", "#remix-sil", "#remix-aroll", "#remix-broll", "#remix-gfx", "#remix-music", "#remix-lufs", "#remix-caption", "#remix-notes"]) {
     $(id).addEventListener("input", renderRemixStudio);
@@ -957,33 +698,23 @@ function wireEvents() {
   $("#remix-save-btn").addEventListener("click", () => {
     const cur = renderRemixStudio._current;
     if (!cur) return;
-    const nextNum = state.myStyles.length + 1;
     const savedObj = JSON.parse(JSON.stringify(cur.style));
-    savedObj.id = `MY-${String(nextNum).padStart(2, "0")}`;
+    savedObj.id = `MY-${String(state.myStyles.length + 1).padStart(2, "0")}`;
     state.myStyles.unshift(savedObj);
     saveJson(MY_STYLES_KEY, state.myStyles);
     populateStyleSelects();
     renderMyStylesShelf();
-    toast(`Saved ${savedObj.id} · ${savedObj.name} to My Styles`);
+    toast(`Saved ${savedObj.id} · ${savedObj.name}`);
   });
-  $("#remix-copy-prompt").addEventListener("click", () => renderRemixStudio._current && copyText(renderRemixStudio._current.ai_edit_prompt, "Copied custom AI prompt"));
+  $("#remix-copy-prompt").addEventListener("click", () => renderRemixStudio._current && copyText(renderRemixStudio._current.ai_edit_prompt, "Copied custom prompt"));
   $("#remix-copy-skill").addEventListener("click", () => renderRemixStudio._current && copyText(renderRemixStudio._current.agent_skill_md, "Copied custom SKILL.md"));
   $("#remix-dl-sh").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.sh`, renderRemixStudio._current.ffmpeg_script));
   $("#remix-dl-edl").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.edl`, renderRemixStudio._current.cmx_edl));
   $("#remix-dl-json").addEventListener("click", () => renderRemixStudio._current && downloadText(`${renderRemixStudio._current.style.slug}.json`, JSON.stringify(renderRemixStudio._current.style, null, 2), "application/json"));
 
-  // Simulator controls
-  $("#sim-toggle-btn").addEventListener("click", toggleSimulator);
-  $("#sim-speed-btn").addEventListener("click", () => { state.sim.speed = state.sim.speed === 1 ? 2 : 1; $("#sim-speed-btn").textContent = `${state.sim.speed}x`; });
-
-  // Delegated clicks
   document.addEventListener("click", (e) => {
     const eraCard = e.target.closest("[data-era-pick]");
-    if (eraCard) {
-      state.creatorFilter.era = state.creatorFilter.era === eraCard.dataset.eraPick ? "all" : eraCard.dataset.eraPick;
-      renderCreatorsAndHistory();
-      return;
-    }
+    if (eraCard) { state.creatorFilter.era = state.creatorFilter.era === eraCard.dataset.eraPick ? "all" : eraCard.dataset.eraPick; renderCreatorsAndHistory(); return; }
     const favBtn = e.target.closest("[data-fav-id]");
     if (favBtn) {
       e.stopPropagation();
@@ -995,43 +726,28 @@ function wireEvents() {
     }
     const delCustom = e.target.closest(".act-del-custom");
     if (delCustom) {
-      const id = delCustom.dataset.id;
-      state.myStyles = state.myStyles.filter((s) => s.id !== id);
+      state.myStyles = state.myStyles.filter((s) => s.id !== delCustom.dataset.id);
       saveJson(MY_STYLES_KEY, state.myStyles);
       populateStyleSelects();
       renderGrid();
       renderMyStylesShelf();
-      toast(`Deleted ${id}`);
+      toast(`Deleted ${delCustom.dataset.id}`);
       return;
     }
     const copyTpl = e.target.closest(".act-copy-tpl");
-    if (copyTpl) {
-      const s = resolveAnyStyle(copyTpl.dataset.id);
-      if (s) copyText(renderEditTemplatePrompt(s), `Copied ${s.id} prompt as-is`);
-      return;
-    }
+    if (copyTpl) { const s = resolveAnyStyle(copyTpl.dataset.id); if (s) copyText(renderEditTemplatePrompt(s), `Copied ${s.id} prompt`); return; }
     const makeMine = e.target.closest(".act-make-mine");
     if (makeMine) {
-      const id = makeMine.dataset.id;
-      const target = resolveAnyStyle(id);
+      const target = resolveAnyStyle(makeMine.dataset.id);
       closeModal();
       switchView("remix");
-      if (target) {
-        const baseId = target.remixed_from?.[0] || target.id;
-        loadRemixDefaults(baseId.startsWith("MY-") ? "V-01" : baseId);
-        if (target.id.startsWith("MY-")) $("#remix-name").value = target.name;
-      }
+      if (target) loadRemixDefaults((target.remixed_from?.[0] || target.id).startsWith("MY-") ? "V-01" : (target.remixed_from?.[0] || target.id));
       return;
     }
     const inspectBtn = e.target.closest(".act-inspect");
     if (inspectBtn) { openModal(inspectBtn.dataset.id); return; }
     const beatSeg = e.target.closest("[data-beat-idx]");
-    if (beatSeg) {
-      state.modalBeatIdx = Number(beatSeg.dataset.beatIdx) || 0;
-      const s = resolveAnyStyle(state.modalStyleId);
-      if (s) updateBeatStageOnly(s);
-      return;
-    }
+    if (beatSeg) { state.modalBeatIdx = Number(beatSeg.dataset.beatIdx) || 0; const s = resolveAnyStyle(state.modalStyleId); if (s) updateBeatStageOnly(s); return; }
     const dtab = e.target.closest(".dtab");
     if (dtab) { state.modalTab = dtab.dataset.dtab; renderDossierModal(); return; }
 
@@ -1058,47 +774,23 @@ function wireEvents() {
     if (e.target.id === "modal-tool-select") { state.modalToolTarget = e.target.value; renderDossierModal(); return; }
     if (e.target.classList.contains("chk-item")) {
       e.target.closest("li")?.classList.toggle("is-checked", e.target.checked);
-      const stId = e.target.dataset.chkStyle;
-      const idx = e.target.dataset.chkIdx;
-      if (stId && idx !== undefined) {
-        state.checks[stId] = state.checks[stId] || {};
-        state.checks[stId][idx] = e.target.checked;
-        saveJson(CHK_KEY, state.checks);
-      }
+      const stId = e.target.dataset.chkStyle; const idx = e.target.dataset.chkIdx;
+      if (stId && idx !== undefined) { state.checks[stId] = state.checks[stId] || {}; state.checks[stId][idx] = e.target.checked; saveJson(CHK_KEY, state.checks); }
     }
   });
 
-  // Modal header buttons
   $("#close-modal-btn").addEventListener("click", closeModal);
   $("#dossier-modal").addEventListener("click", (e) => { if (e.target.id === "dossier-modal") closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#dossier-modal").hidden) closeModal(); });
   $("#modal-copy-prompt").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(renderEditTemplatePrompt(s), `Copied ${s.id} prompt`); });
-  $("#modal-make-mine").addEventListener("click", () => {
-    const id = state.modalStyleId;
-    closeModal();
-    switchView("remix");
-    if (id && !id.startsWith("MY-")) loadRemixDefaults(id);
-  });
-  $("#modal-copy-skill").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(renderAgentSkillMarkdown(s), `Copied ${s.id} SKILL.md`); });
-  $("#modal-copy-shoot").addEventListener("click", () => {
-    const s = resolveAnyStyle(state.modalStyleId);
-    if (s) copyText(`# ${s.id} Shoot List\n` + s.preshoot_checklist.map((c) => `- [ ] ${c}`).join("\n"), `Copied shoot list`);
-  });
-  $("#modal-watch-yt").addEventListener("click", () => {
-    const s = resolveAnyStyle(state.modalStyleId);
-    if (s?.creators?.youtube_url) window.open(s.creators.youtube_url, "_blank", "noopener");
-  });
-  $("#modal-open-planner").addEventListener("click", () => {
-    const s = resolveAnyStyle(state.modalStyleId);
-    if (s) { populateStyleSelects(); $("#plan-style").value = s.id; $("#plan-duration").value = s.format.runtime_sec.ideal; closeModal(); switchView("planner"); }
-  });
+  $("#modal-make-mine").addEventListener("click", () => { const id = state.modalStyleId; closeModal(); switchView("remix"); if (id && !id.startsWith("MY-")) loadRemixDefaults(id); });
+  $("#modal-copy-skill").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(renderAgentSkillMarkdown(s), `Copied SKILL.md`); });
+  $("#modal-copy-shoot").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) copyText(`# ${s.id} Shoot List\n` + s.preshoot_checklist.map((c) => `- [ ] ${c}`).join("\n"), `Copied shoot list`); });
+  $("#modal-watch-yt").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s?.creators?.youtube_url) window.open(s.creators.youtube_url, "_blank", "noopener"); });
+  $("#modal-open-planner").addEventListener("click", () => { const s = resolveAnyStyle(state.modalStyleId); if (s) { populateStyleSelects(); $("#plan-style").value = s.id; $("#plan-duration").value = s.format.runtime_sec.ideal; closeModal(); switchView("planner"); } });
 
-  // Planner
   $("#plan-style").addEventListener("change", () => { const s = resolveAnyStyle($("#plan-style").value); if (s) $("#plan-duration").value = s.format.runtime_sec.ideal; renderPlanner(); });
-  for (const id of ["#plan-topic", "#plan-duration", "#plan-tool", "#plan-notes"]) {
-    $(id).addEventListener("input", renderPlanner);
-    $(id).addEventListener("change", renderPlanner);
-  }
+  for (const id of ["#plan-topic", "#plan-duration", "#plan-tool", "#plan-notes"]) { $(id).addEventListener("input", renderPlanner); $(id).addEventListener("change", renderPlanner); }
   $$("[data-dur]").forEach((btn) => btn.addEventListener("click", () => { $("#plan-duration").value = btn.dataset.dur; renderPlanner(); }));
   $("#copy-plan-prompt-btn").addEventListener("click", () => renderPlanner._latest && copyText(renderPlanner._latest.ai_edit_prompt, "Copied prompt"));
   $("#copy-plan-beats-btn").addEventListener("click", () => renderPlanner._latest && copyText(renderPlanner._latest.beat_sheet_markdown, "Copied beat sheet"));
@@ -1116,7 +808,6 @@ function init() {
   initSelectsOnce();
   wireEvents();
   renderGrid();
-  startWallLoop();
 
   const hash = window.location.hash.replace("#", "").trim();
   if (hash) {

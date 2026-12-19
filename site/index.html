@@ -3,398 +3,313 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vlog Studio v3 — Live Vlog Wall, Famous Creators, History &amp; MCP | Viral Editz</title>
-  <meta name="description" content="Watch 28 creator-backed vlog styles playing live side-by-side (Casey Neistat, Emma Chamberlain, Ryan Magin, Van Neistat, Peter McKinnon, Sam Sulek, Ryan Trahan, Gawx, David Dobrik &amp; more). Remix any style, copy AI templates, or connect via 9-tool MCP.">
+  <title>Vlog Studio — 28 Live Creator Screening Cards &amp; MCP | Viral Editz</title>
+  <meta name="description" content="A minimalist screening room of 28 creator-backed vlog styles playing live — Casey Neistat, Emma Chamberlain, Ryan Magin, Van Neistat, Peter McKinnon, Sam Sulek, Ryan Trahan, Gawx, David Dobrik &amp; more. Copy, remix, export, or drive via 9-tool MCP.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="film-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#library" id="brand-home">
-        <span class="brand-mark">V</span>
-        <span class="brand-text">
-          <strong>Vlog Studio</strong>
-          <small>vlog.dreytools.com · Viral Editz</small>
-        </span>
+        <span class="brand-title">Vlog Studio</span>
+        <span class="hand-tag">by Viral Editz</span>
       </a>
 
       <nav class="nav-tabs" aria-label="Primary navigation">
-        <button class="nav-btn is-active" data-view="library" type="button">Live Wall <span class="count-pill" id="nav-count">28</span></button>
-        <button class="nav-btn" data-view="creators" type="button">Creators &amp; History</button>
-        <button class="nav-btn" data-view="remix" type="button">Make It Mine <span class="count-pill" id="my-styles-nav-count">0</span></button>
-        <button class="nav-btn" data-view="planner" type="button">Plan &amp; Generate</button>
+        <button class="nav-btn is-active" data-view="library" type="button">Screening Wall <sup id="nav-count">28</sup></button>
+        <button class="nav-btn" data-view="creators" type="button">Archive &amp; Creators</button>
+        <button class="nav-btn" data-view="remix" type="button">Make It Mine <sup id="my-styles-nav-count">0</sup></button>
+        <button class="nav-btn" data-view="planner" type="button">Plan</button>
         <button class="nav-btn" data-view="compare" type="button">Compare</button>
-        <button class="nav-btn" data-view="mcp" type="button">MCP &amp; Agents</button>
+        <button class="nav-btn" data-view="mcp" type="button">MCP</button>
       </nav>
 
       <div class="topbar-actions">
-        <button class="btn btn-ghost btn-sm" id="wall-toggle-btn" type="button">❚❚ Pause Wall</button>
-        <button class="btn btn-cyan btn-sm" id="copy-mcp-url-btn" type="button">Copy MCP URL</button>
+        <button class="btn-link" id="wall-toggle-btn" type="button">❚❚ Pause</button>
+        <button class="btn-tape" id="copy-mcp-url-btn" type="button">Copy MCP</button>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="shell">
-    <!-- VIEW 1: LIVE VISUAL WALL -->
+    <!-- VIEW 1: LIVE SCREENING WALL -->
     <section id="view-library" class="view">
-      <div class="hero-strip">
-        <div class="hero-copy">
-          <div class="eyebrow">28 CREATOR-BACKED STYLES · ALL PLAYING LIVE · 9-TOOL PUBLIC MCP</div>
-          <h1>See every iconic vlog style playing live — copy it as-is or remix it into yours.</h1>
-          <p class="hero-sub">Watch <strong>Casey Neistat</strong>, <strong>Emma Chamberlain</strong>, <strong>Ryan Magin</strong>, <strong>Van Neistat</strong>, <strong>Peter McKinnon</strong>, <strong>Sam Sulek</strong>, <strong>Ryan Trahan</strong>, <strong>Gawx</strong>, <strong>David Dobrik</strong>, and your own <strong>Drey V-14</strong> format side-by-side in real cut cadence. Copy exact prompts, skills, FFmpeg scripts, or hit <strong>Make It Mine</strong>.</p>
+      <div class="cinema-hero">
+        <div class="hero-left">
+          <div class="eyebrow">28 CREATOR FORMATS · REEL 01–28 · 24FPS LIVE WALL</div>
+          <h1>Watch 28 ways to <em>cut a life</em>.</h1>
+          <p class="hero-sub">From Casey's NYC whip-pans and Emma's deadpan zooms to Ryan Magin's 2-second street hooks and Drey's quiet `-14.6 LUFS` candid. Copy any edit template as-is — or tear it apart on the cutting desk.</p>
         </div>
-        <div class="hero-agent-card">
-          <div class="agent-card-head">
-            <span class="pulse-dot"></span>
-            <span>Live Wall &amp; 9-Tool MCP</span>
+
+        <div class="hero-desk-note">
+          <div class="tape-strip">CUTTING ROOM · MCP LIVE</div>
+          <div class="hand-note">← all 28 playing live below. click any frame to screen, remix, or grab the prompt.</div>
+          <code class="desk-endpoint">vlog.dreytools.com/mcp</code>
+          <div class="desk-links">
+            <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+            <a href="/creators.json" target="_blank" rel="noopener">creators</a>
+            <a href="/history.md" target="_blank" rel="noopener">history</a>
+            <a href="/styles.json" target="_blank" rel="noopener">styles.json</a>
           </div>
-          <code class="mono-url">https://vlog.dreytools.com/mcp</code>
-          <div class="agent-quick-links">
-            <a href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
-            <a href="/creators.json" target="_blank" rel="noopener">/creators.json</a>
-            <a href="/history.md" target="_blank" rel="noopener">/history.md</a>
-            <a href="/styles.json" target="_blank" rel="noopener">/styles.json</a>
-          </div>
-          <div class="btn-row" style="margin-top:2px">
-            <button class="btn btn-cyan btn-sm" id="open-remix-hero-btn" type="button">Make It Mine Studio</button>
-            <button class="btn btn-ghost btn-sm" id="open-finder-btn" type="button">Style Finder</button>
+          <div class="desk-ctas">
+            <button class="btn-paper" id="open-remix-hero-btn" type="button">Make It Mine →</button>
+            <button class="btn-quiet" id="open-finder-btn" type="button">Find My Style</button>
           </div>
         </div>
       </div>
 
-      <!-- Optional Inline Style Finder Drawer -->
+      <!-- Optional 3-Question Style Finder -->
       <div id="finder-panel" class="finder-panel" hidden>
         <div class="finder-head">
           <div>
-            <span class="eyebrow">3-QUESTION STYLE FINDER</span>
-            <h2>Find your creator match in 10 seconds</h2>
+            <span class="eyebrow">STYLE MATCHER</span>
+            <h2>Three questions to find your cut</h2>
           </div>
-          <button class="btn btn-ghost btn-sm" id="close-finder-btn" type="button">Close</button>
+          <button class="btn-quiet" id="close-finder-btn" type="button">Close</button>
         </div>
         <div class="finder-grid">
           <label class="field">
-            <span>1. What are you filming on?</span>
+            <span>Gear</span>
             <select id="finder-gear">
               <option value="any">Any setup</option>
-              <option value="solo-phone">Solo on a phone (fast, low friction)</option>
-              <option value="handheld">Handheld camera / tripod</option>
-              <option value="planned">Planned multi-location / interview shoot</option>
+              <option value="solo-phone">Solo phone</option>
+              <option value="handheld">Handheld camera</option>
+              <option value="planned">Planned shoot</option>
             </select>
           </label>
           <label class="field">
-            <span>2. Format / Runtime</span>
+            <span>Frame</span>
             <select id="finder-aspect">
-              <option value="any">Either 16:9 or 9:16</option>
-              <option value="9:16">Vertical Short-Form (9:16 · 20–90s)</option>
-              <option value="16:9">YouTube Horizontal (16:9 · 4–30 min)</option>
+              <option value="any">16:9 or 9:16</option>
+              <option value="9:16">Vertical (9:16)</option>
+              <option value="16:9">Widescreen (16:9)</option>
             </select>
           </label>
           <label class="field">
-            <span>3. Pacing &amp; Energy</span>
+            <span>Energy</span>
             <select id="finder-energy">
-              <option value="any">Any pacing</option>
-              <option value="fast">Fast &amp; high-retention</option>
-              <option value="medium">Balanced conversational / story</option>
-              <option value="slow">Slow, raw, or quiet mood</option>
+              <option value="any">Any pace</option>
+              <option value="fast">Fast / high retention</option>
+              <option value="medium">Balanced story</option>
+              <option value="slow">Slow / raw / quiet</option>
             </select>
           </label>
           <label class="field">
-            <span>Topic / Creator (optional)</span>
-            <input id="finder-goal" type="text" placeholder="e.g. Emma, Casey, Ryan Magin, gym talk...">
+            <span>Creator or topic</span>
+            <input id="finder-goal" type="text" placeholder="Emma, Casey, gym, launch...">
           </label>
         </div>
         <div id="finder-results" class="finder-results"></div>
       </div>
 
-      <!-- Filter Bar -->
-      <div class="filter-bar">
-        <div class="search-wrap">
-          <input id="search-input" type="search" placeholder="Search by creator (Casey, Emma, Ryan Magin, Van, Gawx), ID (V-25), era, genre, or tool..." aria-label="Search vlog styles">
-        </div>
-        <div class="filter-controls">
-          <select id="filter-family" aria-label="Filter by family">
-            <option value="all">All Families (6)</option>
+      <!-- Stripped-Back Hairline Filter Strip -->
+      <div class="filter-strip">
+        <input id="search-input" class="search-minimal" type="search" placeholder="Search creator, format, era, or tool (e.g. Casey, Emma, Ryan Magin, Van, -14.6)..." aria-label="Search vlog styles">
+        <div class="filter-row">
+          <div class="text-tabs" role="group" aria-label="Aspect filter">
+            <button class="ftab is-active" data-aspect="all" type="button">All</button>
+            <button class="ftab" data-aspect="16:9" type="button">16:9 Wide</button>
+            <button class="ftab" data-aspect="9:16" type="button">9:16 Vertical</button>
+          </div>
+          <div class="text-tabs" role="group" aria-label="Pacing filter">
+            <button class="ftab is-active" data-pacing="all" type="button">Any Pace</button>
+            <button class="ftab" data-pacing="slow" type="button">Slow</button>
+            <button class="ftab" data-pacing="medium" type="button">Medium</button>
+            <button class="ftab" data-pacing="fast" type="button">Fast</button>
+          </div>
+          <select id="filter-family" class="select-minimal" aria-label="Filter by family">
+            <option value="all">All Families</option>
           </select>
-          <select id="filter-era" aria-label="Filter by era">
-            <option value="all">All Eras (2005–2026)</option>
+          <select id="filter-era" class="select-minimal" aria-label="Filter by era">
+            <option value="all">All Eras</option>
           </select>
-          <div class="pill-group" role="group" aria-label="Aspect filter">
-            <button class="pill is-active" data-aspect="all" type="button">All</button>
-            <button class="pill" data-aspect="16:9" type="button">16:9</button>
-            <button class="pill" data-aspect="9:16" type="button">9:16</button>
-          </div>
-          <div class="pill-group" role="group" aria-label="Pacing filter">
-            <button class="pill is-active" data-pacing="all" type="button">Any Pace</button>
-            <button class="pill" data-pacing="slow" type="button">Slow</button>
-            <button class="pill" data-pacing="medium" type="button">Medium</button>
-            <button class="pill" data-pacing="fast" type="button">Fast</button>
-          </div>
-          <button class="pill pill-fav" id="filter-fav-btn" type="button" aria-pressed="false">★ Saved (<span id="fav-count">0</span>)</button>
-          <button class="pill pill-my" id="filter-my-btn" type="button" aria-pressed="false">✦ My Styles (<span id="my-count-pill">0</span>)</button>
-          <div class="wall-speed-wrap">
-            <button class="pill is-active" id="wall-speed-btn" type="button" title="Toggle wall playback speed">1x</button>
-          </div>
+          <button class="ftab ftab-star" id="filter-fav-btn" type="button">★ Saved (<span id="fav-count">0</span>)</button>
+          <button class="ftab ftab-my" id="filter-my-btn" type="button">My Cuts (<span id="my-count-pill">0</span>)</button>
+          <button class="ftab" id="wall-speed-btn" type="button" title="Toggle wall playback speed">1x</button>
         </div>
       </div>
 
-      <div class="results-meta">
-        <span id="results-label">Showing 28 of 28 styles · Live playback active</span>
-        <div class="legend">
-          <span><i class="dot dot-hook"></i>Hook</span>
-          <span><i class="dot dot-setup"></i>Setup</span>
-          <span><i class="dot dot-aroll"></i>A-Roll</span>
-          <span><i class="dot dot-broll"></i>B-Roll</span>
-          <span><i class="dot dot-turn"></i>Turn</span>
-          <span><i class="dot dot-payoff"></i>Payoff</span>
-        </div>
+      <div class="wall-status">
+        <span id="results-label">28 reels screening live</span>
+        <span class="hand-margin">hover or tap any frame to open screening room</span>
       </div>
 
       <div id="styles-grid" class="styles-grid"></div>
     </section>
 
-    <!-- VIEW 2: CREATORS & HISTORY -->
+    <!-- VIEW 2: ARCHIVE & CREATORS -->
     <section id="view-creators" class="view" hidden>
       <div class="section-header">
-        <div class="eyebrow">2005–2026 EVOLUTION &amp; ICONIC CREATOR DNA</div>
-        <h1>History of Vlogging &amp; Famous Vloggers / Filmmakers</h1>
-        <p class="hero-sub">Trace how editing evolved from 360p bedroom jump cuts to Casey Neistat's cinema, Emma Chamberlain's anti-vlog zoom roasts, Sam Sulek's uncut car talks, and Ryan Magin's 2-second street curiosity hooks.</p>
+        <div class="eyebrow">2005–2026 FILM ARCHIVE</div>
+        <h1>How vlogging became <em>cinema</em> — and who broke it.</h1>
+        <p class="hero-sub">Twenty years of cameras, jump cuts, rebellion, and the 18 creators whose fingerprints are on every timeline today.</p>
       </div>
 
       <div class="subhead-row">
-        <h2>6 Eras of Vlogging (Click an Era to Filter)</h2>
-        <button class="btn btn-ghost btn-sm" id="era-reset-btn" type="button">Show All Eras</button>
+        <h2>Six Eras</h2>
+        <button class="btn-quiet" id="era-reset-btn" type="button">All Eras</button>
       </div>
       <div id="history-timeline" class="history-timeline"></div>
 
-      <div class="subhead-row mt-24">
-        <h2>Famous Vloggers &amp; Filmmakers (<span id="creator-count">18</span>)</h2>
-        <div class="pill-group" role="group" aria-label="Creator category">
-          <button class="pill is-active" data-cfocus="all" type="button">All</button>
-          <button class="pill" data-cfocus="vlogger" type="button">Iconic Vloggers</button>
-          <button class="pill" data-cfocus="filmmaker" type="button">Filmmakers Who Vlog</button>
-          <button class="pill" data-cfocus="short-form" type="button">Short-Form &amp; Raw</button>
+      <div class="subhead-row mt-28">
+        <h2>Vloggers &amp; Filmmakers (<span id="creator-count">18</span>)</h2>
+        <div class="text-tabs" role="group" aria-label="Creator category">
+          <button class="ftab is-active" data-cfocus="all" type="button">All</button>
+          <button class="ftab" data-cfocus="vlogger" type="button">Vloggers</button>
+          <button class="ftab" data-cfocus="filmmaker" type="button">Filmmakers</button>
+          <button class="ftab" data-cfocus="short-form" type="button">Short-Form &amp; Raw</button>
         </div>
       </div>
       <div id="creators-grid" class="creators-grid"></div>
     </section>
 
-    <!-- VIEW 3: MAKE IT MINE (REMIX STUDIO) -->
+    <!-- VIEW 3: MAKE IT MINE (CUTTING DESK) -->
     <section id="view-remix" class="view" hidden>
       <div class="section-header">
-        <div class="eyebrow">STYLE REMIXER · SAVE &amp; EXPORT YOUR SIGNATURE TEMPLATE</div>
-        <h1>Make Any Creator Style Yours</h1>
-        <p class="hero-sub">Start with Casey, Emma, Ryan Magin, Van Neistat, or Drey `V-14` — optionally blend two styles together, tweak pacing/audio/captions live, preview your custom monitor, and save it to <strong>My Styles</strong>.</p>
+        <div class="eyebrow">THE CUTTING DESK</div>
+        <h1>Make any style <em>unmistakably yours</em>.</h1>
+        <p class="hero-sub">Start with a creator's DNA, optionally splice in a second, twist the cut speed, audio, and captions, and watch your live monitor react immediately.</p>
       </div>
 
       <div class="remix-layout">
-        <div class="card remix-controls">
-          <label class="field">
-            <span>Base Creator Style</span>
-            <select id="remix-base"></select>
-          </label>
-          <label class="field">
-            <span>Blend With (Optional 2nd Style)</span>
-            <select id="remix-blend">
-              <option value="">None (Keep Base Pure)</option>
-            </select>
-          </label>
+        <div class="panel remix-controls">
+          <label class="field"><span>Base Reel</span><select id="remix-base"></select></label>
+          <label class="field"><span>Splice / Blend With (Optional)</span><select id="remix-blend"><option value="">None (Keep Pure)</option></select></label>
           <div class="field-row">
-            <label class="field">
-              <span>Your Custom Style Name</span>
-              <input id="remix-name" type="text" placeholder="e.g. Drey Kinetic Build">
-            </label>
-            <label class="field">
-              <span>Aspect Ratio</span>
-              <select id="remix-aspect">
-                <option value="keep">Keep Base</option>
-                <option value="16:9">16:9 Horizontal</option>
-                <option value="9:16">9:16 Vertical</option>
-              </select>
-            </label>
+            <label class="field"><span>Custom Name</span><input id="remix-name" type="text" placeholder="e.g. Drey Kinetic Build"></label>
+            <label class="field"><span>Frame</span><select id="remix-aspect"><option value="keep">Keep Base</option><option value="16:9">16:9 Wide</option><option value="9:16">9:16 Vertical</option></select></label>
           </div>
           <div class="field-row">
-            <label class="field">
-              <span>Cut Speed / ASL: <strong id="remix-asl-val">2.6s</strong></span>
-              <input id="remix-asl" type="range" min="1.2" max="12.0" step="0.1" value="2.6">
-            </label>
-            <label class="field">
-              <span>Silence Trim: <strong id="remix-sil-val">250ms</strong></span>
-              <input id="remix-sil" type="range" min="100" max="1500" step="20" value="250">
-            </label>
+            <label class="field"><span>Cut Speed (ASL): <strong id="remix-asl-val">2.6s</strong></span><input id="remix-asl" type="range" min="1.2" max="12.0" step="0.1" value="2.6"></label>
+            <label class="field"><span>Silence Trim: <strong id="remix-sil-val">250ms</strong></span><input id="remix-sil" type="range" min="100" max="1500" step="20" value="250"></label>
           </div>
           <div class="field-row-3">
-            <label class="field">
-              <span>A-Roll %: <strong id="remix-aroll-val">40</strong></span>
-              <input id="remix-aroll" type="range" min="0" max="100" step="5" value="40">
-            </label>
-            <label class="field">
-              <span>B-Roll %: <strong id="remix-broll-val">50</strong></span>
-              <input id="remix-broll" type="range" min="0" max="100" step="5" value="50">
-            </label>
-            <label class="field">
-              <span>Screen/Gfx %: <strong id="remix-gfx-val">10</strong></span>
-              <input id="remix-gfx" type="range" min="0" max="100" step="5" value="10">
-            </label>
+            <label class="field"><span>A-Roll %: <strong id="remix-aroll-val">40</strong></span><input id="remix-aroll" type="range" min="0" max="100" step="5" value="40"></label>
+            <label class="field"><span>B-Roll %: <strong id="remix-broll-val">50</strong></span><input id="remix-broll" type="range" min="0" max="100" step="5" value="50"></label>
+            <label class="field"><span>Gfx %: <strong id="remix-gfx-val">10</strong></span><input id="remix-gfx" type="range" min="0" max="100" step="5" value="10"></label>
           </div>
           <div class="field-row">
             <label class="field">
-              <span>Music Mode</span>
+              <span>Soundtrack</span>
               <select id="remix-music">
                 <option value="keep">Keep Base</option>
-                <option value="none">No Music (Pure Room Audio)</option>
+                <option value="none">No Music (Pure Room)</option>
                 <option value="subtle">Subtle Bed (-21 dB)</option>
                 <option value="beat-synced">Beat-Synced (-18 dB)</option>
               </select>
             </label>
-            <label class="field">
-              <span>Target LUFS: <strong id="remix-lufs-val">-14</strong></span>
-              <input id="remix-lufs" type="range" min="-16.5" max="-13.0" step="0.1" value="-14">
-            </label>
+            <label class="field"><span>Loudness: <strong id="remix-lufs-val">-14</strong> LUFS</span><input id="remix-lufs" type="range" min="-16.5" max="-13.0" step="0.1" value="-14"></label>
           </div>
           <label class="field">
-            <span>Caption Style</span>
+            <span>Caption Overlay</span>
             <select id="remix-caption">
               <option value="keep">Keep Base</option>
-              <option value="none">Off (No Captions)</option>
-              <option value="centered-box">Single Centered Black-Box Quote (V-14)</option>
-              <option value="single-word-pop">Single-Word Bold Pop (Ryan Magin)</option>
+              <option value="none">Off</option>
+              <option value="centered-box">Centered Black-Box Quote (V-14)</option>
+              <option value="single-word-pop">Single-Word Slam (Ryan Magin)</option>
               <option value="3-word-reels">3-Word Bold Safe-Zone (Viral Editz)</option>
               <option value="roast-notes">Dry Center Roast Notes (Emma)</option>
               <option value="diary-serif">Minimalist Diary Serif (Slow Cinema)</option>
             </select>
           </label>
-          <label class="field">
-            <span>Your Signature Twist / Brand Rules</span>
-            <textarea id="remix-notes" rows="3" placeholder="e.g. Always open on physical object, zero corporate buzzwords, keep natural room laughs..."></textarea>
-          </label>
+          <label class="field"><span>Your Handwritten Twist / Brand Rules</span><textarea id="remix-notes" rows="3" placeholder="e.g. open on real object, zero buzzwords, keep natural laughs..."></textarea></label>
           <div class="btn-row">
-            <button class="btn btn-cyan" id="remix-save-btn" type="button">★ Save to My Styles</button>
-            <button class="btn btn-ghost" id="remix-reset-btn" type="button">Reset</button>
+            <button class="btn-paper" id="remix-save-btn" type="button">★ Save to My Cuts</button>
+            <button class="btn-quiet" id="remix-reset-btn" type="button">Reset</button>
           </div>
         </div>
 
         <div class="remix-preview-col">
-          <div class="card">
+          <div class="panel">
             <div class="output-head">
               <div>
-                <h3 id="remix-live-title">Live Custom Preview</h3>
-                <p id="remix-live-sub">Drag any slider to watch your live monitor update instantly.</p>
+                <h3 id="remix-live-title">Live Monitor</h3>
+                <p id="remix-live-sub" class="muted-sm">Updates instantaneously as you twist knobs.</p>
               </div>
-              <span class="badge badge-id" id="remix-live-badge">CUSTOM</span>
+              <span class="tape-chip" id="remix-live-badge">CUSTOM</span>
             </div>
-            <div id="remix-live-monitor" class="remix-monitor-host"></div>
-            <div class="btn-row mt-16">
-              <button class="btn btn-cyan btn-sm" id="remix-copy-prompt" type="button">Copy My Prompt</button>
-              <button class="btn btn-ghost btn-sm" id="remix-copy-skill" type="button">Copy My SKILL.md</button>
-              <button class="btn btn-ghost btn-sm" id="remix-dl-sh" type="button">Download .sh</button>
-              <button class="btn btn-ghost btn-sm" id="remix-dl-edl" type="button">Download .edl</button>
-              <button class="btn btn-ghost btn-sm" id="remix-dl-json" type="button">Download .json</button>
+            <div id="remix-live-monitor" class="remix-monitor-bay"></div>
+            <div class="btn-row mt-14">
+              <button class="btn-paper" id="remix-copy-prompt" type="button">Copy Prompt</button>
+              <button class="btn-quiet" id="remix-copy-skill" type="button">Copy SKILL.md</button>
+              <button class="btn-quiet" id="remix-dl-sh" type="button">.sh</button>
+              <button class="btn-quiet" id="remix-dl-edl" type="button">.edl</button>
+              <button class="btn-quiet" id="remix-dl-json" type="button">.json</button>
             </div>
           </div>
-          <div class="card">
-            <h4 style="margin-bottom:8px">Generated AI Edit Prompt Preview</h4>
+          <div class="panel">
+            <h4 class="mono-label">Generated AI Edit Prompt</h4>
             <pre class="code-box code-box-sm" id="remix-prompt-out"></pre>
           </div>
         </div>
       </div>
 
-      <div class="subhead-row mt-24">
-        <h2>My Saved Styles (<span id="saved-shelf-count">0</span>)</h2>
-        <span class="muted" style="font-size:12px">Saved locally on this device — also appear on the Live Wall &amp; in Plan &amp; Generate.</span>
+      <div class="subhead-row mt-28">
+        <h2>My Saved Cuts (<span id="saved-shelf-count">0</span>)</h2>
+        <span class="hand-margin">stored on this machine · live on the wall too</span>
       </div>
       <div id="my-styles-shelf" class="styles-grid"></div>
     </section>
 
-    <!-- VIEW 4: PLAN & GENERATE -->
+    <!-- VIEW 4: PLAN -->
     <section id="view-planner" class="view" hidden>
       <div class="section-header">
-        <div class="eyebrow">PRE-SHOOT &amp; POST-PRODUCTION GENERATOR</div>
-        <h1>Plan a Vlog or Generate Executable AI Assets</h1>
-        <p class="hero-sub">Supports all 28 built-in styles AND your custom saved <strong>My Styles</strong>.</p>
+        <div class="eyebrow">SHOOT SHEET &amp; EXPORT</div>
+        <h1>Plan the shoot, hand the rest to <em>AI</em>.</h1>
+        <p class="hero-sub">Scale any built-in reel or your saved custom cuts to an exact runtime — outputs prompt, beat sheet, JSON, Resolve `.edl`, and FFmpeg `.sh`.</p>
       </div>
 
       <div class="planner-layout">
-        <div class="planner-form card">
-          <label class="field">
-            <span>Vlog Style (Built-In or My Styles)</span>
-            <select id="plan-style"></select>
-          </label>
-          <label class="field">
-            <span>Vlog Topic / Premise</span>
-            <input id="plan-topic" type="text" value="Shipping a new AI tool in 24 hours">
-          </label>
+        <div class="panel planner-form">
+          <label class="field"><span>Style</span><select id="plan-style"></select></label>
+          <label class="field"><span>Episode Topic</span><input id="plan-topic" type="text" value="Shipping a new AI tool in 24 hours"></label>
           <div class="field-row">
+            <label class="field"><span>Runtime (sec)</span><input id="plan-duration" type="number" min="10" max="3600" step="5" value="480"></label>
             <label class="field">
-              <span>Target Runtime (seconds)</span>
-              <input id="plan-duration" type="number" min="10" max="3600" step="5" value="480">
-            </label>
-            <label class="field">
-              <span>AI Editing Tool Target</span>
+              <span>Tool Target</span>
               <select id="plan-tool">
-                <option value="generic">Generic AI Agent (Claude / Codex / GPT)</option>
-                <option value="agentic-cuts">Agentic Cuts + HyperFrames</option>
-                <option value="ffmpeg">FFmpeg CLI Pipeline</option>
-                <option value="descript">Descript / Text-Based Editor</option>
-                <option value="resolve-premiere">DaVinci Resolve / Premiere XML/EDL</option>
-                <option value="agent-skill-md">Drop-In Agent SKILL.md</option>
+                <option value="generic">Generic AI Agent</option>
+                <option value="agentic-cuts">Agentic Cuts / HyperFrames</option>
+                <option value="ffmpeg">FFmpeg CLI</option>
+                <option value="descript">Descript</option>
+                <option value="resolve-premiere">Resolve / Premiere</option>
+                <option value="agent-skill-md">Drop-in SKILL.md</option>
                 <option value="cmx-edl">CMX 3600 .EDL</option>
               </select>
             </label>
           </div>
-          <label class="field">
-            <span>Clips, Transcript Lines, or Notes (auto-mapped to beats)</span>
-            <textarea id="plan-notes" rows="4" placeholder="Paste rough clip bullets or transcript lines (one per line)..."></textarea>
-          </label>
-          <div class="planner-presets">
-            <span class="muted-label">Quick runtime presets:</span>
-            <button class="pill" data-dur="28" type="button">28s Reel</button>
-            <button class="pill" data-dur="60" type="button">60s Short</button>
-            <button class="pill" data-dur="260" type="button">4:20 Dobrik</button>
-            <button class="pill" data-dur="480" type="button">8 min</button>
-            <button class="pill" data-dur="720" type="button">12 min</button>
+          <label class="field"><span>Clips / Transcript Lines</span><textarea id="plan-notes" rows="4" placeholder="Paste rough clip bullets (one per line)..."></textarea></label>
+          <div class="btn-row">
+            <button class="ftab" data-dur="28" type="button">28s</button>
+            <button class="ftab" data-dur="60" type="button">60s</button>
+            <button class="ftab" data-dur="260" type="button">4:20</button>
+            <button class="ftab" data-dur="480" type="button">8m</button>
+            <button class="ftab" data-dur="720" type="button">12m</button>
           </div>
           <div class="planner-stats" id="plan-stats"></div>
         </div>
 
         <div class="planner-outputs">
-          <div class="output-card card">
-            <div class="output-head">
-              <div><h3>1. Filled-In AI Edit Prompt</h3><p>Paste straight into Claude, Codex, ChatGPT, or your editing agent.</p></div>
-              <button class="btn btn-cyan btn-sm" id="copy-plan-prompt-btn" type="button">Copy Prompt</button>
-            </div>
+          <div class="panel">
+            <div class="output-head"><div><h3>1. AI Edit Prompt</h3><p class="muted-sm">Paste directly into Claude, Codex, or ChatGPT.</p></div><button class="btn-paper" id="copy-plan-prompt-btn" type="button">Copy Prompt</button></div>
             <pre class="code-box" id="plan-prompt-out"></pre>
           </div>
-          <div class="output-card card">
-            <div class="output-head">
-              <div><h3>2. Timestamped Beat Sheet &amp; Phone Shot List</h3><p>Scaled to your exact runtime.</p></div>
-              <button class="btn btn-ghost btn-sm" id="copy-plan-beats-btn" type="button">Copy Markdown</button>
-            </div>
+          <div class="panel">
+            <div class="output-head"><div><h3>2. Beat Sheet</h3><p class="muted-sm">Scaled timestamps for phone reference while shooting.</p></div><button class="btn-quiet" id="copy-plan-beats-btn" type="button">Copy Markdown</button></div>
             <div id="plan-beats-visual" class="plan-beats-visual"></div>
           </div>
-          <div class="output-card card">
-            <div class="output-head">
-              <div><h3>3. Scaled Edit Spec JSON</h3><p>Exact parameters for scripts and MCP workflows.</p></div>
-              <div class="btn-row">
-                <button class="btn btn-ghost btn-sm" id="copy-plan-json-btn" type="button">Copy JSON</button>
-                <button class="btn btn-ghost btn-sm" id="download-plan-json-btn" type="button">Download .json</button>
-              </div>
-            </div>
+          <div class="panel">
+            <div class="output-head"><div><h3>3. Scaled Spec JSON</h3><p class="muted-sm">Structured ruleset for automated pipelines.</p></div><div class="btn-row"><button class="btn-quiet" id="copy-plan-json-btn" type="button">Copy</button><button class="btn-quiet" id="download-plan-json-btn" type="button">.json</button></div></div>
             <pre class="code-box code-box-sm" id="plan-json-out"></pre>
           </div>
-          <div class="output-card card">
-            <div class="output-head">
-              <div><h3>4. Resolve / Premiere `.edl` &amp; FFmpeg `.sh`</h3><p>Ready for direct NLE import or CLI run.</p></div>
-              <div class="btn-row">
-                <button class="btn btn-ghost btn-sm" id="copy-plan-edl-btn" type="button">Copy .edl</button>
-                <button class="btn btn-ghost btn-sm" id="download-plan-edl-btn" type="button">Download .edl</button>
-                <button class="btn btn-ghost btn-sm" id="download-plan-sh-btn" type="button">Download .sh</button>
-              </div>
-            </div>
+          <div class="panel">
+            <div class="output-head"><div><h3>4. Resolve `.edl` &amp; FFmpeg `.sh`</h3><p class="muted-sm">Import directly into your NLE or terminal.</p></div><div class="btn-row"><button class="btn-quiet" id="copy-plan-edl-btn" type="button">Copy .edl</button><button class="btn-quiet" id="download-plan-edl-btn" type="button">.edl</button><button class="btn-quiet" id="download-plan-sh-btn" type="button">.sh</button></div></div>
             <pre class="code-box code-box-sm" id="plan-edl-out"></pre>
           </div>
         </div>
@@ -404,71 +319,62 @@
     <!-- VIEW 5: COMPARE -->
     <section id="view-compare" class="view" hidden>
       <div class="section-header">
-        <div class="eyebrow">SIDE-BY-SIDE TELEMETRY</div>
-        <h1>Compare Any Two Styles (Built-In or Custom)</h1>
+        <div class="eyebrow">SIDE BY SIDE</div>
+        <h1>Compare two <em>timelines</em>.</h1>
       </div>
-      <div class="compare-selectors card">
-        <label class="field"><span>Style A</span><select id="compare-a"></select></label>
-        <label class="field"><span>Style B</span><select id="compare-b"></select></label>
+      <div class="panel compare-selectors">
+        <label class="field"><span>Reel A</span><select id="compare-a"></select></label>
+        <label class="field"><span>Reel B</span><select id="compare-b"></select></label>
       </div>
-      <div id="compare-diff-banner" class="diff-banner card"></div>
+      <div id="compare-diff-banner" class="diff-banner"></div>
       <div id="compare-grid" class="compare-grid"></div>
     </section>
 
     <!-- VIEW 6: MCP & AGENTS -->
     <section id="view-mcp" class="view" hidden>
       <div class="section-header">
-        <div class="eyebrow">PUBLIC REMOTE MCP SERVER (9 TOOLS · 60 RESOURCES)</div>
-        <h1>Connect Any AI Agent to Vlog Studio v3</h1>
-        <p class="hero-sub">Zero auth required, open CORS, programmatic creator directory, vlogging history, style remixer, and live test runner.</p>
+        <div class="eyebrow">PUBLIC REMOTE MCP · 9 TOOLS · 60 RESOURCES</div>
+        <h1>Plug your <em>agent</em> straight into the studio.</h1>
+        <p class="hero-sub">Zero auth, open CORS, deterministic edit templates, creator history, and programmatic style remixing.</p>
       </div>
 
       <div class="mcp-grid">
-        <div class="card mcp-card">
-          <div class="output-head">
-            <div><h3>Remote MCP Server (Streamable HTTP)</h3><p>Works with Claude Code, Cursor, Codex, and Antigravity.</p></div>
-            <button class="btn btn-cyan btn-sm" id="mcp-copy-endpoint" type="button">Copy URL</button>
-          </div>
+        <div class="panel">
+          <div class="output-head"><div><h3>Remote MCP Endpoint</h3><p class="muted-sm">Streamable HTTP JSON-RPC 2.0</p></div><button class="btn-paper" id="mcp-copy-endpoint" type="button">Copy URL</button></div>
           <code class="mono-block">https://vlog.dreytools.com/mcp</code>
-          <div class="output-head mt-16">
-            <h4>Claude Code CLI (One-Liner)</h4>
-            <button class="btn btn-ghost btn-sm" id="mcp-copy-cli" type="button">Copy CLI</button>
-          </div>
+          <div class="output-head mt-14"><h4 class="mono-label">Claude Code CLI</h4><button class="btn-quiet" id="mcp-copy-cli" type="button">Copy</button></div>
           <code class="mono-block" id="mcp-cli-cmd">claude mcp add --transport http vlog-library https://vlog.dreytools.com/mcp</code>
-          <div class="output-head mt-16">
-            <h4>Client Config JSON</h4>
-            <button class="btn btn-ghost btn-sm" id="mcp-copy-config" type="button">Copy Config</button>
-          </div>
+          <div class="output-head mt-14"><h4 class="mono-label">Client Config JSON</h4><button class="btn-quiet" id="mcp-copy-config" type="button">Copy</button></div>
           <pre class="code-box code-box-sm" id="mcp-config-box"></pre>
         </div>
 
-        <div class="card mcp-card">
-          <h3>9 Built-In MCP Tools</h3>
+        <div class="panel">
+          <h3>9 Tools</h3>
           <ul class="tool-list">
-            <li><code>list_vlog_styles</code> — Filter 28 styles by family, era, creator, aspect, pacing, or AI tier.</li>
-            <li><code>get_vlog_style</code> — Full analyzed dossier (Markdown or JSON) for <code>V-01..V-28</code>.</li>
-            <li><code>recommend_vlog_style</code> — Score top 3 formats from gear, energy, runtime &amp; goal.</li>
-            <li><code>generate_vlog_plan</code> — Timestamped beat sheet + hooks + shot list + filled prompt.</li>
-            <li><code>get_ai_edit_template</code> — Deterministic edit prompt across 7 tool targets.</li>
-            <li><code>get_executable_assets</code> — FFmpeg <code>.sh</code>, <code>SKILL.md</code>, CMX <code>.edl</code>, hooks &amp; packaging.</li>
-            <li><code>list_vlog_creators_and_history</code> — 2005–2026 eras + 18 iconic vloggers &amp; filmmakers.</li>
-            <li><code>remix_vlog_style</code> — Blend 2 creators &amp; customize cuts, audio, captions &amp; brand twist.</li>
-            <li><code>compare_vlog_styles</code> — Compare 2–5 styles side-by-side with key differences.</li>
+            <li><code>list_vlog_styles</code> — Filter 28 styles by creator, era, frame, pace, or AI tier.</li>
+            <li><code>get_vlog_style</code> — Full analyzed dossier (Markdown/JSON).</li>
+            <li><code>recommend_vlog_style</code> — Top 3 matches from gear, pace &amp; goal.</li>
+            <li><code>generate_vlog_plan</code> — Timestamped beat sheet + hooks + shot list.</li>
+            <li><code>get_ai_edit_template</code> — Prompt tailored across 7 workflows.</li>
+            <li><code>get_executable_assets</code> — FFmpeg <code>.sh</code>, <code>SKILL.md</code>, CMX <code>.edl</code>, hooks.</li>
+            <li><code>list_vlog_creators_and_history</code> — 6 eras + 18 iconic creators.</li>
+            <li><code>remix_vlog_style</code> — Blend 2 creators &amp; customize rules live.</li>
+            <li><code>compare_vlog_styles</code> — Compare 2–5 styles side-by-side.</li>
           </ul>
         </div>
 
-        <div class="card mcp-card mcp-wide">
+        <div class="panel mcp-wide">
           <div class="output-head">
-            <div><h3>Live MCP Playground (Hits <code>POST /mcp</code> Directly)</h3><p>Test any of the 9 tools right here and inspect real JSON-RPC 2.0 responses.</p></div>
-            <button class="btn btn-cyan btn-sm" id="mcp-run-btn" type="button">Run Live against /mcp</button>
+            <div><h3>Live MCP Playground</h3><p class="muted-sm">Sends a real <code>POST /mcp</code> request from your browser.</p></div>
+            <button class="btn-paper" id="mcp-run-btn" type="button">Run Live Call</button>
           </div>
           <div class="playground-grid">
             <div class="playground-inputs">
               <label class="field">
-                <span>MCP Tool</span>
+                <span>Tool</span>
                 <select id="mcp-play-tool">
-                  <option value="list_vlog_creators_and_history">list_vlog_creators_and_history</option>
                   <option value="remix_vlog_style">remix_vlog_style</option>
+                  <option value="list_vlog_creators_and_history">list_vlog_creators_and_history</option>
                   <option value="compare_vlog_styles">compare_vlog_styles</option>
                   <option value="list_vlog_styles">list_vlog_styles</option>
                   <option value="get_vlog_style">get_vlog_style</option>
@@ -478,39 +384,34 @@
                   <option value="get_executable_assets">get_executable_assets</option>
                 </select>
               </label>
-              <label class="field">
-                <span>Arguments (JSON)</span>
-                <textarea id="mcp-play-args" rows="6"></textarea>
-              </label>
+              <label class="field"><span>Arguments (JSON)</span><textarea id="mcp-play-args" rows="6"></textarea></label>
             </div>
-            <div class="playground-output">
-              <div class="field">
-                <span id="mcp-play-status">Live JSON-RPC Response</span>
-                <pre class="code-box code-box-sm" id="mcp-play-out">Click "Run Live against /mcp" to execute a real JSON-RPC 2.0 call.</pre>
-              </div>
+            <div class="field">
+              <span id="mcp-play-status">Response</span>
+              <pre class="code-box code-box-sm" id="mcp-play-out">Click "Run Live Call" to test the remote MCP server.</pre>
             </div>
           </div>
         </div>
 
-        <div class="card mcp-card mcp-wide">
-          <h3>Direct AI-Readable HTTP Endpoints (Public · CORS Open)</h3>
+        <div class="panel mcp-wide">
+          <h3>Public HTTP Endpoints (Open CORS)</h3>
           <div class="endpoint-table">
-            <div class="ep-row"><code>GET /llms.txt</code><span>Concise agent index of all 28 IDs, 9 MCP tools &amp; links</span><a href="/llms.txt" target="_blank" rel="noopener">Open</a></div>
-            <div class="ep-row"><code>GET /creators.json</code><span>2005–2026 eras + 18 famous vloggers &amp; filmmakers JSON</span><a href="/creators.json" target="_blank" rel="noopener">Open</a></div>
-            <div class="ep-row"><code>GET /history.md</code><span>Readable History of Vlogging &amp; Creator DNA Markdown</span><a href="/history.md" target="_blank" rel="noopener">Open</a></div>
-            <div class="ep-row"><code>GET /api/remix</code><span>Programmatic style remixer (<code>?base=V-01&amp;blend=V-25&amp;name=My+Vlog</code>)</span><a href="/api/remix?base=V-01&blend=V-25&name=My+Kinetic+Vlog" target="_blank" rel="noopener">Try Remix</a></div>
-            <div class="ep-row"><code>GET /api/compare</code><span>Compare matrix (<code>?ids=V-01,V-20,V-25</code>)</span><a href="/api/compare?ids=V-01,V-20,V-25" target="_blank" rel="noopener">Try Compare</a></div>
-            <div class="ep-row"><code>GET /styles/:id.md</code><span>Markdown dossier (e.g. <code>/styles/V-25.md</code> Ryan Magin)</span><a href="/styles/V-25.md" target="_blank" rel="noopener">Open V-25</a></div>
-            <div class="ep-row"><code>GET /skills/:id.md</code><span>Drop-in Agent SKILL.md rule card</span><a href="/skills/V-26.md" target="_blank" rel="noopener">Open V-26</a></div>
-            <div class="ep-row"><code>GET /scripts/:id.sh</code><span>Runnable FFmpeg bash starter</span><a href="/scripts/V-14.sh" target="_blank" rel="noopener">Open V-14</a></div>
-            <div class="ep-row"><code>GET /edl/:id.edl</code><span>CMX 3600 .EDL timeline for Resolve / Premiere</span><a href="/edl/V-28.edl" target="_blank" rel="noopener">Open V-28</a></div>
+            <div class="ep-row"><code>GET /llms.txt</code><span>Index of all 28 styles &amp; 9 MCP tools</span><a href="/llms.txt" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /creators.json</code><span>2005–2026 eras + 18 creators JSON</span><a href="/creators.json" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /history.md</code><span>History of vlogging Markdown</span><a href="/history.md" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /api/remix</code><span>Programmatic style remixer</span><a href="/api/remix?base=V-01&blend=V-25&name=My+Kinetic+Vlog" target="_blank" rel="noopener">Try</a></div>
+            <div class="ep-row"><code>GET /api/compare</code><span>Side-by-side compare JSON</span><a href="/api/compare?ids=V-01,V-20,V-25" target="_blank" rel="noopener">Try</a></div>
+            <div class="ep-row"><code>GET /styles/:id.md</code><span>Dossier (e.g. V-25 Ryan Magin)</span><a href="/styles/V-25.md" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /skills/:id.md</code><span>Drop-in Agent SKILL.md</span><a href="/skills/V-26.md" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /scripts/:id.sh</code><span>FFmpeg bash starter</span><a href="/scripts/V-14.sh" target="_blank" rel="noopener">Open</a></div>
+            <div class="ep-row"><code>GET /edl/:id.edl</code><span>CMX 3600 .EDL timeline</span><a href="/edl/V-28.edl" target="_blank" rel="noopener">Open</a></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- STYLE DOSSIER MODAL -->
+  <!-- SCREENING ROOM DOSSIER MODAL -->
   <div id="dossier-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="dossier-title">
     <div class="modal-panel">
       <div class="modal-header">
@@ -519,34 +420,33 @@
           <h2 id="dossier-title"></h2>
           <p id="dossier-tagline" class="muted"></p>
         </div>
-        <button class="btn btn-ghost btn-sm" id="close-modal-btn" type="button" aria-label="Close dossier">ESC · Close</button>
+        <button class="btn-quiet" id="close-modal-btn" type="button">ESC · Close</button>
       </div>
 
       <div class="modal-copy-bar">
-        <button class="btn btn-cyan btn-sm" id="modal-copy-prompt" type="button">Copy As-Is Prompt</button>
-        <button class="btn btn-ghost btn-sm" id="modal-make-mine" type="button">✦ Make It Mine</button>
-        <button class="btn btn-ghost btn-sm" id="modal-copy-skill" type="button">Copy Skill .md</button>
-        <button class="btn btn-ghost btn-sm" id="modal-copy-shoot" type="button">Copy Shoot List</button>
-        <button class="btn btn-ghost btn-sm" id="modal-watch-yt" type="button">Watch Creator ↗</button>
-        <button class="btn btn-ghost btn-sm" id="modal-open-planner" type="button">Open in Planner</button>
+        <button class="btn-paper" id="modal-copy-prompt" type="button">Copy Prompt</button>
+        <button class="btn-quiet" id="modal-make-mine" type="button">Make It Mine →</button>
+        <button class="btn-quiet" id="modal-copy-skill" type="button">SKILL.md</button>
+        <button class="btn-quiet" id="modal-copy-shoot" type="button">Shoot List</button>
+        <button class="btn-quiet" id="modal-watch-yt" type="button">YouTube ↗</button>
+        <button class="btn-quiet" id="modal-open-planner" type="button">Open in Plan</button>
       </div>
 
       <div class="dossier-stage">
         <div class="stage-timeline">
           <div class="stage-head">
-            <span class="eyebrow">INTERACTIVE NARRATIVE SPINE (CLICK ANY BEAT)</span>
+            <span class="eyebrow" style="margin:0">TIMELINE BEATS</span>
             <span class="mono-meta" id="dossier-runtime-meta"></span>
           </div>
           <div id="dossier-timeline-bar" class="timeline-bar timeline-bar-lg"></div>
           <div id="dossier-beat-detail" class="beat-detail-box"></div>
         </div>
-
         <div class="stage-frame-box">
           <div class="sim-header">
-            <span class="eyebrow" style="margin:0">LIVE PACING SIMULATOR</span>
+            <span class="eyebrow" style="margin:0">SCREENING MONITOR</span>
             <div class="btn-row">
-              <button class="btn btn-cyan btn-sm" id="sim-toggle-btn" type="button">▶ Play Cut Rhythm</button>
-              <button class="btn btn-ghost btn-sm" id="sim-speed-btn" type="button">1x</button>
+              <button class="btn-quiet" id="sim-toggle-btn" type="button">❚❚ Pause</button>
+              <button class="btn-quiet" id="sim-speed-btn" type="button">1x</button>
             </div>
           </div>
           <div id="dossier-frame-preview" class="frame-preview"></div>
@@ -554,11 +454,11 @@
       </div>
 
       <div class="dossier-tabs" role="tablist">
-        <button class="dtab is-active" data-dtab="breakdown" type="button">Full Breakdown</button>
-        <button class="dtab" data-dtab="ai-template" type="button">AI Edit Template</button>
-        <button class="dtab" data-dtab="exports" type="button">Executable Exports</button>
-        <button class="dtab" data-dtab="preshoot" type="button">Pre-Shoot List</button>
-        <button class="dtab" data-dtab="raw-json" type="button">Raw JSON &amp; Links</button>
+        <button class="dtab is-active" data-dtab="breakdown" type="button">Breakdown</button>
+        <button class="dtab" data-dtab="ai-template" type="button">AI Template</button>
+        <button class="dtab" data-dtab="exports" type="button">Exports (.sh/.md/.edl)</button>
+        <button class="dtab" data-dtab="preshoot" type="button">Shoot List</button>
+        <button class="dtab" data-dtab="raw-json" type="button">Raw JSON</button>
       </div>
 
       <div id="dossier-tab-body" class="dossier-tab-body"></div>
@@ -566,14 +466,12 @@
   </div>
 
   <footer class="site-footer">
-    <div>
-      <strong>Vlog Studio v3</strong> · 28 creator-backed live vlog templates · <strong>Viral Editz</strong> &amp; <strong>dreytools.com</strong>
-    </div>
+    <div><strong>Vlog Studio</strong> · <em>Viral Editz</em> · dreytools.com</div>
     <div class="footer-links">
-      <a href="/mcp" target="_blank" rel="noopener">MCP (9 Tools)</a>
-      <a href="/creators.json" target="_blank" rel="noopener">creators.json</a>
-      <a href="/history.md" target="_blank" rel="noopener">history.md</a>
-      <a href="https://github.com/viraleditz/vlog-library" target="_blank" rel="noopener">GitHub (viraleditz/vlog-library)</a>
+      <a href="/mcp" target="_blank" rel="noopener">MCP</a>
+      <a href="/creators.json" target="_blank" rel="noopener">Archive</a>
+      <a href="/history.md" target="_blank" rel="noopener">History</a>
+      <a href="https://github.com/viraleditz/vlog-library" target="_blank" rel="noopener">viraleditz/vlog-library</a>
     </div>
   </footer>
 
