@@ -1,5 +1,5 @@
 // Single source of truth for Vlog Studio (vlog.dreytools.com) — Viral Editz.
-// 6 style families, 24 deeply analyzed vlog styles (V-01 through V-24).
+// 6 style families, 28 deeply analyzed creator-backed vlog styles (V-01 through V-28).
 
 export const FAMILIES = [
   {
@@ -295,6 +295,41 @@ export const STYLES = [
       "title_formula": "[Action / Mission] in [City / Time Limit] (e.g. '24 Hours Fixing My Studio in NYC')",
       "thumbnail_formula": "Wide environmental action shot mid-movement + 2-word punchy upper-left context",
       "first_5s_match": "First frame must show physical forward movement matching the title's location/mission."
+    },
+    "era": "2015-2019-cinematic",
+    "creators": {
+      "primary": "Casey Neistat",
+      "also_like": [
+        "Jesse Driftwood",
+        "Dan Mace"
+      ],
+      "role": "Cinematic Daily Vlogger",
+      "youtube_url": "https://www.youtube.com/@casey",
+      "why_famous": "Invented modern cinematic daily vlogging using 3-act micro-stories, timelapses, and kinetic NYC movement.",
+      "signature_moves": [
+        "Whip-pan match cuts",
+        "Sunglasses/wide-angle framing",
+        "Marker-pen cardboard notes",
+        "Street-ambience boom-bap beds"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "CASEY NYC",
+      "palette": [
+        "#0E1628",
+        "#223456",
+        "#F59E0B"
+      ],
+      "archetype": "skyline-whip",
+      "motion_fx": "whip-pan",
+      "demo_caption": "NYC · 08:14 AM",
+      "demo_hud": "2.6s ASL · 24FPS",
+      "shots": [
+        "WIDE · BOOSTED BOARD TRACK",
+        "WHIP · SUBWAY TRANSIT",
+        "DETAIL · STUDIO COFFEE",
+        "A-ROLL · SUNGLASSES THESIS"
+      ]
     }
   },
   {
@@ -541,6 +576,41 @@ export const STYLES = [
       "title_formula": "quiet [routine/season/reset] vlog · [specific feeling or anchor] (lowercase/calm tone)",
       "thumbnail_formula": "Warm golden-hour or window-lit still-life frame with calm negative space, zero clickbait text",
       "first_5s_match": "Match thumbnail lighting & calm temperature in the very first 5-second tripod frame."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Life of Riza",
+      "also_like": [
+        "Haegreendal",
+        "Nami's Life"
+      ],
+      "role": "Slow Cinema Vlogger",
+      "youtube_url": "https://www.youtube.com/@lifeofriza",
+      "why_famous": "Turned quiet routines, locked tripod light, and soft diary subtitles into deeply comforting cinema.",
+      "signature_moves": [
+        "Locked morning light frames",
+        "Pure ASMR Foley",
+        "35%+ silent breathing space",
+        "Poetic lower-center subtitles"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "SLOW CINEMA",
+      "palette": [
+        "#1B1A16",
+        "#312C23",
+        "#EAB308"
+      ],
+      "archetype": "window-steam",
+      "motion_fx": "slow-drift",
+      "demo_caption": "6:14 am. starting slower today.",
+      "demo_hud": "7.5s ASL · -16 LUFS",
+      "shots": [
+        "TRIPOD · WINDOW SUNBEAM",
+        "MACRO · KETTLE STEAM",
+        "WIDE · QUIET DESK",
+        "DETAIL · RAIN ON GLASS"
+      ]
     }
   },
   {
@@ -790,6 +860,41 @@ export const STYLES = [
       "title_formula": "Why [Surprising Reality] / How [Specific Subject] Actually Works",
       "thumbnail_formula": "High-contrast documentary subject + 1 sharp visual proof artifact (chart, receipt, object)",
       "first_5s_match": "Open on the exact tension/question implied by the thumbnail within 5 seconds."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Johnny Harris",
+      "also_like": [
+        "Cleo Abram",
+        "Vox Borders"
+      ],
+      "role": "Visual Essay Filmmaker",
+      "youtube_url": "https://www.youtube.com/@johnnyharris",
+      "why_famous": "Blended personal field vlogging with animated maps, receipts, and Netflix-grade documentary pacing.",
+      "signature_moves": [
+        "Animated map callouts",
+        "Multi-act tension stems",
+        "Key-lit thesis A-roll",
+        "Highlighted document proof"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "MINI-DOC",
+      "palette": [
+        "#0D1720",
+        "#192F42",
+        "#22D3EE"
+      ],
+      "archetype": "map-doc",
+      "motion_fx": "split-morph",
+      "demo_caption": "CH 01 · THE HIDDEN COST",
+      "demo_hud": "4.1s ASL · 3 STEMS",
+      "shots": [
+        "MAP · ROUTE HIGHLIGHT",
+        "A-ROLL · KEY-LIT THESIS",
+        "DOC · RECEIPT ZOOM",
+        "FIELD · OBSERVATIONAL"
+      ]
     }
   },
   {
@@ -1040,6 +1145,41 @@ export const STYLES = [
       "title_formula": "I Built [Specific Outcome] in [Timeframe] (Honest Numbers / Live Launch)",
       "thumbnail_formula": "Founder + clean readable UI/metric card (max 3 words, high contrast)",
       "first_5s_match": "Show the real product/problem from the thumbnail immediately in second 1–4."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Marc Lou",
+      "also_like": [
+        "Indie Hackers",
+        "Drey Thomas"
+      ],
+      "role": "Build-in-Public Founder",
+      "youtube_url": "https://www.youtube.com/@marclouvion",
+      "why_famous": "Makes shipping software, real metrics, bugs, and launches transparent and addictive to watch.",
+      "signature_moves": [
+        "Live screen proof every 5s",
+        "IRL coffee reset breaks",
+        "Error-to-deploy tension",
+        "Clean metric pills"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "BUILD LOG",
+      "palette": [
+        "#0C1322",
+        "#17253B",
+        "#22D3EE"
+      ],
+      "archetype": "desk-screen",
+      "motion_fx": "split-morph",
+      "demo_caption": "DEPLOY: v2.0 LIVE",
+      "demo_hud": "3.4s ASL · 30% GFX",
+      "shots": [
+        "A-ROLL · DESK STAKE",
+        "SCREEN · 140% UI ZOOM",
+        "IRL · COFFEE WALK",
+        "PAYOFF · LIVE METRIC"
+      ]
     }
   },
   {
@@ -1289,6 +1429,41 @@ export const STYLES = [
       "title_formula": "24 Hours to [High-Stakes Goal] (Before [Hard Deadline])",
       "thumbnail_formula": "Big bold timer badge ('24:00:00' or '00:12 LEFT') + exhausted/focused creator + result preview",
       "first_5s_match": "Show the clock starting and flash the hardest mid-sprint moment within 5 seconds."
+    },
+    "era": "2017-2021-squad-hypercut",
+    "creators": {
+      "primary": "Airrack",
+      "also_like": [
+        "MrBeast Challenges",
+        "24H Builders"
+      ],
+      "role": "Timed Sprint Creator",
+      "youtube_url": "https://www.youtube.com/@airrack",
+      "why_famous": "Proved a relentless ticking clock turns any ambitious build or mission into must-finish drama.",
+      "signature_moves": [
+        "Persistent countdown timer",
+        "EXIF hour-jump cards",
+        "2 AM slump pivot",
+        "Final buzzer reveal"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "24H SPRINT",
+      "palette": [
+        "#1B1012",
+        "#341B21",
+        "#FB7185"
+      ],
+      "archetype": "countdown-sprint",
+      "motion_fx": "smash-cut",
+      "demo_caption": "HOUR 19 · 05:12 LEFT",
+      "demo_hud": "2.5s ASL · TIMER ON",
+      "shots": [
+        "HOOK · STOPWATCH START",
+        "TIMELAPSE · 12X DESK",
+        "2AM · TIRED CHECK-IN",
+        "PAYOFF · 00:00 BUZZER"
+      ]
     }
   },
   {
@@ -1524,6 +1699,41 @@ export const STYLES = [
       "title_formula": "A Realistic Day in My Life as a [Role] ([Specific Anchor/Season])",
       "thumbnail_formula": "Clean bright 3-photo collage or single crisp desk-to-street frame, zero clutter",
       "first_5s_match": "Open with crisp morning light + the 1-line focus of the day."
+    },
+    "era": "2013-2016-daily",
+    "creators": {
+      "primary": "Matt D'Avella",
+      "also_like": [
+        "Ali Abdaal",
+        "Minimalist Creators"
+      ],
+      "role": "Routine & Habit Filmmaker",
+      "youtube_url": "https://www.youtube.com/@mattdavella",
+      "why_famous": "Elevated realistic day-in-the-life routines with clean minimalist cinematography and one cohesive theme.",
+      "signature_moves": [
+        "3-shot B-roll triplets",
+        "Daylight skin tones",
+        "Subtle time-of-day pills",
+        "Dry understated wit"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "ROUTINE",
+      "palette": [
+        "#121821",
+        "#202A36",
+        "#34D399"
+      ],
+      "archetype": "routine-grid",
+      "motion_fx": "slow-drift",
+      "demo_caption": "07:30 AM · DEEP WORK",
+      "demo_hud": "3.8s ASL · 3-SHOTS",
+      "shots": [
+        "WIDE · STUDIO MORNING",
+        "DETAIL · ESPRESSO PRESS",
+        "OVER-SHDR · PLANNING",
+        "OUTDOOR · MIDDAY RESET"
+      ]
     }
   },
   {
@@ -1774,6 +1984,41 @@ export const STYLES = [
       "title_formula": "I Tried [Clear Quest] With [Hard Constraint]!",
       "thumbnail_formula": "Expressive face + unmistakable visual constraint (dollar bill, map line, empty tank) + short 2–3 word hook",
       "first_5s_match": "Pay off the thumbnail curiosity inside 5 seconds with high-stakes motion or the core rule."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Ryan Trahan",
+      "also_like": [
+        "Jet Lag: The Game",
+        "MrBeast"
+      ],
+      "role": "High-Retention Quest Master",
+      "youtube_url": "https://www.youtube.com/@ryantrahan",
+      "why_famous": "Turned low-budget constraints ($0.01 / cross-country quests) into viral Netflix-level open-loop storytelling.",
+      "signature_moves": [
+        "In-medias-res cold open",
+        "Live quest HUD/counter",
+        "Open loops every 90s",
+        "Silence drop on twists"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "QUEST ARC",
+      "palette": [
+        "#141914",
+        "#233223",
+        "#F59E0B"
+      ],
+      "archetype": "quest-hud",
+      "motion_fx": "smash-cut",
+      "demo_caption": "BUDGET LEFT: $0.01",
+      "demo_hud": "2.7s ASL · OPEN LOOP",
+      "shots": [
+        "HOOK · CRISIS TEASE",
+        "HUD · QUEST RULES",
+        "FIELD · STRANGER ASK",
+        "PAYOFF · FINISH LINE"
+      ]
     }
   },
   {
@@ -2022,6 +2267,41 @@ export const STYLES = [
       "title_formula": "We [Did Chaotic Group Bet / Trip] And Everything Went Wrong",
       "thumbnail_formula": "3+ authentic laughing/shocked faces in one wide chaotic frame (real moment, not fake YouTube O-face)",
       "first_5s_match": "Cold open with a real unscripted laugh/chaos moment in the first 5 seconds."
+    },
+    "era": "2017-2021-squad-hypercut",
+    "creators": {
+      "primary": "Beta Squad",
+      "also_like": [
+        "SIDEMEN",
+        "AMP"
+      ],
+      "role": "Crew Comedy Vloggers",
+      "youtube_url": "https://www.youtube.com/@BetaSquad",
+      "why_famous": "Showed how multi-mic chemistry, reaction faces, and fast smash-cuts turn friend hangouts into events.",
+      "signature_moves": [
+        "Cold chaos laugh hook",
+        "Color-coded banter caps",
+        "118% deadpan punch-in",
+        "Hard limiter audio"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "CREW CHAOS",
+      "palette": [
+        "#1A1226",
+        "#2E1E45",
+        "#A78BFA"
+      ],
+      "archetype": "squad-chaos",
+      "motion_fx": "smash-cut",
+      "demo_caption": "BRO SAID WHAT?!",
+      "demo_hud": "2.3s ASL · MULTICAM",
+      "shots": [
+        "WIDE · ROOM CHAOS",
+        "PUNCH-IN · REACTION",
+        "CAR · GROUP BANTER",
+        "OUTTAKE · POST-CREDIT"
+      ]
     }
   },
   {
@@ -2269,6 +2549,41 @@ export const STYLES = [
       "title_formula": "Eating Everything at [Specific Neighborhood/Market] ($X Budget / Top 5 Spots)",
       "thumbnail_formula": "Mouthwatering hero food close-up filling 65% of frame + small clean location badge",
       "first_5s_match": "Show the exact hero dish sizzling or plated inside the first 4 seconds."
+    },
+    "era": "2013-2016-daily",
+    "creators": {
+      "primary": "Mark Wiens",
+      "also_like": [
+        "Best Ever Food Review",
+        "Strictly Dumpling"
+      ],
+      "role": "Travel & Food Vlogger",
+      "youtube_url": "https://www.youtube.com/@MarkWiens",
+      "why_famous": "Built the most bingeable repeatable street-food loop: storefront, prep, macro sizzle, honest verdict.",
+      "signature_moves": [
+        "Storefront -> Prep -> Bite",
+        "Boosted sizzle/crunch Foley",
+        "Spot + Price lower-thirds",
+        "Top-3 flashback finale"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "FOOD TOUR",
+      "palette": [
+        "#23160E",
+        "#3D2616",
+        "#F97316"
+      ],
+      "archetype": "food-macro",
+      "motion_fx": "handheld-drift",
+      "demo_caption": "STOP 02 · $4.50 RAMEN",
+      "demo_hud": "3.3s ASL · SIZZLE +3dB",
+      "shots": [
+        "EXT · STOREFRONT SIGN",
+        "PREP · WOK FLAME",
+        "MACRO · STEAMING BITE",
+        "VERDICT · HONEST SCORE"
+      ]
     }
   },
   {
@@ -2503,6 +2818,40 @@ export const STYLES = [
       "title_formula": "The Honest Truth About [Specific Topic] (Walk & Talk)",
       "thumbnail_formula": "Candid unposed walking/car frame + 3–4 word bold emotional quote",
       "first_5s_match": "Deliver the exact core thesis line in the very first 4 seconds with zero intro."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Alex Hormozi",
+      "also_like": [
+        "Raw Founder Walks"
+      ],
+      "role": "Conviction Walk-and-Talk",
+      "youtube_url": "https://www.youtube.com/@AlexHormozi",
+      "why_famous": "Stripped away flashy production to prove sharp ideas + clean voice + direct eye contact drive massive trust.",
+      "signature_moves": [
+        "Zero-fluff frame-1 claim",
+        "Alternating 100/107% crops",
+        "Wind-isolated lav audio",
+        "Sharp single takeaway"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "WALK & TALK",
+      "palette": [
+        "#11161E",
+        "#1D2633",
+        "#22D3EE"
+      ],
+      "archetype": "walk-street",
+      "motion_fx": "handheld-drift",
+      "demo_caption": "stop chasing shiny things.",
+      "demo_hud": "4.5s ASL · 100/107%",
+      "shots": [
+        "A-ROLL · WALK EYE-LINE",
+        "FLIP · STREET POV",
+        "A-ROLL · 107% PUNCH",
+        "CLOSE · STOP & LAND"
+      ]
     }
   },
   {
@@ -2723,6 +3072,40 @@ export const STYLES = [
       "title_formula": "An Honest Update: [Real Turning Point / What Changed]",
       "thumbnail_formula": "Calm warm eye-contact portrait + 2–3 word honest understated phrase",
       "first_5s_match": "Start directly on the honest turning point — zero warm-up rambling."
+    },
+    "era": "2005-2012-bedroom",
+    "creators": {
+      "primary": "Nathaniel Drew",
+      "also_like": [
+        "Early Bedroom Essayists"
+      ],
+      "role": "Sit-Down Diary Creator",
+      "youtube_url": "https://www.youtube.com/@nathanieldrew",
+      "why_famous": "Combined classic intimate bedroom honesty with warm studio lighting and curated camera-roll cutaways.",
+      "signature_moves": [
+        "4K 115% emphasis zooms",
+        "Phone-roll photo receipts",
+        "Warm tungsten backdrop",
+        "Chaptered heart-to-heart"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "STUDIO DIARY",
+      "palette": [
+        "#1A1512",
+        "#2C221B",
+        "#F59E0B"
+      ],
+      "archetype": "studio-diary",
+      "motion_fx": "static-calm",
+      "demo_caption": "CHAPTER 02 · WHAT CHANGED",
+      "demo_hud": "4.8s ASL · WARM KEY",
+      "shots": [
+        "MEDIUM · WARM DESK",
+        "INSERT · PHOTO RECEIPT",
+        "PUNCH · 115% TIGHT",
+        "CLOSE · QUIET LESSON"
+      ]
     }
   },
   {
@@ -2940,6 +3323,41 @@ export const STYLES = [
       "title_formula": "[Month / City] on tape (or '[Year] digicam memories')",
       "thumbnail_formula": "Raw unedited candid frame with flash/grain + optional clean date corner",
       "first_5s_match": "Immediate unscripted tape-on presence with raw room sound."
+    },
+    "era": "2005-2012-bedroom",
+    "creators": {
+      "primary": "MiniDV / Tour Tape Archival",
+      "also_like": [
+        "Skate Crew Tapes",
+        "Retro Digicam"
+      ],
+      "role": "Archival Lo-Fi Format",
+      "youtube_url": "https://www.youtube.com/results?search_query=minidv+camcorder+vlog+aesthetic",
+      "why_famous": "Anti-corporate nostalgia — optical snap-zooms, 4:3 crop, EXIF date stamps, and pure unedited room audio.",
+      "signature_moves": [
+        "4:3 tape framing",
+        "Optical zoom snaps",
+        "EXIF corner date stamp",
+        "Zero score under talk"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "MINIDV TAPE",
+      "palette": [
+        "#16181A",
+        "#25292E",
+        "#94A3B8"
+      ],
+      "archetype": "minidv-tape",
+      "motion_fx": "handheld-drift",
+      "demo_caption": "REC ● DEC 19 2026",
+      "demo_hud": "8.5s ASL · 4:3 RAW",
+      "shots": [
+        "TAPE · PARKING LOT ZOOM",
+        "CAR · NIGHT STEREO",
+        "KITCHEN · LATE HANG",
+        "RAW · POWER-OFF CUT"
+      ]
     }
   },
   {
@@ -3160,6 +3578,40 @@ export const STYLES = [
       "title_formula": "1-line scroll-stopper hook badge in top-center safe zone (4–6 words max)",
       "thumbnail_formula": "Brightest movement frame from middle of reel with clean readable title pill",
       "first_5s_match": "VO line 1 + top-center hook text + highest-motion clip all fire at 0.0s."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Daily 9:16 VO Micro-Vloggers",
+      "also_like": [
+        "Modern Reels Storytellers"
+      ],
+      "role": "Vertical VO Montage",
+      "youtube_url": "https://www.youtube.com/results?search_query=day+in+my+life+voiceover+micro+vlog",
+      "why_famous": "Let creators post daily high-completion (90%+) mini-stories without ever talking on camera in public.",
+      "signature_moves": [
+        "1.6s B-roll phrase cuts",
+        "140ms crisp VO trim",
+        "Safe-zone 3-word caps",
+        "Instant loop ending"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "9:16 VO REEL",
+      "palette": [
+        "#111927",
+        "#1F2E47",
+        "#34D399"
+      ],
+      "archetype": "reels-vo",
+      "motion_fx": "word-pop",
+      "demo_caption": "before 9am today",
+      "demo_hud": "1.6s ASL · 9:16 LOOP",
+      "shots": [
+        "HOOK · FAST MOTION",
+        "POV · COFFEE POUR",
+        "DESK · TYPING BURST",
+        "LOOP · RESULT CLOSE"
+      ]
     }
   },
   {
@@ -3379,6 +3831,39 @@ export const STYLES = [
       "title_formula": "One conversational quote in quotation marks inside a solid black box, dead-center all 28s",
       "thumbnail_formula": "Frame 1 object close-up with the exact centered black-box quote visible",
       "first_5s_match": "The centered quote creates immediate curiosity while the moving close-up invites viewers to lean in."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Drey Thomas",
+      "also_like": [
+        "Viral Editz Candid Spec"
+      ],
+      "role": "Measured Real-Life Candid",
+      "youtube_url": "https://vlog.dreytools.com/v/V-14",
+      "why_famous": "Measured top-performing candid format: 28s moving phone shot, 1 cut per 10s, pure -14.6 LUFS room sound.",
+      "signature_moves": [
+        "Object -> Reaction -> Object",
+        "1 cut every 10 seconds",
+        "Locked center black-box quote",
+        "Zero music / zero SFX"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "DREY MEASURED",
+      "palette": [
+        "#141418",
+        "#24242C",
+        "#FFFFFF"
+      ],
+      "archetype": "drey-quote-box",
+      "motion_fx": "handheld-drift",
+      "demo_caption": "\"Who actually ordered this?\"",
+      "demo_hud": "9.3s ASL · -14.6 LUFS",
+      "shots": [
+        "OBJ · CLOSE PIZZA BOX",
+        "REACT · ROOM DEBATE",
+        "OBJ · CLOSE BOOKEND"
+      ]
     }
   },
   {
@@ -3601,6 +4086,40 @@ export const STYLES = [
       "title_formula": "Come with me to [Specific High-Stakes Event / Errand]",
       "thumbnail_formula": "Energetic mid-action frame + 3-word bold hook sticker in upper safe zone",
       "first_5s_match": "Body motion + upbeat music + first sentence all land within 1.8 seconds."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Fast GRWM / Come-With-Me",
+      "also_like": [
+        "TikTok Daily Creators"
+      ],
+      "role": "High-Energy Vertical Diary",
+      "youtube_url": "https://www.youtube.com/results?search_query=come+with+me+fast+cut+grwm+vlog",
+      "why_famous": "Built for instant scroll-stopping movement in 1.8s with action-matched prep cuts at 60fps.",
+      "signature_moves": [
+        "1.8s frame-1 grab hook",
+        "60fps action match cuts",
+        "110ms tight silence trim",
+        "Punchy 3-word captions"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "GRWM 60FPS",
+      "palette": [
+        "#1D1221",
+        "#35203C",
+        "#F472B6"
+      ],
+      "archetype": "grwm-snap",
+      "motion_fx": "speed-ramp",
+      "demo_caption": "COME WITH ME!",
+      "demo_hud": "1.4s ASL · 60FPS",
+      "shots": [
+        "SNAP · GRAB KEYS",
+        "COUNTER · 1.1s PREP",
+        "CAR · DOOR SLAM",
+        "ARRIVE · REVEAL"
+      ]
     }
   },
   {
@@ -3847,6 +4366,41 @@ export const STYLES = [
       "title_formula": "I Built [Specific Automation/Tool] That Actually Works (Live Demo + Code)",
       "thumbnail_formula": "Split visual: clean outcome/UI + IRL proof or clear 2-word arrow result",
       "first_5s_match": "Show the finished split-screen result working IRL in the first 5 seconds."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Fireship / AI Tool Builders",
+      "also_like": [
+        "NetworkChuck",
+        "Theo"
+      ],
+      "role": "Hybrid Screen + IRL Builder",
+      "youtube_url": "https://www.youtube.com/@Fireship",
+      "why_famous": "Combines crisp software/terminal proof with real-world tests via fast layout morphing and zero boring screen shares.",
+      "signature_moves": [
+        "50/50 code+IRL opener",
+        "Layout morph every 10s",
+        "8x install speed-ramps",
+        "Rounded PiP face cam"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "SPLIT + IRL",
+      "palette": [
+        "#09181D",
+        "#122F3A",
+        "#22D3EE"
+      ],
+      "archetype": "split-5050",
+      "motion_fx": "split-morph",
+      "demo_caption": "50/50 CODE + IRL TEST",
+      "demo_hud": "3.1s ASL · 45% GFX",
+      "shots": [
+        "SPLIT · TERM + REALITY",
+        "PIP · UI ZOOM 150%",
+        "TURN · BUG TO FIX",
+        "LIVE · URL DEPLOY"
+      ]
     }
   },
   {
@@ -4077,6 +4631,40 @@ export const STYLES = [
       "title_formula": "How We [Achieved Specific Result] (Full Breakdown)",
       "thumbnail_formula": "Creator portrait on left + clean high-contrast UI/stat card on right",
       "first_5s_match": "Trigger the first hero stat/title card inside the opening 5 seconds."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Cleo Abram",
+      "also_like": [
+        "Motion Studio / HyperFrames"
+      ],
+      "role": "Motion-Annotated Educator",
+      "youtube_url": "https://www.youtube.com/@CleoAbram",
+      "why_famous": "Upgrades everyday vlogs with crisp kinetic chapter cards, animated stat counters, and word-synced callouts.",
+      "signature_moves": [
+        "1.6s kinetic chapter slates",
+        "Word-synced stat pops",
+        "Side negative-space framing",
+        "Mechanical -18 dB clicks"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "MOTION VLOG",
+      "palette": [
+        "#0E111E",
+        "#191F38",
+        "#60A5FA"
+      ],
+      "archetype": "motion-cards",
+      "motion_fx": "split-morph",
+      "demo_caption": "STAT: +214% RETENTION",
+      "demo_hud": "3.5s ASL · CARDS ON",
+      "shots": [
+        "SLATE · CHAPTER 01",
+        "A-ROLL · CARD BESIDE",
+        "TIMELINE · PROGRESS BAR",
+        "CLOSE · 3-BULLET CARD"
+      ]
     }
   },
   {
@@ -4310,6 +4898,40 @@ export const STYLES = [
       "title_formula": "Week [XX]: [Biggest Event or Lesson] in 5 Minutes",
       "thumbnail_formula": "1 strong real-world week photo + clean monospace 'WEEK XX' pill",
       "first_5s_match": "Flash the week's main highlight + headline VO within 4 seconds."
+    },
+    "era": "2013-2016-daily",
+    "creators": {
+      "primary": "Weekly Chronicle Founders",
+      "also_like": [
+        "Sunday Recap Vloggers"
+      ],
+      "role": "High-Compression Weekly Log",
+      "youtube_url": "https://www.youtube.com/results?search_query=week+in+my+life+5+minute+recap+vlog",
+      "why_famous": "Compresses 7 messy days of phone clips into a cohesive 5-minute Mon–Sun story with minimal editing time.",
+      "signature_moves": [
+        "EXIF weekday sorting",
+        "MON–SUN corner badges",
+        "Live Thu/Fri soundbites",
+        "Sunday 4-min VO glue"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "WEEK RECAP",
+      "palette": [
+        "#121826",
+        "#202A42",
+        "#34D399"
+      ],
+      "archetype": "week-pills",
+      "motion_fx": "whip-pan",
+      "demo_caption": "WED · 03 · SHIP DAY",
+      "demo_hud": "2.4s ASL · MON-SUN",
+      "shots": [
+        "MON · KICKOFF CLIP",
+        "WED · BUILD SPRINT",
+        "FRI · LIVE SOUNDBITE",
+        "SUN · QUIET WRAP"
+      ]
     }
   },
   {
@@ -4524,6 +5146,40 @@ export const STYLES = [
       "title_formula": "raw talk on [uncomfortable truth / real life topic] (lowercase or plain)",
       "thumbnail_formula": "Unposed candid frame straight from the video, zero big red arrows or fake expression",
       "first_5s_match": "Start speaking mid-truth immediately with zero polish."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Sam Sulek",
+      "also_like": [
+        "Raw Lifting Monologues"
+      ],
+      "role": "Uncut Monologue Pioneer",
+      "youtube_url": "https://www.youtube.com/@sam_sulek",
+      "why_famous": "Proved 20-minute raw parked-car & gym talks with ZERO music or flashy edits beat over-produced hype.",
+      "signature_moves": [
+        "Zero background music",
+        "11.5s natural uncut holds",
+        "Parked-car intimacy",
+        "Real breathing kept"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "SAM SULEK",
+      "palette": [
+        "#131316",
+        "#242429",
+        "#A1A1AA"
+      ],
+      "archetype": "gym-monologue",
+      "motion_fx": "static-calm",
+      "demo_caption": "(raw audio · zero music)",
+      "demo_hud": "11.5s ASL · NO BED",
+      "shots": [
+        "CAR · STEERING WHEEL PROP",
+        "GYM · BENCH BREATH",
+        "CAR · DEEP UNPACK",
+        "CLOSE · HONEST LAND"
+      ]
     }
   },
   {
@@ -4757,6 +5413,40 @@ export const STYLES = [
       "title_formula": "a totally normal day except [absurd mundane twist]",
       "thumbnail_formula": "Unflattering/funny candid freeze frame + 2–3 lowercase dry text words",
       "first_5s_match": "Hit the first dry joke + 130% punch-in inside the opening 5 seconds."
+    },
+    "era": "2021-2025-anti-vlog-retention",
+    "creators": {
+      "primary": "Emma Chamberlain",
+      "also_like": [
+        "Dry Comedy Vloggers"
+      ],
+      "role": "Anti-Vlogger Icon",
+      "youtube_url": "https://www.youtube.com/@emmachamberlain",
+      "why_famous": "Redefined Gen-Z YouTube vlogging with messy authenticity, 130% deadpan zooms, and hilarious self-roasts.",
+      "signature_moves": [
+        "130% deadpan crop zoom",
+        "Sarcastic center roast text",
+        "Fridge/awkward angles",
+        "Abrupt music mutes"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "EMMA STYLE",
+      "palette": [
+        "#1C1518",
+        "#35262C",
+        "#F472B6"
+      ],
+      "archetype": "emma-zoom-roast",
+      "motion_fx": "zoom-135",
+      "demo_caption": "*me pretending it's fine*",
+      "demo_hud": "2.4s ASL · 130% ZOOM",
+      "shots": [
+        "FRIDGE · OPEN ANGLE",
+        "ZOOM · 135% DEADPAN",
+        "CAR · ICED COFFEE RANT",
+        "ANTI-CLIMAX · CUT"
+      ]
     }
   },
   {
@@ -5003,6 +5693,41 @@ export const STYLES = [
       "title_formula": "My [Year] Minimalist [Craft/Desk/Camera] Setup — What Actually Changed",
       "thumbnail_formula": "Moody rim-lit hero shot of the gear/desk + crisp 2-word label",
       "first_5s_match": "Open on the exact rim-lit hero shot via a clean 3-clip speed-ramp burst."
+    },
+    "era": "2015-2019-cinematic",
+    "creators": {
+      "primary": "Peter McKinnon",
+      "also_like": [
+        "Sam Kolder",
+        "Matti Haapoja"
+      ],
+      "role": "Filmmaker Gear & B-Roll Icon",
+      "youtube_url": "https://www.youtube.com/@PeterMcKinnon",
+      "why_famous": "Standardized crisp 60fps->24fps speed ramps, coffee B-roll artistry, and bold Foley sound design.",
+      "signature_moves": [
+        "400%->40%->300% speed ramp",
+        "Rim-lit macro coffee/gear",
+        "Tactile click/whoosh Foley",
+        "24fps A-roll / 60fps B-roll"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "MCKINNON",
+      "palette": [
+        "#17130F",
+        "#30241A",
+        "#F59E0B"
+      ],
+      "archetype": "speed-ramp-macro",
+      "motion_fx": "speed-ramp",
+      "demo_caption": "SPEED RAMP 400% → 40%",
+      "demo_hud": "2.9s ASL · 60->24FPS",
+      "shots": [
+        "MACRO · ESPRESSO POUR",
+        "RAMP · CAMERA RIG SNAP",
+        "A-ROLL · STUDIO DESK",
+        "WIDE · RIM-LIT REVEAL"
+      ]
     }
   },
   {
@@ -5248,6 +5973,41 @@ export const STYLES = [
       "title_formula": "I Asked [Number] Strangers [Intriguing Goal] — Here's What Happened",
       "thumbnail_formula": "Warm genuine 2-person reaction frame + 2–3 word curiosity label",
       "first_5s_match": "Show real human connection/surprise within 4 seconds."
+    },
+    "era": "2017-2021-squad-hypercut",
+    "creators": {
+      "primary": "Yes Theory",
+      "also_like": [
+        "Seek Discomfort",
+        "Mike Shake"
+      ],
+      "role": "Social Adventure Filmmakers",
+      "youtube_url": "https://www.youtube.com/@YesTheory",
+      "why_famous": "Turned cold approaches to strangers and 'saying yes' into deeply emotional viral documentaries.",
+      "signature_moves": [
+        "Real rejections early",
+        "Dual-mic street two-shots",
+        "Subtitled quiet strangers",
+        "Smiling closing montage"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "YES THEORY",
+      "palette": [
+        "#101822",
+        "#1C3246",
+        "#38BDF8"
+      ],
+      "archetype": "stranger-mic",
+      "motion_fx": "handheld-drift",
+      "demo_caption": "ATTEMPT 04 · ACCEPTED",
+      "demo_hud": "2.8s ASL · DUAL MIC",
+      "shots": [
+        "STREET · COLD APPROACH",
+        "CUT · REAL REJECTION",
+        "TALK · BREAKTHROUGH",
+        "FINALE · SMILES MONTAGE"
+      ]
     }
   },
   {
@@ -5484,6 +6244,40 @@ export const STYLES = [
       "title_formula": "Inside [Event Name]: What Actually Happened Behind the Scenes",
       "thumbnail_formula": "Candid backstage/stage wide shot + clean event badge/2-word hook",
       "first_5s_match": "Show immediate scale + personal stakes inside 5 seconds."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "GaryVee",
+      "also_like": [
+        "Event Backstage Crews"
+      ],
+      "role": "Event & Backstage Recap",
+      "youtube_url": "https://www.youtube.com/@garyvee",
+      "why_famous": "Turns conferences, keynotes, and backstage energy into high-output authority content.",
+      "signature_moves": [
+        "10s hallway soundbites",
+        "Stage-to-crowd L-cuts",
+        "Guest Name/Role tags",
+        "Day 1/2/3 pills"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "BACKSTAGE",
+      "palette": [
+        "#181421",
+        "#2D2340",
+        "#A78BFA"
+      ],
+      "archetype": "event-stage",
+      "motion_fx": "whip-pan",
+      "demo_caption": "DAY 02 · BACKSTAGE",
+      "demo_hud": "2.5s ASL · HALLWAY MIC",
+      "shots": [
+        "DOORS · PACKED VENUE",
+        "HALL · 10s INTERVIEW",
+        "STAGE · WALK-ON",
+        "NIGHT · DEBRIEF WRAP"
+      ]
     }
   },
   {
@@ -5707,6 +6501,1099 @@ export const STYLES = [
       "title_formula": "3–5 word curiosity/proof pill in top-center safe zone (e.g. 'Why Most Vlogs Flop')",
       "thumbnail_formula": "Clean vertical BTS frame with bold readable 4-word top-center hook badge",
       "first_5s_match": "Motion + concrete number/proof + topic pill all align in frame 1."
+    },
+    "era": "2024-2026-vertical-ai-native",
+    "creators": {
+      "primary": "Viral Editz",
+      "also_like": [
+        "Drey Thomas",
+        "Agency Founders"
+      ],
+      "role": "Authority Micro-Vlog",
+      "youtube_url": "https://vlog.dreytools.com/v/V-24",
+      "why_famous": "Engineered for B2B founders & agencies converting real BTS proof into inbound DMs in 45s.",
+      "signature_moves": [
+        "IRL credibility hook",
+        "Real BTS proof cutaways",
+        "3-word safe-zone captions",
+        "Soft 5s conversion close"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "VIRAL EDITZ",
+      "palette": [
+        "#0B141A",
+        "#142B38",
+        "#22D3EE"
+      ],
+      "archetype": "ve-authority",
+      "motion_fx": "word-pop",
+      "demo_caption": "2X WATCH TIME IN 3S",
+      "demo_hud": "1.9s ASL · 9:16 PRO",
+      "shots": [
+        "HOOK · STUDIO WALK-IN",
+        "PROOF · TIMELINE BTS",
+        "PROOF · DASHBOARD",
+        "CLOSE · SOFT CTA"
+      ]
+    }
+  },
+  {
+    "id": "V-25",
+    "slug": "ryan-magin-street-interview",
+    "name": "Street Interview / Curiosity Vlog",
+    "family": "short-form-vertical",
+    "era": "2024-2026-vertical-ai-native",
+    "tagline": "High-energy conversational street vlog: 2s bold question hook, guest as star, zero dead air, single-word pop captions.",
+    "best_for": [
+      "Street interviews, business/wealth curiosity questions, and live event vox-pops",
+      "Founders and personal brands building instant charisma and viral vertical reach",
+      "Making guests the star while keeping razor-sharp retention"
+    ],
+    "reference_feel": "Inspired by Ryan Magin's disruptive conversational style — bold direct question in the first 2 seconds, tight reaction zooms, zero wasted silence, and single-word pop captions.",
+    "creators": {
+      "primary": "Ryan Magin",
+      "also_like": [
+        "Street Interview Creators",
+        "Viral Editz Short-Form"
+      ],
+      "role": "Short-Form Street Interviewer",
+      "youtube_url": "https://www.youtube.com/@RyanMagin",
+      "why_famous": "Known for high-energy street conversations that make guests the star using instant 2-second curiosity hooks and zero dead air.",
+      "signature_moves": [
+        "2-second bold question hook",
+        "Guest name/label on screen",
+        "Single-word pop captions",
+        "Zoom punches on reactions"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "RYAN MAGIN",
+      "palette": [
+        "#1D120F",
+        "#381F18",
+        "#F97316"
+      ],
+      "archetype": "ryan-word-pop",
+      "motion_fx": "word-pop",
+      "demo_caption": "HOW MUCH?",
+      "demo_hud": "1.8s ASL · 0 DEAD AIR",
+      "shots": [
+        "HOOK · 2S QUESTION",
+        "GUEST · REACTION ZOOM",
+        "REVEAL · LUXURY/OBJECT",
+        "LOOP · PUNCHLINE CUT"
+      ]
+    },
+    "format": {
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 35,
+        "ideal": 60,
+        "max": 90
+      },
+      "platforms": [
+        "IG Reels",
+        "TikTok",
+        "YouTube Shorts"
+      ],
+      "retention_curve": "Steep front-loaded curiosity hook holding strong across rapid back-and-forth guest exchanges."
+    },
+    "effort": "handheld",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 1.8,
+      "cuts_per_min": 33,
+      "max_static_shot_sec": 3.5,
+      "silence_trim_ms": 120,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 120,
+      "primary_transition": "hard jump cut on energy dips + 120% reaction zoom punch",
+      "rhythm_note": "Zero silence tolerance — cut any energy dip instantly and punch in tightly on the guest's facial reaction."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 72,
+      "b_roll_pct": 18,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        1,
+        2
+      ],
+      "lens_feel": "Vertical 9:16 1x handheld phone or tight two-shot",
+      "camera_movement": "Energetic handheld pivot between interviewer and guest",
+      "framing_notes": "Keep the guest prominent; place bold guest label early and single-word pop captions dead-safe below chin."
+    },
+    "audio_rules": {
+      "target_lufs": -13.5,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -20,
+      "music_bed_db_solo": -11,
+      "sfx_density": "moderate",
+      "room_tone_keep": false,
+      "beat_sync": false,
+      "sound_notes": "Crisp handheld/dual wireless street mic dialogue first; strategic upbeat bed that never competes with spoken punchlines."
+    },
+    "visual_rules": {
+      "color_grade": "High contrast, punchy, slightly warm gritty street realism",
+      "caption_enabled": true,
+      "caption_style": "Single-word bold sans-serif pop captions (high contrast, zero script fonts)",
+      "caption_placement": "Center-lower safe zone clearing platform UI",
+      "max_words_per_line": 1,
+      "chapter_cards": "Guest intro label badge in first 3 seconds",
+      "graphic_density": "Medium-high — single-word pop captions + guest label + zoom punches"
+    },
+    "beats": [
+      {
+        "id": "question-hook",
+        "label": "2-Second Question Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 12,
+        "goal": "Open instantly with a bold, unmistakable curiosity question to the guest.",
+        "camera": "Tight vertical framing on guest + mic",
+        "cut_rule": "Start on syllable 1 at 0.0s; zero greeting",
+        "audio_cue": "Crisp mic vocal + energetic bed",
+        "ai_instruction": "Trim all pre-roll; start frame 1 directly on the curiosity question."
+      },
+      {
+        "id": "banter-escalation",
+        "label": "Fast Back-and-Forth",
+        "color_role": "aroll",
+        "pct_start": 12,
+        "pct_end": 58,
+        "goal": "Keep the guest talking while pushing energy with tight follow-up prompts.",
+        "camera": "Dynamic handheld pivots + 120% reaction zooms",
+        "cut_rule": "1.8s ASL; cut every pause >120ms and energy dip",
+        "audio_cue": "Keep voices forward at -13.5 LUFS, music at -20 dB",
+        "ai_instruction": "Remove dead air >120ms; insert guest label badge and single-word pop captions."
+      },
+      {
+        "id": "reveal-turn",
+        "label": "The Reveal / Twist Answer",
+        "color_role": "turn",
+        "pct_start": 58,
+        "pct_end": 82,
+        "goal": "Land the surprising number, car/object reveal, or bold confession.",
+        "camera": "Reaction close-up + 1.5s reveal B-roll insert",
+        "cut_rule": "Punch in 125% on peak reaction",
+        "audio_cue": "Brief music duck on reveal line",
+        "ai_instruction": "Highlight the reveal phrase with subtle punch-in and crisp caption pop."
+      },
+      {
+        "id": "punch-close",
+        "label": "Sharp Closing Button",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "End cleanly on the guest's strongest remark or instant loop beat.",
+        "camera": "Tight reaction shot",
+        "cut_rule": "Zero bloated outro; cut within 150ms of final word",
+        "audio_cue": "Tight cut out for instant replay loop",
+        "ai_instruction": "Trim trailing room silence after final punchline."
+      }
+    ],
+    "ai_editability": {
+      "score": 9,
+      "tier": "high",
+      "automated_pct": 91,
+      "ai_handles": [
+        "Trimming dead air down to 120ms across street interview clips",
+        "Generating single-word pop ASS captions inside vertical safe zones",
+        "Applying automated 120% punch-in zooms on guest reactions",
+        "Denoising street traffic and leveling dual voices to -13.5 LUFS"
+      ],
+      "human_handles": [
+        "Choosing the single sharpest 60s curiosity moment from a longer street shoot"
+      ],
+      "recommended_stack": [
+        "WhisperX Word Timestamps",
+        "Voice Isolation",
+        "FFmpeg + ASS",
+        "Agentic Cuts"
+      ],
+      "ffmpeg_hint": "silenceremove=0.12s + word-level ASS single-word pop + 1.2x reaction punch crops + loudnorm=-13.5 LUFS"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Isolate Dual Street Voices",
+        "owner": "AI",
+        "tool": "Voice Isolate",
+        "instruction": "Remove wind/traffic rumble and balance interviewer + guest volume."
+      },
+      {
+        "step": 2,
+        "title": "Find 2s Question Hook",
+        "owner": "AI",
+        "tool": "WhisperX + LLM",
+        "instruction": "Start timeline directly on the sharpest curiosity question."
+      },
+      {
+        "step": 3,
+        "title": "Zero-Dead-Air Jump Cut",
+        "owner": "AI",
+        "tool": "FFmpeg",
+        "instruction": "Cut every >120ms pause and energy dip."
+      },
+      {
+        "step": 4,
+        "title": "Single-Word Pop Captions",
+        "owner": "AI",
+        "tool": "ASS / HyperFrames",
+        "instruction": "Render bold high-contrast 1-word pop captions + guest name badge."
+      },
+      {
+        "step": 5,
+        "title": "Energy & Punch Review",
+        "owner": "Human",
+        "tool": "Phone Preview",
+        "instruction": "Confirm reaction zooms hit cleanly and ending loops tight."
+      }
+    ],
+    "preshoot_checklist": [
+      "Carry a clean handheld wireless mic — hand it close to the guest's mouth for crisp punch",
+      "Ask a bold specific question immediately instead of 'what do you do?'",
+      "Shoot quick 2s B-roll of the car/object/location mentioned for reveal inserts",
+      "Get clear vertical framing with room below chin for single-word pop captions"
+    ],
+    "avoid": [
+      "Slow 5-second intros or awkward handshakes before the hook question",
+      "Script fonts, pastel minimal elegance, or low-contrast captions",
+      "Leaving dead air or letting the interviewer talk more than the guest"
+    ],
+    "hooks": [
+      {
+        "visual": "Handheld mic pushed forward in busy street/valet",
+        "spoken": "What's the single smartest move that paid for this?"
+      },
+      {
+        "visual": "Quick walk-up straight to guest beside car/shop",
+        "spoken": "Be honest — how much did it actually take to start?"
+      },
+      {
+        "visual": "Close tight reaction framing on frame 1",
+        "spoken": "What's the biggest lie people believe about your industry?"
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "105–128 BPM",
+      "genres": [
+        "Gritty hip-hop instrumental",
+        "High-energy trap-funk",
+        "Minimal punchy bass"
+      ],
+      "search_keywords": [
+        "street interview bold beat",
+        "swagger hip hop instrumental"
+      ],
+      "sfx_kit": [
+        "Subtle punch whoosh on zoom-in",
+        "Clean pop on reveal"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "Vertical 9:16 1x handheld phone + wireless handheld mic (DJI/Rode interview handle)",
+      "pro_setup": "Compact vertical-mounted mirrorless 24mm f/2.8 + dual wireless mics",
+      "mic_rule": "Mic 3 inches from guest speaker — guest audio carries the whole reel",
+      "lighting_rule": "High-contrast warm golden hour or bright open shade",
+      "shutter_rule": "1/60s at 30fps"
+    },
+    "packaging": {
+      "title_formula": "Direct 3–5 word bold curiosity prompt / reveal badge",
+      "thumbnail_formula": "High-contrast frame of guest smiling/shocked next to object with gritty bold text",
+      "first_5s_match": "The exact bold question fires on frame 1 with guest already in frame."
+    }
+  },
+  {
+    "id": "V-26",
+    "slug": "van-neistat-analog-craft",
+    "name": "Analog Artisan / Spirited Filmmaker Vlog",
+    "family": "cinematic-story",
+    "era": "2015-2019-cinematic",
+    "tagline": "Tactile workbench filmmaking, handwritten cardboard slates, philosophical voiceover, and timeless analog texture.",
+    "best_for": [
+      "Makers, engineers, craftsmen, studio builders, and thoughtful essayists",
+      "Turning a real physical repair, build, or problem into a timeless mini-film",
+      "Standing out completely from generic glossy digital YouTube templates"
+    ],
+    "reference_feel": "Inspired by Van Neistat's 'Spirited Man' aesthetic — physical handwritten index cards, warm workshop lighting, patient shots, and dry timeless narration.",
+    "creators": {
+      "primary": "Van Neistat",
+      "also_like": [
+        "Tom Sachs Studio Films",
+        "Jon Bois"
+      ],
+      "role": "Analog Filmmaker & Artisan",
+      "youtube_url": "https://www.youtube.com/@vanneistat",
+      "why_famous": "Brings old-school analog craft, handwritten title cards, and deeply grounded philosophy to modern YouTube.",
+      "signature_moves": [
+        "Handwritten cardboard title slates",
+        "Overhead workbench shots",
+        "Metaphorical archival inserts",
+        "Dry philosophical VO"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "VAN NEISTAT",
+      "palette": [
+        "#1F1A14",
+        "#382D22",
+        "#EAB308"
+      ],
+      "archetype": "van-cardboard",
+      "motion_fx": "slow-drift",
+      "demo_caption": "RULE #1: FINISH IT",
+      "demo_hud": "4.6s ASL · ANALOG",
+      "shots": [
+        "SLATE · HANDWRITTEN CARD",
+        "OVERHEAD · WORKBENCH",
+        "MACRO · TOOL IN HAND",
+        "WIDE · SHOP WALK"
+      ]
+    },
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 420,
+        "ideal": 600,
+        "max": 900
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "High completion from thoughtful viewers drawn to craft, rhythm, and real conviction."
+    },
+    "effort": "planned",
+    "pacing": "medium",
+    "cut_rules": {
+      "avg_shot_length_sec": 4.6,
+      "cuts_per_min": 13,
+      "max_static_shot_sec": 10,
+      "silence_trim_ms": 600,
+      "filler_word_removal": "light",
+      "j_l_cut_offset_ms": 700,
+      "primary_transition": "physical handwritten card cut or hard analog edit",
+      "rhythm_note": "Let hands finish tightening the bolt or writing the card; honor tactile physical rhythm over hyper-fast cuts."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 32,
+      "b_roll_pct": 58,
+      "screen_or_graphic_pct": 10,
+      "b_roll_hold_sec": [
+        3,
+        7
+      ],
+      "lens_feel": "28mm–50mm vintage/character prime with natural film grain",
+      "camera_movement": "Sturdy locked overhead tripod + intentional steady handheld",
+      "framing_notes": "Physical props, index cards, chalkboards, and labeled tools are your graphics engine."
+    },
+    "audio_rules": {
+      "target_lufs": -15,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -21,
+      "music_bed_db_solo": -10,
+      "sfx_density": "sparse",
+      "room_tone_keep": true,
+      "beat_sync": false,
+      "sound_notes": "Rich dry voiceover + crisp analog workshop Foley (marker squeak, wrench click, paper tear) + vintage jazz/classical needle drops."
+    },
+    "visual_rules": {
+      "color_grade": "Warm analog film stock emulation, subtle fine grain, deep earthy shadows",
+      "caption_enabled": false,
+      "caption_style": "Handwritten physical marker cards filmed on camera (not slick neon digital titles)",
+      "caption_placement": "Full-frame card shots",
+      "max_words_per_line": 5,
+      "chapter_cards": "Physical Sharpie-on-cardboard slates",
+      "graphic_density": "Low-medium — tactile physical cards & real diagrams"
+    },
+    "beats": [
+      {
+        "id": "analog-hook",
+        "label": "Card Slate & Principle",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 12,
+        "goal": "Introduce the physical problem and timeless human lesson in one crisp metaphor.",
+        "camera": "Physical handwritten card -> tactile close-up",
+        "cut_rule": "Hold card 2.5s cleanly; sharp VO entrance",
+        "audio_cue": "Marker/paper SFX + dry authoritative VO",
+        "ai_instruction": "Open with physical title card frame + sharpest thesis sentence."
+      },
+      {
+        "id": "workshop-setup",
+        "label": "The Problem & Tools",
+        "color_role": "setup",
+        "pct_start": 12,
+        "pct_end": 34,
+        "goal": "Lay out the real physical tools, parts, or rules needed.",
+        "camera": "Overhead flat-lay + medium workbench shot",
+        "cut_rule": "4.6s ASL; 700ms J/L-cut overlaps",
+        "audio_cue": "Vintage jazz/classical cue at -21 dB",
+        "ai_instruction": "Match VO nouns directly to overhead tool/part inserts."
+      },
+      {
+        "id": "craft-process",
+        "label": "Tactile Build / Trial",
+        "color_role": "broll",
+        "pct_start": 34,
+        "pct_end": 74,
+        "goal": "Show real effort, mistakes, and careful craft paying off.",
+        "camera": "Locked macro hands + honest frustration beat",
+        "cut_rule": "Let actions finish naturally before cutting",
+        "audio_cue": "Keep natural tool/shop Foley prominent",
+        "ai_instruction": "Preserve natural pauses up to 600ms; do not chop thinking beats."
+      },
+      {
+        "id": "philosophical-turn",
+        "label": "The Deeper Lesson",
+        "color_role": "turn",
+        "pct_start": 74,
+        "pct_end": 90,
+        "goal": "Connect the physical craft back to life, discipline, or art.",
+        "camera": "Slow pull-back wide + golden tungsten light",
+        "cut_rule": "Hold 6s clean frames",
+        "audio_cue": "Music rises gently to -14 dB on transition",
+        "ai_instruction": "Slow cut cadence slightly during closing thesis VO."
+      },
+      {
+        "id": "analog-button",
+        "label": "Signed Finish",
+        "color_role": "payoff",
+        "pct_start": 90,
+        "pct_end": 100,
+        "goal": "Show the repaired/finished object working + simple end slate.",
+        "camera": "Finished hero frame -> credits card",
+        "cut_rule": "Clean decisive cut to black",
+        "audio_cue": "Vinyl/jazz resolve",
+        "ai_instruction": "End cleanly on hero finished object shot."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 70,
+      "ai_handles": [
+        "Organizing overhead workshop clips and syncing VO script timestamps",
+        "Trimming dead prep time while preserving 600ms thoughtful pacing",
+        "Detecting filmed handwritten title cards and placing chapter markers",
+        "Normalizing warm voiceover + real Foley to -15 LUFS"
+      ],
+      "human_handles": [
+        "Writing the sharp philosophical voiceover essay",
+        "Film-grain color matching across shop lighting"
+      ],
+      "recommended_stack": [
+        "WhisperX",
+        "LLM Script Polish",
+        "FFmpeg",
+        "DaVinci Resolve"
+      ],
+      "ffmpeg_hint": "silenceremove=0.60s + subtle film grain + loudnorm=I=-15:TP=-1"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Cluster Build & Card Slates",
+        "owner": "AI",
+        "tool": "Vision Classifier",
+        "instruction": "Separate handwritten title card shots, overhead shots, and talking clips."
+      },
+      {
+        "step": 2,
+        "title": "Align Essay Voiceover",
+        "owner": "AI",
+        "tool": "WhisperX + LLM",
+        "instruction": "Map VO paragraphs to corresponding physical build steps."
+      },
+      {
+        "step": 3,
+        "title": "Apply 700ms L-Cuts & Foley Balance",
+        "owner": "AI",
+        "tool": "FFmpeg / XML",
+        "instruction": "Preserve real shop sound and thoughtful 600ms pacing."
+      },
+      {
+        "step": 4,
+        "title": "Film Texture & Music Polish",
+        "owner": "Human",
+        "tool": "Resolve",
+        "instruction": "Dial fine warm grain and place classical/jazz needle drops."
+      }
+    ],
+    "preshoot_checklist": [
+      "Keep a thick black Sharpie and cardboard/index cards on your desk to film real title slates",
+      "Mount one overhead phone/camera directly above your hands/workspace",
+      "Record crisp dry voiceover in a quiet room AFTER filming the physical build",
+      "Turn off harsh fluorescent overhead lights — use warm tungsten desk lamps"
+    ],
+    "avoid": [
+      "Flashy digital After Effects neon swooshes — ruins the analog soul",
+      "Fast 1.5s TikTok pacing that rushes physical craft",
+      "Generic corporate ukulele royalty-free background loops"
+    ],
+    "hooks": [
+      {
+        "visual": "Sharpie writing bold principle across torn cardboard",
+        "spoken": "Most broken things don't need a new part. They need better attention."
+      },
+      {
+        "visual": "Overhead shot of cluttered workbench snapping to clean layout",
+        "spoken": "I spent ten years ignoring this rule until it cost me a whole project."
+      },
+      {
+        "visual": "Close-up of hands striking a match / turning a dial",
+        "spoken": "Here is why the hard slow way is usually faster."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "72–102 BPM",
+      "genres": [
+        "Vintage upright jazz",
+        "Chamber strings",
+        "Analog soul drums"
+      ],
+      "search_keywords": [
+        "vintage analog jazz trio",
+        "1960s studio film score",
+        "warm upright bass"
+      ],
+      "sfx_kit": [
+        "Real marker squeak",
+        "Paper/cardboard flip",
+        "Mechanical shop clicks"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "4K24 phone on overhead arm + warm desk lamp + USB VO mic",
+      "pro_setup": "35mm/50mm vintage prime + sturdy overhead rig + cardioid VO mic",
+      "mic_rule": "Studio-dry VO mic for narration; keep real on-camera mic for workshop Foley",
+      "lighting_rule": "Directional warm tungsten practicals + textured shadows",
+      "shutter_rule": "1/50s at 24fps"
+    },
+    "packaging": {
+      "title_formula": "The [Simple Principle] (or 'Why Every [Maker/Creator] Should...')",
+      "thumbnail_formula": "Handwritten physical label/card next to authentic shop object, warm film tone",
+      "first_5s_match": "Open directly on the tactile object + handwritten thesis slate."
+    }
+  },
+  {
+    "id": "V-27",
+    "slug": "gawx-dan-mace-creative-film",
+    "name": "Kinetic Art & Creative Filmmaker Vlog",
+    "family": "cinematic-story",
+    "era": "2015-2019-cinematic",
+    "tagline": "Vibrant color-blocked creative journey blending 12fps stop-motion bursts, match cuts, and emotional sound swells.",
+    "best_for": [
+      "Artists, designers, filmmakers, musicians, and visual builders documenting creative projects",
+      "Turning a multi-day creative grind into an electric visual adventure",
+      "High-retention aesthetic channels with signature color identity"
+    ],
+    "reference_feel": "Inspired by Gawx & Dan Mace — energetic, metaphorical, vibrant primary colors, fast match-cut transitions, and playful stop-motion bursts.",
+    "creators": {
+      "primary": "Gawx",
+      "also_like": [
+        "Dan Mace",
+        "ZHC (refined craft)"
+      ],
+      "role": "Creative Art-Vlogger & Filmmaker",
+      "youtube_url": "https://www.youtube.com/@GawxArt",
+      "why_famous": "Turned creative making/art progression into vivid, ultra-kinetic filmmaking with stop-motion rhythm and joyful pacing.",
+      "signature_moves": [
+        "12fps stop-motion bursts",
+        "Primary color-blocked shots",
+        "Object match-cut whips",
+        "Emotional music swells"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "GAWX / MACE",
+      "palette": [
+        "#151226",
+        "#2B1E4F",
+        "#FACC15"
+      ],
+      "archetype": "gawx-stopmotion",
+      "motion_fx": "stop-motion",
+      "demo_caption": "STEP 02 · PAINT + CUT",
+      "demo_hud": "2.2s ASL · 12FPS BURST",
+      "shots": [
+        "STOP-MO · 12FPS BUILD",
+        "WHIP · COLOR BLOCK",
+        "MACRO · BRUSH / LENS",
+        "SWELL · HERO REVEAL"
+      ]
+    },
+    "format": {
+      "aspect": "16:9",
+      "resolution": "3840x2160",
+      "fps": 24,
+      "runtime_sec": {
+        "min": 360,
+        "ideal": 510,
+        "max": 780
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Constant visual playfulness and creative progress milestones pull viewers cleanly to the big reveal."
+    },
+    "effort": "planned",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 2.2,
+      "cuts_per_min": 27,
+      "max_static_shot_sec": 4.5,
+      "silence_trim_ms": 210,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 350,
+      "primary_transition": "stop-motion snap / colorful object match-cut",
+      "rhythm_note": "Cut creatively on visual shapes and colors — paint stroke matches camera pan, marker cap matches lens cap."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 34,
+      "b_roll_pct": 54,
+      "screen_or_graphic_pct": 12,
+      "b_roll_hold_sec": [
+        1,
+        2.4
+      ],
+      "lens_feel": "24mm vibrant wide + crisp macro creative inserts",
+      "camera_movement": "Energetic whip tilts, smooth step-by-step overhead stop-motion, rhythmic handheld",
+      "framing_notes": "Design bold deliberate color palettes per scene (yellow/indigo, crimson/teal) so every frame pops as art."
+    },
+    "audio_rules": {
+      "target_lufs": -14,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -19,
+      "music_bed_db_solo": -7,
+      "sfx_density": "heavy",
+      "room_tone_keep": false,
+      "beat_sync": true,
+      "sound_notes": "Bouncy indie/funk beats paired tightly with brush swipes, camera clicks, tape rips, and celebratory climax swells."
+    },
+    "visual_rules": {
+      "color_grade": "Bold saturated stylized cinema — vibrant clean pops without clipping skin",
+      "caption_enabled": false,
+      "caption_style": "Hand-drawn kinetic title accents and bold playful step labels",
+      "caption_placement": "Creative screen space complementing the shot",
+      "max_words_per_line": 4,
+      "chapter_cards": "Animated playful progress/sketch cards",
+      "graphic_density": "High — stop-motion titles, quick sketch callouts, color wipes"
+    },
+    "beats": [
+      {
+        "id": "wild-spark",
+        "label": "Visual Cold Open & Spark",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 10,
+        "goal": "Show a flash of the wild creative goal + immediate visual punch.",
+        "camera": "Stop-motion burst -> energetic A-roll",
+        "cut_rule": "1.2s rapid cuts ending on crisp music drop",
+        "audio_cue": "Beat hits hard after playful SFX click",
+        "ai_instruction": "Open with highest-color/motion burst before clear 1-line creative goal."
+      },
+      {
+        "id": "sketch-prep",
+        "label": "Concept & First Mess",
+        "color_role": "setup",
+        "pct_start": 10,
+        "pct_end": 30,
+        "goal": "Turn the blank canvas/page/room into visible early momentum.",
+        "camera": "Overhead progress + colorful prop shots",
+        "cut_rule": "2.2s ASL snapped to track percussion",
+        "audio_cue": "Playful groove at -19 dB under voice, -7 dB solo",
+        "ai_instruction": "Cluster early sketch/prep clips into beat-synced montage."
+      },
+      {
+        "id": "creative-flow",
+        "label": "Creation Montage (Stop-Mo)",
+        "color_role": "broll",
+        "pct_start": 30,
+        "pct_end": 65,
+        "goal": "Deliver pure satisfying creative progress without dragging.",
+        "camera": "12fps stop-motion bursts + tactile macro shots",
+        "cut_rule": "1.0–2.0s bursts alternating with quick honest status lines",
+        "audio_cue": "Layer brush/tape/snap Foley onto beats",
+        "ai_instruction": "Tag progress timelapse/stop-motion bursts and align transitions to downbeats."
+      },
+      {
+        "id": "creative-block",
+        "label": "Doubt / Ruin Moment",
+        "color_role": "turn",
+        "pct_start": 65,
+        "pct_end": 82,
+        "goal": "Show the ugly middle where it almost gets scrapped — makes the win feel human.",
+        "camera": "Tight honest handheld reaction + mistake close-up",
+        "cut_rule": "Drop pace briefly to 3.4s ASL",
+        "audio_cue": "Drop energetic track; warm quiet piano/silence",
+        "ai_instruction": "Flag frustration line; mute bouncy beat cleanly before turnaround."
+      },
+      {
+        "id": "big-reveal",
+        "label": "Final Reveal & Joy",
+        "color_role": "payoff",
+        "pct_start": 82,
+        "pct_end": 100,
+        "goal": "Reveal the finished piece with cinematic pride and crisp emotional close.",
+        "camera": "Slow reveal tilt -> wide hero showcase",
+        "cut_rule": "Hold reveal beauty frames cleanly 3–4s",
+        "audio_cue": "Full soundtrack swell resolving warmly",
+        "ai_instruction": "Place cleanest finished hero shots at climax; end right after peak payoff."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 66,
+      "ai_handles": [
+        "Trimming A-roll silences >210ms and building the narrative arc",
+        "Auto-detecting music transients and placing beat markers for match cuts",
+        "Compiling overhead photo sequences into crisp 12fps stop-motion clips",
+        "Audio leveling (-14 LUFS) + automated music ducking"
+      ],
+      "human_handles": [
+        "Hand-crafting creative shape/color match cuts and emotional soundtrack timing"
+      ],
+      "recommended_stack": [
+        "FFmpeg image2 stop-motion",
+        "WhisperX",
+        "Beat Detector",
+        "Resolve / Premiere"
+      ],
+      "ffmpeg_hint": "framerate=12 stop-motion concat + silenceremove=0.21s + loudnorm=I=-14:TP=-1"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Compile Stop-Motion Bursts",
+        "owner": "AI",
+        "tool": "FFmpeg",
+        "instruction": "Turn overhead step photo bursts into crisp 12fps sequence clips."
+      },
+      {
+        "step": 2,
+        "title": "Tighten Creative Story",
+        "owner": "AI",
+        "tool": "WhisperX + LLM",
+        "instruction": "Order into Spark -> Mess -> Flow -> Doubt -> Final Reveal."
+      },
+      {
+        "step": 3,
+        "title": "Beat-Sync Montage Markers",
+        "owner": "AI",
+        "tool": "Beat Detector",
+        "instruction": "Place downbeat cut markers for whip/match transitions."
+      },
+      {
+        "step": 4,
+        "title": "Artistic Match-Cut & SFX Pass",
+        "owner": "Human",
+        "tool": "NLE",
+        "instruction": "Fine-tune shape/color match cuts and tactile creative SFX."
+      }
+    ],
+    "preshoot_checklist": [
+      "Lock one tripod overhead for 12fps stop-motion progress snaps every few minutes",
+      "Pick 2–3 bold signature colors for clothing, backdrop, or lights",
+      "Film honest reaction right when the piece looks messy in the middle",
+      "Hold the finished hero shot in multiple clean angles (wide, macro, slow pan)"
+    ],
+    "avoid": [
+      "Boring un-edited 10-minute painting/coding time-lapses with flat music",
+      "Skipping the 'ugly middle' doubt moment (makes the reveal feel fake)",
+      "Muddy flat lighting that kills vibrant creative energy"
+    ],
+    "hooks": [
+      {
+        "visual": "Rapid 12fps blank canvas bursting to life in 3 seconds",
+        "spoken": "I gave myself one week to build the coolest thing I've ever made in this room."
+      },
+      {
+        "visual": "Colorful match cut: paintbrush wipe -> giant outdoor mural",
+        "spoken": "Wait until you see what happens when we take this out into the real world."
+      },
+      {
+        "visual": "Ripping up failed sketch -> slamming fresh paper down",
+        "spoken": "Version one was garbage — so I broke every rule I usually follow."
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "106–130 BPM",
+      "genres": [
+        "Vibrant indie-funk",
+        "Playful hip-hop percussion",
+        "Emotional cinematic pop"
+      ],
+      "search_keywords": [
+        "creative art vlog funk",
+        "colorful indie drums",
+        "energetic cinematic swell"
+      ],
+      "sfx_kit": [
+        "Paint/brush swipe",
+        "Tape rip",
+        "Camera click",
+        "Riser into reveal"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "4K24 phone + overhead clamp arm for stop-motion interval snaps + colorful RGB tube/bulb",
+      "pro_setup": "24mm f/1.4 + sturdy overhead rig + bright RGB practical accents",
+      "mic_rule": "Crisp on-camera shotgun for punchy real-life SFX + wireless lav for dialogue",
+      "lighting_rule": "Bold controlled studio color contrast with bright clean key light on subject",
+      "shutter_rule": "1/50s at 24fps (1/100s on sharp stop-motion action)"
+    },
+    "packaging": {
+      "title_formula": "I Turned [Ordinary Object/Space] Into [Bold Creative Vision]",
+      "thumbnail_formula": "Ultra-vibrant high-saturation Before/After or finished hero art + creator beaming",
+      "first_5s_match": "Flash the vivid creative motion + core mission immediately."
+    }
+  },
+  {
+    "id": "V-28",
+    "slug": "dobrik-420-hyper-montage",
+    "name": "4:20 Hyper-Cut Comedy Squad Vlog",
+    "family": "high-retention-youtube",
+    "era": "2017-2021-squad-hypercut",
+    "tagline": "Iconic 4-minute-20-second blitz: 8–15s micro-bits smash-cut right on the peak laugh with zero setup fluff.",
+    "best_for": [
+      "Fast hilarious friend crews, launch parties, studio hangs, and high-energy recaps",
+      "Creators who want maximum laughs-per-minute in under 4.5 minutes",
+      "Turning 3 hours of wild handheld footage into an addictive replay loop"
+    ],
+    "reference_feel": "Inspired by David Dobrik's 4:20 montage format — zero greeting, rapid-fire 8–15s comedic vignettes, smash cuts straight on punchlines, iconic abrupt ending.",
+    "creators": {
+      "primary": "David Dobrik",
+      "also_like": [
+        "Classic Squad Vlogs"
+      ],
+      "role": "Hyper-Cut Montage Pioneer",
+      "youtube_url": "https://www.youtube.com/@DavidDobrik",
+      "why_famous": "Perfected the exact 4:20 runtime formula — zero fluff, pure peak moments stitched back-to-back at breakneck speed.",
+      "signature_moves": [
+        "Exact 4:20 runtime target",
+        "8–15s micro-bit vignettes",
+        "Cut right on peak laugh",
+        "Zero intro or outro"
+      ]
+    },
+    "visual_scene": {
+      "badge_label": "4:20 HYPER",
+      "palette": [
+        "#1F1020",
+        "#3D1D3B",
+        "#FB7185"
+      ],
+      "archetype": "dobrik-420",
+      "motion_fx": "smash-cut",
+      "demo_caption": "04:20 · BIT #12",
+      "demo_hud": "1.8s ASL · 33 CUTS/MIN",
+      "shots": [
+        "BIT 01 · CAR SCREAM",
+        "BIT 04 · PRANK REVEAL",
+        "BIT 09 · LIVING ROOM",
+        "BIT 14 · PEAK LAUGH CUT"
+      ]
+    },
+    "format": {
+      "aspect": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "runtime_sec": {
+        "min": 220,
+        "ideal": 260,
+        "max": 300
+      },
+      "platforms": [
+        "YouTube"
+      ],
+      "retention_curve": "Near-horizontal high retention because every boring transition is mercilessly deleted."
+    },
+    "effort": "handheld",
+    "pacing": "fast",
+    "cut_rules": {
+      "avg_shot_length_sec": 1.8,
+      "cuts_per_min": 33,
+      "max_static_shot_sec": 3.5,
+      "silence_trim_ms": 140,
+      "filler_word_removal": "strict",
+      "j_l_cut_offset_ms": 150,
+      "primary_transition": "smash cut right on peak laugh or shock reaction",
+      "rhythm_note": "Target 260s (4:20). Every vignette gets 8–15s MAX — arrive late, leave the exact millisecond the joke peaks."
+    },
+    "shot_recipe": {
+      "a_roll_pct": 78,
+      "b_roll_pct": 17,
+      "screen_or_graphic_pct": 5,
+      "b_roll_hold_sec": [
+        0.8,
+        1.8
+      ],
+      "lens_feel": "16mm–24mm wide handheld so everyone fits inside the shot",
+      "camera_movement": "Energetic whip handheld, constant leaning toward loudest reaction",
+      "framing_notes": "Wide group body language; zero slow moody pans."
+    },
+    "audio_rules": {
+      "target_lufs": -13.5,
+      "true_peak_db": -1,
+      "music_bed_db_under_voice": -99,
+      "music_bed_db_solo": -12,
+      "sfx_density": "none",
+      "room_tone_keep": false,
+      "beat_sync": false,
+      "sound_notes": "Zero continuous background music under comedy bits — raw energy & hard-limited group laughter drive the entire 4:20 rhythm."
+    },
+    "visual_rules": {
+      "color_grade": "Clean punchy bright daylight/indoor look",
+      "caption_enabled": false,
+      "caption_style": "Zero heavy subtitles — only tiny quick context label if needed",
+      "caption_placement": "Lower-center minimal",
+      "max_words_per_line": 3,
+      "chapter_cards": "None — relentless micro-bit stream",
+      "graphic_density": "Minimal — raw fast human chaos"
+    },
+    "beats": [
+      {
+        "id": "instant-bit-1",
+        "label": "Bit #1 Cold Laugh Hook",
+        "color_role": "hook",
+        "pct_start": 0,
+        "pct_end": 8,
+        "goal": "Drop directly into a hilarious 12s payoff with zero greeting.",
+        "camera": "Wide chaotic handheld",
+        "cut_rule": "Smash cut straight at peak laugh",
+        "audio_cue": "Raw room energy, hard limiter -1 dB TP",
+        "ai_instruction": "Open with highest laughter/energy spike in raw folder."
+      },
+      {
+        "id": "micro-bit-stream",
+        "label": "Rapid 8–15s Micro-Bits",
+        "color_role": "aroll",
+        "pct_start": 8,
+        "pct_end": 85,
+        "goal": "Stack 12–16 punchy standalone vignettes back-to-back with zero filler.",
+        "camera": "Wide handheld group chemistry",
+        "cut_rule": "1.8s ASL; ruthlessly cut every setup sentence that isn't funny",
+        "audio_cue": "Pure raw voice/laughs, zero background bed",
+        "ai_instruction": "Rank audio-energy clusters and stitch top 14 micro-scenes (8–15s each) totaling ~4:00."
+      },
+      {
+        "id": "biggest-payoff-bit",
+        "label": "Finale Peak Bit (4:20)",
+        "color_role": "payoff",
+        "pct_start": 85,
+        "pct_end": 100,
+        "goal": "Save the biggest reveal/laugh for the final 35 seconds and cut abruptly to black.",
+        "camera": "Wide reaction shot",
+        "cut_rule": "Abrupt black cut right at 4:20 (260s) on peak laugh",
+        "audio_cue": "Peak cheer -> instant silence/end screen",
+        "ai_instruction": "Lock timeline exit cleanly at ~260s right on peak laugh."
+      }
+    ],
+    "ai_editability": {
+      "score": 7,
+      "tier": "assisted",
+      "automated_pct": 70,
+      "ai_handles": [
+        "Scoring laughter/audio spikes across hours of raw crew footage",
+        "Auto-assembling candidate 8–15s micro-bits totaling 260s (4:20)",
+        "Hard limiting screaming/laughing peaks so audio sits cleanly at -13.5 LUFS"
+      ],
+      "human_handles": [
+        "Curating the exact best 12 jokes and trimming final punchline frames"
+      ],
+      "recommended_stack": [
+        "Audio Energy Peak Scorer",
+        "WhisperX",
+        "FFmpeg",
+        "Resolve"
+      ],
+      "ffmpeg_hint": "silenceremove=0.14s + alimiter=limit=-1dB + loudnorm=I=-13.5:TP=-1"
+    },
+    "ai_steps": [
+      {
+        "step": 1,
+        "title": "Score Audio Peaks & Laughter",
+        "owner": "AI",
+        "tool": "Audio Energy",
+        "instruction": "Isolate the top 25 highest-energy comedic moments."
+      },
+      {
+        "step": 2,
+        "title": "Trim to 8–15s Micro-Bits",
+        "owner": "AI",
+        "tool": "WhisperX + LLM",
+        "instruction": "Start each bit late and cut setup fluff immediately."
+      },
+      {
+        "step": 3,
+        "title": "Pack to Exact 4:20 (260s)",
+        "owner": "AI",
+        "tool": "EDL Builder",
+        "instruction": "Sequence best bits saving peak moment for final 30s."
+      },
+      {
+        "step": 4,
+        "title": "Punchline Frame Trim",
+        "owner": "Human",
+        "tool": "NLE",
+        "instruction": "Cut each bit within 2–4 frames of peak laugh."
+      }
+    ],
+    "preshoot_checklist": [
+      "Shoot wide (16–24mm) so multiple people and reactions fit inside one frame",
+      "Don't film boring travel between spots — only press record when energy spikes",
+      "Keep camera steady enough to read faces even while moving quickly",
+      "Capture at least 15 distinct micro-situations to fill a killer 4:20"
+    ],
+    "avoid": [
+      "Dragging past 4:30 with filler transitions and slow small talk",
+      "Leaving the camera rolling 5 seconds AFTER the laugh dies",
+      "Adding slow sentimental background music under quick comedy bits"
+    ],
+    "hooks": [
+      {
+        "visual": "Wide living room -> instant prank reveal in 1.5 seconds",
+        "spoken": "(No greeting — straight into live chaos & laughter)"
+      },
+      {
+        "visual": "Car door whips open -> friend screaming in disbelief",
+        "spoken": "\"Wait — whose car is that?!\""
+      },
+      {
+        "visual": "Holding ridiculous surprise behind back",
+        "spoken": "\"Close your eyes for three seconds!\""
+      }
+    ],
+    "music_brief": {
+      "bpm_range": "0 BPM (Raw Energy)",
+      "genres": [
+        "None under dialogue — pure raw room chaos",
+        "Optional 3s upbeat outro sting"
+      ],
+      "search_keywords": [
+        "no music comedy montage"
+      ],
+      "sfx_kit": [
+        "None — real laughter & slams carry the track"
+      ]
+    },
+    "gear_matrix": {
+      "phone_setup": "Wide 0.5x/1x handheld phone + wrist strap for chaotic runs",
+      "pro_setup": "Compact 16–24mm f/2.8 handheld + top shotgun mic with limiter enabled",
+      "mic_rule": "On-camera shotgun captures room laughs cleanly — ALWAYS turn on audio limiter",
+      "lighting_rule": "Even bright room/daylight so whip reactions stay clear",
+      "shutter_rule": "1/60s at 30fps"
+    },
+    "packaging": {
+      "title_formula": "BIGGEST [SURPRISE / PRANK / NIGHT]!! (punchy, high energy)",
+      "thumbnail_formula": "Wide chaotic candid laugh/shock reaction frame, minimal 0–2 word text",
+      "first_5s_match": "Immediate laugh peak within 2 seconds, zero intro."
     }
   }
 ];

@@ -1,90 +1,37 @@
-# Vlog Studio (`vlog.dreytools.com`)
+# Vlog Studio v3 (`vlog.dreytools.com`)
 
-Public, AI-readable vlog style library, live cut-rhythm simulator, pre-shoot planner, executable edit exports, and remote MCP server — built by **Viral Editz** (`viraleditz/vlog-library`).
+Public, live-playing visual vlog studio, 2005–2026 History of Vlogging & Famous Creators Directory, interactive **"Make It Mine" Style Remixer**, executable edit exports, and **9-tool / 60-resource Remote MCP Server** — built by **Viral Editz** (`viraleditz/vlog-library`).
 
 - **Live Site:** https://vlog.dreytools.com
 - **Remote MCP Server:** https://vlog.dreytools.com/mcp
 - **Claude Code CLI:** `claude mcp add --transport http vlog-library https://vlog.dreytools.com/mcp`
 - **Agent Index:** https://vlog.dreytools.com/llms.txt
-- **Full Catalog JSON:** https://vlog.dreytools.com/styles.json
+- **Creators & History JSON:** https://vlog.dreytools.com/creators.json
+- **History Markdown:** https://vlog.dreytools.com/history.md
 
 ---
 
-## What It Includes
+## What's Inside v3
 
-24 deeply analyzed vlog styles (`V-01` through `V-24`) across 6 families (4 per family):
-
-- **Cinematic & Visual Story:** `V-01` Kinetic City, `V-02` Slow Aesthetic / Silent Mood, `V-03` Mini-Doc / Visual Essay, `V-21` B-Roll Speed-Ramp Coffee & Gear
-- **Builder, Founder & Day-in-the-Life:** `V-04` Founder Build-in-Public, `V-05` 24-Hour Sprint, `V-06` Desk-to-World Hybrid Routine, `V-23` Event / Conference / Backstage Recap
-- **High-Retention YouTube Story:** `V-07` Three-Act Quest, `V-08` Group Hangout / Comedy Chaos, `V-09` Travel & Food Discovery, `V-20` Self-Aware Zoom-Cut Comedy Diary, `V-22` Stranger-Driven Adventure
-- **Raw, Authentic & Conversational:** `V-10` Walk-and-Talk / Car Confessional, `V-11` Sit-Down Diary, `V-12` Uncut Lo-Fi / Camcorder, `V-19` Raw Gym / Car Uncut Monologue
-- **Short-Form Vertical (9:16):** `V-13` 30–60s Voiceover Micro-Vlog, `V-14` Handheld Moment + Single Caption (measured spec), `V-15` Fast "Come With Me" / GRWM, `V-24` Founder / Client Authority Micro-Vlog
-- **Hybrid & AI-Native:** `V-16` Split-Screen / Screen + IRL Build, `V-17` Chapter-Card & Motion-Annotated, `V-18` Condensed Week-in-5-Minutes Recap
-
-Every style specifies:
-- Cut cadence (ASL, cuts/min, max static hold, silence trim ms, J/L-cut overlap)
-- A/B-roll/graphic ratios, LUFS & music ducking dB, and music/SFX brief (BPM, genres, SFX kit)
-- 3 plug-and-play hook formulas, title/thumbnail packaging alignment, and phone-vs-pro gear matrix
-- Proportional narrative beats (`0%`–`100%`) + live interactive Cut & Pacing Simulator
-- Executable exports: copy-paste AI prompt (`.txt`), runnable FFmpeg starter (`.sh`), drop-in Agent Skill (`.md`), and Resolve/Premiere CMX 3600 (`.edl`)
-
----
-
-## Connect via Remote MCP
-
-**Claude Code CLI:**
-```bash
-claude mcp add --transport http vlog-library https://vlog.dreytools.com/mcp
-```
-
-**JSON Config (Cursor / Codex / Antigravity):**
-```json
-{
-  "mcpServers": {
-    "vlog-library": {
-      "url": "https://vlog.dreytools.com/mcp"
-    }
-  }
-}
-```
-
-### Exposed MCP Tools (6)
-- `list_vlog_styles` — Filter all 24 styles by family, aspect (`16:9` / `9:16`), pacing, gear effort, AI tier, or keyword.
-- `get_vlog_style` — Full Markdown dossier or structured JSON for any `V-01..V-24` (or slug).
-- `recommend_vlog_style` — Top 3 matches from goal, duration, aspect, gear, and energy.
-- `generate_vlog_plan` — Scaled `MM:SS–MM:SS` beat sheet, hooks, cut/B-roll counts, shot list, and filled AI prompt.
-- `get_ai_edit_template` — Copy-pasteable AI edit prompt for `generic`, `ffmpeg`, `agentic-cuts`, `descript`, `resolve-premiere`, `agent-skill-md`, or `cmx-edl`.
-- `get_executable_assets` — Pull runnable FFmpeg `.sh`, drop-in `SKILL.md`, CMX 3600 `.edl`, or hooks & packaging JSON.
-
----
-
-## Public HTTP Endpoints (Open CORS)
-
-| Endpoint | Description |
-|---|---|
-| `GET /health` | Service status, version, style & tool count |
-| `GET /llms.txt` | Concise AI agent directory of all 24 styles |
-| `GET /llms-full.txt` | Complete Markdown reference dump of every style |
-| `GET /styles.json` | Full JSON catalog |
-| `GET /v/:id` | Shareable redirect to `/#V-XX` |
-| `GET /styles/:id.json` | Single style JSON + computed edit prompt |
-| `GET /styles/:id.md` | Single style Markdown dossier |
-| `GET /templates/:id.txt` | Copy-paste AI edit prompt (`?topic=...&duration=480&tool=ffmpeg`) |
-| `GET /skills/:id.md` | Drop-in Agent `SKILL.md` rule card |
-| `GET /scripts/:id.sh` | Runnable FFmpeg bash starter |
-| `GET /edl/:id.edl` | CMX 3600 `.edl` timeline for Resolve / Premiere |
-| `GET /api/plan` | Scaled vlog plan (`?style=V-04&topic=...&duration=480&format=md`) |
-| `GET /api/recommend` | Style recommender (`?aspect=9:16&gear=solo-phone&energy=fast`) |
-| `POST /mcp` | Streamable HTTP JSON-RPC 2.0 MCP server (also testable live in the web UI) |
+1. **Live-Playing Visual Monitor Wall (28 Styles `V-01`–`V-28`):**
+   - Every card plays live simultaneously in real cut cadence with creator-specific visual scenes, ticking timecodes, shot cycling, live caption overlays, and audio meters.
+   - Includes **Casey Neistat** (`V-01`), **Life of Riza** (`V-02`), **Johnny Harris** (`V-03`), **Marc Lou** (`V-04`), **Airrack** (`V-05`), **Matt D'Avella** (`V-06`), **Ryan Trahan** (`V-07`), **Beta Squad** (`V-08`), **Mark Wiens** (`V-09`), **Alex Hormozi** (`V-10`), **Nathaniel Drew** (`V-11`), **MiniDV Archival** (`V-12`), **Daily 9:16 VO** (`V-13`), **Drey Thomas Measured Candid** (`V-14`), **Fast GRWM** (`V-15`), **Fireship / Split+IRL** (`V-16`), **Cleo Abram** (`V-17`), **Weekly Recap** (`V-18`), **Sam Sulek** (`V-19`), **Emma Chamberlain** (`V-20`), **Peter McKinnon / Sam Kolder** (`V-21`), **Yes Theory** (`V-22`), **GaryVee Backstage** (`V-23`), **Viral Editz Authority** (`V-24`), **Ryan Magin** (`V-25`), **Van Neistat** (`V-26`), **Gawx / Dan Mace** (`V-27`), and **David Dobrik 4:20** (`V-28`).
+2. **Creators & History (2005–2026):**
+   - 6 interactive vlogging eras from Bedroom Diary webcam jump cuts to Vertical/AI-Native workflows + 18 curated vloggers & filmmakers with YouTube references and camera/editing/audio DNA.
+3. **"Make It Mine" Style Remixer:**
+   - Blend any 2 creator styles, tweak cut speed (ASL), silence threshold, A/B-roll mix, music mode, LUFS, caption style, and brand notes with a live-updating monitor. Save custom templates (`MY-01`...) to `localStorage` and use them in the Live Wall, Planner, and Compare views.
+4. **9-Tool Remote MCP Server (`https://vlog.dreytools.com/mcp`):**
+   - `list_vlog_styles` · `get_vlog_style` · `recommend_vlog_style` · `generate_vlog_plan` · `get_ai_edit_template` · `get_executable_assets` · `list_vlog_creators_and_history` · `remix_vlog_style` · `compare_vlog_styles`
+   - **60 MCP Resources:** `vlog://index`, `vlog://llms.txt`, `vlog://history`, `vlog://creators`, `vlog://style/V-01..V-28`, `vlog://skill/V-01..V-28`.
+   - **3 MCP Prompts:** `plan_vlog`, `edit_vlog_with_ai`, `remix_creator_style`.
 
 ---
 
 ## Development & Deployment
 
 ```bash
-npm run build   # Validate all 24 styles, emit site/styles.json, sync site/lib/
-npm test        # Run schema, HTTP, executable assets, MCP (6 tools / 50 resources), and syntax tests
+npm run build   # Validate 28 styles/6 eras/18 creators, emit site/styles.json & sync site/lib/
+npm test        # Full HTTP, remix, compare, 9-tool MCP, 60-resource, and syntax suite
 npm run types   # Regenerate worker-configuration.d.ts via Wrangler
-npm run dev     # Start local Cloudflare Worker dev server
 npm run deploy  # Build, test, and deploy to vlog.dreytools.com
 ```

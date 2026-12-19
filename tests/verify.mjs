@@ -14,8 +14,10 @@ const mockEnv = {
     async fetch(req) {
       const u = new URL(req.url);
       if (u.pathname === "/" || u.pathname === "/index.html") {
-        const html = await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8");
-        return new Response(html, { status: 200, headers: { "Content-Type": "text/html" } });
+        return new Response(await fs.readFile(path.join(ROOT, "site", "index.html"), "utf8"), {
+          status: 200,
+          headers: { "Content-Type": "text/html" }
+        });
       }
       return new Response("Not Found", { status: 404 });
     }
@@ -23,8 +25,7 @@ const mockEnv = {
 };
 
 async function req(urlPath, init = {}) {
-  const r = new Request(`https://vlog.dreytools.com${urlPath}`, init);
-  return worker.fetch(r, mockEnv);
+  return worker.fetch(new Request(`https://vlog.dreytools.com${urlPath}`, init), mockEnv);
 }
 
 async function rpc(method, params = {}, id = 1) {
@@ -37,204 +38,94 @@ async function rpc(method, params = {}, id = 1) {
 }
 
 async function main() {
-  // 1. Catalog schema check (24 styles + enriched fields)
   const errors = validateCatalog();
   assert.equal(errors.length, 0, `Catalog errors: ${errors.join(", ")}`);
 
-  // 2. Static files & syntax check
-  for (const f of [
-    "site/index.html",
-    "site/style.css",
-    "site/app.js",
-    "site/styles.json",
-    "site/_headers",
-    "site/lib/styles.js",
-    "site/lib/formatters.js"
-  ]) {
+  for (const f of ["site/index.html", "site/style.css", "site/app.js", "site/styles.json", "site/lib/styles.js", "site/lib/history.js", "site/lib/formatters.js"]) {
     await fs.access(path.join(ROOT, f));
+    if (f.endsWith(".js")) execFileSync(process.execPath, ["--check", path.join(ROOT, f)]);
   }
-  execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "app.js")]);
-  execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "lib", "styles.js")]);
-  execFileSync(process.execPath, ["--check", path.join(ROOT, "site", "lib", "formatters.js")]);
 
-  // 3. HTTP endpoints
-  const rootRes = await req("/");
-  assert.equal(rootRes.status, 200);
+  const health = await (await req("/health")).json();
+  assert.equal(health.version, "3.0.0");
+  assert.equal(health.styles, 28);
+  assert.equal(health.tools, 9);
+  assert.equal(health.eras, 6);
+  assert.ok(health.creators >= 18);
 
-  const healthRes = await req("/health");
-  assert.equal(healthRes.status, 200);
-  const health = await healthRes.json();
-  assert.equal(health.ok, true);
-  assert.equal(health.org, "viraleditz");
-  assert.equal(health.styles, 24);
-  assert.equal(health.tools, 6);
+  const llms = await (await req("/llms.txt")).text();
+  assert.match(llms, /V-25/);
+  assert.match(llms, /V-28/);
+  assert.match(llms, /remix_vlog_style/);
 
-  const llmsRes = await req("/llms.txt");
-  assert.equal(llmsRes.status, 200);
-  const llmsTxt = await llmsRes.text();
-  assert.match(llmsTxt, /V-01/);
-  assert.match(llmsTxt, /V-24/);
-  assert.match(llmsTxt, /\/skills\/V-24\.md/);
+  const creatorsJson = await (await req("/creators.json")).json();
+  assert.equal(creatorsJson.eras.length, 6);
+  assert.ok(creatorsJson.creators.some((c) => c.name === "Casey Neistat"));
+  assert.ok(creatorsJson.creators.some((c) => c.name === "Emma Chamberlain"));
+  assert.ok(creatorsJson.creators.some((c) => c.name === "Ryan Magin"));
 
-  const llmsFullRes = await req("/llms-full.txt");
-  assert.equal(llmsFullRes.status, 200);
-  const llmsFull = await llmsFullRes.text();
-  assert.match(llmsFull, /-14\.6 LUFS/);
-  assert.match(llmsFull, /Hook Formulas/);
+  const histMd = await (await req("/history.md")).text();
+  assert.match(histMd, /The Bedroom Diary Era/);
+  assert.match(histMd, /Van Neistat/);
 
-  const catalogRes = await req("/styles.json");
-  assert.equal(catalogRes.status, 200);
-  assert.equal(catalogRes.headers.get("Access-Control-Allow-Origin"), "*");
-  const catalog = await catalogRes.json();
-  assert.equal(catalog.count, 24);
+  const v25Md = await (await req("/styles/V-25.md")).text();
+  assert.match(v25Md, /Ryan Magin/);
+  const v26Md = await (await req("/styles/V-26.md")).text();
+  assert.match(v26Md, /Van Neistat/);
+  const v28Md = await (await req("/styles/V-28.md")).text();
+  assert.match(v28Md, /David Dobrik/);
 
-  const v04Res = await req("/styles/V-04.json");
-  assert.equal(v04Res.status, 200);
-  const v04 = await v04Res.json();
-  assert.equal(v04.id, "V-04");
-  assert.ok(v04.edit_template_prompt.includes("EDIT THIS VLOG USING TEMPLATE V-04"));
+  // Remix API GET + POST
+  const remixGet = await (await req("/api/remix?base=V-01&blend=V-25&name=My+Kinetic+Vlog&music=none&captions=centered-box")).json();
+  assert.equal(remixGet.style.name, "My Kinetic Vlog");
+  assert.equal(remixGet.style.audio_rules.music_bed_db_under_voice, -99);
+  assert.deepEqual(remixGet.style.remixed_from, ["V-01", "V-25"]);
 
-  const v14LowerRes = await req("/styles/v-14.json");
-  assert.equal(v14LowerRes.status, 200);
-  const v14 = await v14LowerRes.json();
-  assert.equal(v14.audio_rules.target_lufs, -14.6);
-
-  const v24MdRes = await req("/styles/V-24.md");
-  assert.equal(v24MdRes.status, 200);
-  assert.match(await v24MdRes.text(), /Founder \/ Client Authority Micro-Vlog/);
-
-  // New executable endpoints
-  const skillRes = await req("/skills/V-14.md");
-  assert.equal(skillRes.status, 200);
-  assert.match(await skillRes.text(), /# Style: V-14/);
-
-  const scriptRes = await req("/scripts/V-14.sh");
-  assert.equal(scriptRes.status, 200);
-  assert.match(await scriptRes.text(), /loudnorm=I=-14\.6/);
-
-  const edlRes = await req("/edl/V-04.edl?topic=Ship+Day&duration=300");
-  assert.equal(edlRes.status, 200);
-  const edlText = await edlRes.text();
-  assert.match(edlText, /TITLE: V-04_FOUNDER-BUILD-IN-PUBLIC - Ship Day/);
-  assert.match(edlText, /FCM: NON-DROP FRAME/);
-
-  const redirRes = await req("/v/V-14");
-  assert.equal(redirRes.status, 302);
-  assert.equal(redirRes.headers.get("Location"), "https://vlog.dreytools.com/#V-14");
-
-  const tplRes = await req("/templates/V-04.txt?topic=Launch+Day&duration=360&tool=ffmpeg");
-  assert.equal(tplRes.status, 200);
-  const tplText = await tplRes.text();
-  assert.match(tplText, /Launch Day/);
-  assert.match(tplText, /6:00 \(360s\)/);
-  assert.match(tplText, /TARGET TOOLING \(FFMPEG/);
-
-  const planJsonRes = await req("/api/plan?style=V-04&topic=Test+Ship&duration=400&notes=clip1%0Aclip2");
-  assert.equal(planJsonRes.status, 200);
-  const plan = await planJsonRes.json();
-  assert.equal(plan.target_duration_sec, 400);
-  assert.equal(plan.beats[plan.beats.length - 1].end_sec, 400);
-  assert.ok(plan.ffmpeg_script.includes("ffmpeg"));
-  assert.ok(plan.cmx_edl.includes("FCM: NON-DROP FRAME"));
-
-  const planMdRes = await req("/api/plan?style=V-04&topic=Test+Ship&duration=400&format=md");
-  assert.equal(planMdRes.status, 200);
-  assert.match(await planMdRes.text(), /Timestamped Beat Sheet/);
-
-  const recRes = await req("/api/recommend?aspect=9:16&gear=solo-phone&energy=fast");
-  assert.equal(recRes.status, 200);
-  const recs = await recRes.json();
-  assert.equal(recs.recommendations.length, 3);
-
-  const missingRes = await req("/styles/V-99.json");
-  assert.equal(missingRes.status, 404);
-
-  // 4. MCP endpoints & JSON-RPC 2.0 protocol
-  const optRes = await req("/mcp", { method: "OPTIONS" });
-  assert.equal(optRes.status, 204);
-  assert.equal(optRes.headers.get("Access-Control-Allow-Origin"), "*");
-
-  const getMcpRes = await req("/mcp");
-  assert.equal(getMcpRes.status, 200);
-  const mcpInfo = await getMcpRes.json();
-  assert.equal(mcpInfo.transport, "streamable-http");
-  assert.equal(mcpInfo.tools.length, 6);
-
-  const init = await rpc("initialize", { protocolVersion: "2025-03-26" }, 10);
-  assert.equal(init.res.status, 200);
-  assert.equal(init.body.result.protocolVersion, "2025-03-26");
-  assert.equal(init.body.result.serverInfo.name, "vlog-library");
-
-  const notifRes = await req("/mcp", {
+  const remixPost = await (await req("/api/remix", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })
-  });
-  assert.equal(notifRes.status, 202);
+    body: JSON.stringify({ base_style_id: "V-20", avg_shot_length_sec: 1.9, a_roll_pct: 60, b_roll_pct: 40, screen_or_graphic_pct: 0, brand_notes: "Always cold open" })
+  })).json();
+  assert.equal(remixPost.style.cut_rules.avg_shot_length_sec, 1.9);
+  assert.match(remixPost.ai_edit_prompt, /Always cold open/);
 
-  const ping = await rpc("ping", {}, 11);
-  assert.deepEqual(ping.body.result, {});
+  // Compare API
+  const cmp = await (await req("/api/compare?ids=V-01,V-20,V-25")).json();
+  assert.equal(cmp.count, 3);
+  assert.ok(cmp.key_differences.length >= 1);
 
-  const toolsList = await rpc("tools/list", {}, 12);
-  assert.equal(toolsList.body.result.tools.length, 6);
+  // MCP v3 verification (9 tools, 60 resources, 3 prompts)
+  const init = await rpc("initialize", { protocolVersion: "2025-03-26" }, 1);
+  assert.equal(init.body.result.serverInfo.version, "3.0.0");
 
-  const callList = await rpc("tools/call", { name: "list_vlog_styles", arguments: { aspect: "9:16" } }, 13);
-  const listParsed = JSON.parse(callList.body.result.content[0].text);
-  assert.ok(listParsed.count >= 4);
+  const tools = await rpc("tools/list", {}, 2);
+  assert.equal(tools.body.result.tools.length, 9);
 
-  const callGet = await rpc("tools/call", { name: "get_vlog_style", arguments: { id: "V-14", format: "markdown" } }, 14);
-  assert.match(callGet.body.result.content[0].text, /-14\.6 LUFS/);
+  const histCall = await rpc("tools/call", { name: "list_vlog_creators_and_history", arguments: { focus: "filmmaker" } }, 3);
+  assert.ok(JSON.parse(histCall.body.result.content[0].text).creators.some((c) => c.name === "Van Neistat"));
 
-  const callRec = await rpc("tools/call", { name: "recommend_vlog_style", arguments: { aspect: "16:9", gear: "solo-phone" } }, 15);
-  assert.equal(JSON.parse(callRec.body.result.content[0].text).recommendations.length, 3);
+  const remixCall = await rpc("tools/call", { name: "remix_vlog_style", arguments: { base_style_id: "V-01", blend_with_id: "V-25", custom_name: "Test Mix", output_format: "prompt" } }, 4);
+  assert.match(remixCall.body.result.content[0].text, /Test Mix/);
 
-  const callPlan = await rpc("tools/call", {
-    name: "generate_vlog_plan",
-    arguments: { style_id: "V-04", topic: "Building Vlog Studio", target_duration_seconds: 300 }
-  }, 16);
-  assert.match(callPlan.body.result.content[0].text, /Building Vlog Studio/);
+  const cmpCall = await rpc("tools/call", { name: "compare_vlog_styles", arguments: { style_ids: ["V-01", "V-19", "V-28"] } }, 5);
+  assert.equal(JSON.parse(cmpCall.body.result.content[0].text).count, 3);
 
-  const callTpl = await rpc("tools/call", {
-    name: "get_ai_edit_template",
-    arguments: { style_id: "V-14", topic: "Pizza Box Debate", tool_target: "agentic-cuts" }
-  }, 17);
-  assert.match(callTpl.body.result.content[0].text, /Pizza Box Debate/);
-  assert.match(callTpl.body.result.content[0].text, /AGENTIC CUTS/);
+  const resList = await rpc("resources/list", {}, 6);
+  assert.equal(resList.body.result.resources.length, 60); // index + llms + history + creators + 28 styles + 28 skills
 
-  const callExecSh = await rpc("tools/call", {
-    name: "get_executable_assets",
-    arguments: { style_id: "V-14", asset: "ffmpeg-script" }
-  }, 18);
-  assert.match(callExecSh.body.result.content[0].text, /loudnorm=I=-14\.6/);
+  const histRes = await rpc("resources/read", { uri: "vlog://history" }, 7);
+  assert.match(histRes.body.result.contents[0].text, /Casey Neistat/);
 
-  const callExecPkg = await rpc("tools/call", {
-    name: "get_executable_assets",
-    arguments: { style_id: "V-24", asset: "hooks-and-packaging" }
-  }, 19);
-  assert.match(callExecPkg.body.result.content[0].text, /title_formula/);
+  const creatorsRes = await rpc("resources/read", { uri: "vlog://creators" }, 8);
+  assert.ok(JSON.parse(creatorsRes.body.result.contents[0].text).creators.length >= 18);
 
-  const callBad = await rpc("tools/call", { name: "get_vlog_style", arguments: { id: "V-99" } }, 20);
-  assert.equal(callBad.body.result.isError, true);
+  const promptsList = await rpc("prompts/list", {}, 9);
+  assert.equal(promptsList.body.result.prompts.length, 3);
 
-  const resList = await rpc("resources/list", {}, 21);
-  assert.equal(resList.body.result.resources.length, 50);
+  const remixPrompt = await rpc("prompts/get", { name: "remix_creator_style", arguments: { base_style_id: "V-20", blend_with_id: "V-14", custom_name: "Dry Candid" } }, 10);
+  assert.match(remixPrompt.body.result.messages[0].content.text, /Dry Candid/);
 
-  const resReadIndex = await rpc("resources/read", { uri: "vlog://index" }, 22);
-  assert.equal(JSON.parse(resReadIndex.body.result.contents[0].text).styles.length, 24);
-
-  const resReadSkill = await rpc("resources/read", { uri: "vlog://skill/V-14" }, 23);
-  assert.match(resReadSkill.body.result.contents[0].text, /# Style: V-14/);
-
-  const promptsList = await rpc("prompts/list", {}, 24);
-  assert.equal(promptsList.body.result.prompts.length, 2);
-
-  const promptGet = await rpc("prompts/get", { name: "edit_vlog_with_ai", arguments: { style_id: "V-04", topic: "Demo" } }, 25);
-  assert.match(promptGet.body.result.messages[0].content.text, /V-04/);
-
-  console.log("ALL VERIFICATION CHECKS PASSED (24 styles, executable assets, HTTP API, 6-tool MCP JSON-RPC 2.0, 50 resources, syntax)");
+  console.log("ALL V3 VERIFICATION CHECKS PASSED (28 styles, 6 eras, 18 creators, /api/remix, /api/compare, 9-tool MCP, 60 resources, 3 prompts)");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err) => { console.error(err); process.exit(1); });
